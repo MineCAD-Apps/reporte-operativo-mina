@@ -83,7 +83,7 @@ function renderWeeks(){
   dependencies:base.dependencies,formatStart:dateAt,formatEnd:endDate
  });
 }
-function resourcesFor(month){const r=monthlyResources({month,works:base.works,quantities:months[month]||{},blastQuantities:months.blastQuantities?.[month],details:productionFor(month).details,crewInputs:plan.crewInputs,isRaise});return fleetResources(base,plan,month,months[month]||{},r)}
+function resourcesFor(month){const r=monthlyResources({month,works:base.works,quantities:months[month]||{},blastQuantities:months.blastQuantities?.[month],details:productionFor(month).details,crewInputs:plan.crewInputs,isRaise});return currentMine==='santa-maria'?fleetResources(base,plan,month,months[month]||{},r):r}
 function monthlyReport(month){
  return monthlyExcelReport({
   month,mine:$('#mineName').textContent,works:selectedWorks(),quantities:months[month]||{},
