@@ -1,4 +1,4 @@
-import {productionPerMeter} from './production.mjs?v=production-1';
+import {productionPerMeter} from './production.mjs?v=sm-20261213';
 // Google RPC may reorder object properties. Array order and values remain significant.
 export function stableStringify(value){
  return JSON.stringify(value,function(key,item){

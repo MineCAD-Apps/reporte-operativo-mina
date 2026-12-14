@@ -1,4 +1,4 @@
-import { limitFor, productionPerMeter } from './production.mjs?v=production-1';
+import { limitFor, productionPerMeter } from './production.mjs?v=sm-20261213';
 
 const zoneGrades = new Map([
   ['Z-UH-1750-N', 182.18], ['Z-UH-1750-S', 182.18], ['Z-UH-1770-S', 147.61],
@@ -14,7 +14,7 @@ export function applyBlockGrades(works, catalog, mineId) {
     work.block = zones.get(zoneId) || zoneId || '';
     work.agEq = mineId === 'unificacion'
       ? zoneGrades.get(zoneId) ?? zoneGrades.get(work.block.trim().toUpperCase()) ?? null
-      : null;
+      : (catalog?.gradeCatalog||[]).find(z=>z.id===zoneId)?.agEq ?? null;
     work.veinWidth = assignment?.veinWidth;
     work.miningWidth = assignment?.miningWidth;
   }
@@ -65,7 +65,7 @@ export function mineMonth(base, distribution, month) {
   const issues = [];
   for (const work of base.works) {
     const quantity = quantities[work.id];
-    if (!(quantity > 1e-9)) continue;
+    if (!(quantity > 1e-9) || work.unit === 'd') continue;
     const row = sections.get(String(work.section).toLowerCase());
     const section = col => amount(aux[col + row]);
     const linear = work.unit === 'm';

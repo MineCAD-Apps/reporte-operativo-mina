@@ -1,14 +1,15 @@
 import {printActivePlan} from './plan-print.mjs?v=patio-1';
-import {applyBlockGrades,mineMonth,sumProduction} from './mine-production.mjs?v=patio-1';
+import {applyBlockGrades,mineMonth,sumProduction} from './mine-production.mjs?v=sm-20261213';
 import {availableYears,yearPeriod} from './year-range.mjs?v=annual-years-1';
 import {openCapacityEditor} from './capacity-editor.mjs?v=patio-1';
 import {reconcileProject} from './project-sync.mjs?v=production-1';
-import {monthlyExcelReport,annualExcelReport,annualComparisonReport,bindComparisonScroll,projectExcelGrid,inputDetailReport,monthName,resourcesDetailReport} from './report-views.mjs?v=patio-1';
-import {monthlyResources} from './resources.mjs?v=patio-1';
+import {monthlyExcelReport,annualExcelReport,annualComparisonReport,bindComparisonScroll,projectExcelGrid,inputDetailReport,monthName,resourcesDetailReport} from './report-views.mjs?v=sm-20261213';
+import {fleetResources} from './fleet-resources.mjs?v=sm-20261213';
+import {monthlyResources} from './resources.mjs?v=sm-20261213';
 import {isRaise} from './capacity.mjs?v=dated-limit-1';
 import {PlanningClient} from './api-client.mjs?v=production-1';
 import {planningConfig} from './planning-config.mjs';
-import {schedule,setRate,monthly,newPlan,weekAt,tick,dateAt,endDate,levelCapacity,day,iso,validate} from './engine.mjs?v=dated-limit-1';
+import {schedule,setRate,monthly,newPlan,weekAt,tick,dateAt,endDate,levelCapacity,day,iso,validate} from './engine.mjs?v=sm-20261213';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=(n,d=2)=>n===null||n===undefined?'—':Number(n).toLocaleString('es-MX',{maximumFractionDigits:d,minimumFractionDigits:d}),clone=x=>JSON.parse(JSON.stringify(x));
 const STORAGE='minecad.planning.v1',DRAFT='minecad.planning.draft.v1';let base,plan,result,months,productionCache=new Map(),dirty=false,tab='months',reportMonth='',editHandler,proposal,cloud=false,compareMode=document.body.dataset.view==='compare';
 let catalog,currentMine='unificacion';
@@ -22,7 +23,7 @@ function fromCloud(raw){catalog=raw;const project=raw.schemaVersion===3?raw.proj
   if(value!==''&&value!=null)b.fixed.Aux[String.fromCharCode(65+j)+(i+1)]=value;
  }
  b.grades=t.LEYES?.length?objects(t.LEYES):[];
- if(!project)b.initial=b.works.map(w=>({id:w.id,rate:b.plans[0]?.rates.filter(r=>r.workId===w.id).sort((a,b)=>a.week.localeCompare(b.week))[0]?.rate||0,earliest:b.plans[0]?.works[w.id]?.earliest||b.plans[0]?.start}));applyBlockGrades(b.works,raw.economics,currentMine);b.plans=b.plans.map(p=>reconcileProject(b,p));return b}
+ if(!project)b.initial=b.works.map(w=>({id:w.id,rate:b.plans[0]?.rates.filter(r=>r.workId===w.id).sort((a,b)=>a.week.localeCompare(b.week))[0]?.rate||0,earliest:b.plans[0]?.works[w.id]?.earliest||b.plans[0]?.start}));b.equipment=t['Ciclos equipos']||[];applyBlockGrades(b.works,{...raw.economics,gradeCatalog:raw.economics?.gradeCatalog||project?.savedPlans?.[0]?.mineSettings?.gradeCatalog||[]},currentMine);b.plans=b.plans.map(p=>reconcileProject(b,p));return b}
 async function init(){try{busy(true);base={sourceSHA256:'planning-live-v2',works:[],dependencies:[],plans:[],fixed:{Aux:{}}};cloud=true;
  if(!planningConfig.apiUrl)throw Error('Instalación pendiente: pega la URL /exec de Apps Script en planning-config.mjs y vuelve a publicar ese archivo.');
  base=fromCloud(await server('loadPlanningData'));
@@ -82,7 +83,7 @@ function renderWeeks(){
   dependencies:base.dependencies,formatStart:dateAt,formatEnd:endDate
  });
 }
-function resourcesFor(month){return monthlyResources({month,works:base.works,quantities:months[month]||{},blastQuantities:months.blastQuantities?.[month],details:productionFor(month).details,crewInputs:plan.crewInputs,isRaise})}
+function resourcesFor(month){const r=monthlyResources({month,works:base.works,quantities:months[month]||{},blastQuantities:months.blastQuantities?.[month],details:productionFor(month).details,crewInputs:plan.crewInputs,isRaise});return fleetResources(base,plan,month,months[month]||{},r)}
 function monthlyReport(month){
  return monthlyExcelReport({
   month,mine:$('#mineName').textContent,works:selectedWorks(),quantities:months[month]||{},

@@ -1,4 +1,4 @@
-import {productionCaps,limitMonthlyProduction} from './production.mjs?v=production-1';
+import {productionCaps,limitMonthlyProduction} from './production.mjs?v=sm-20261213';
 import {stableStringify,matchesSignature,planSignatureInputs} from './plan-signature.mjs?v=production-1';
 import {discreteLevelCapacity} from './capacity.mjs?v=dated-limit-1';
 /** MineCAD planning kernel. UTC dates; continuous six-day work calendar. */
@@ -13,7 +13,7 @@ const engineClone=x=>JSON.parse(JSON.stringify(x));
 export function validate(base,plan){
  productionCaps(plan.productionCaps||[]);
  const ids=new Set(),errors=[];try{day(plan.start)}catch(e){errors.push(e.message)}
- for(const w of base.works){if(!w.id||ids.has(w.id))errors.push('ID vacío o duplicado: '+w.id);ids.add(w.id);if(!['m','t'].includes(w.unit))errors.push('Unidad inválida: '+w.id);const p=plan.works[w.id];if(!p||!Number.isFinite(+p.quantity)||+p.quantity<0||+p.quantity>+w.target+EPS)errors.push('Alcance inválido: '+w.id);if(p){try{day(p.earliest)}catch(e){errors.push(e.message)}}}
+ for(const w of base.works){if(!w.id||ids.has(w.id))errors.push('ID vacío o duplicado: '+w.id);ids.add(w.id);if(!['m','t','d'].includes(w.unit))errors.push('Unidad inválida: '+w.id);const p=plan.works[w.id];if(!p||!Number.isFinite(+p.quantity)||+p.quantity<0||+p.quantity>+w.target+EPS)errors.push('Alcance inválido: '+w.id);if(p){try{day(p.earliest)}catch(e){errors.push(e.message)}}}
  for(const d of base.dependencies){if(!ids.has(d.predecessor)||!ids.has(d.successor)||d.predecessor===d.successor)errors.push('Precedencia inválida: '+d.predecessor+' → '+d.successor);if(!['proportional','next-week'].includes(d.mode))errors.push('Regla de precedencia inválida')}
  const seen=new Set();for(const r of plan.rates){const key=r.workId+'|'+r.week;if(!ids.has(r.workId)||!Number.isFinite(+r.rate)||+r.rate<0||seen.has(key))errors.push('Ritmo inválido o repetido: '+key);seen.add(key);try{if((day(r.week)-ANCHOR)%7!==0)errors.push('El ritmo debe iniciar un lunes: '+r.week)}catch(e){errors.push(e.message)}}
  for(const p of plan.pauses){if(!ids.has(p.workId))errors.push('Obra de pausa inválida');try{if(day(p.resume)<=day(p.from))errors.push('La reanudación debe ser posterior a la pausa')}catch(e){errors.push(e.message)}}

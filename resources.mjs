@@ -1,4 +1,4 @@
-export const RESOURCE_ROWS = [['crews','Cuadrillas de barrenación'], ['support','Cuadrillas de sostenimiento'], ['crewTotal','Total de cuadrillas']];
+export const RESOURCE_ROWS = [['crews','Cuadrillas de barrenación'], ['support','Cuadrillas de sostenimiento'], ['crewTotal','Total de cuadrillas'], ['scoop','Scoop tram necesarios'], ['truck','Camiones BP necesarios']];
 export const CREW_INPUTS=[
  ['raise','Contrapozo · barrenos por turno',12,1,15],
  ['overbreak','Reserva de barrenación por desborde (%)',2,0,100],
@@ -23,7 +23,7 @@ export function monthlyResources({month,works,quantities,blastQuantities={},deta
  let raiseHoles=0,supportArea=0,bolts=0,rolls=0;
  for(const w of works){
   const q=quantities[w.id];
-  if(!(q>1e-9))continue;
+  if(!(q>1e-9)||w.unit==='d')continue;
   const d=details.get(w.id)||{};
   if(w.type==='Tumbe')holes.Tumbe+=q;
   else if(Object.hasOwn(holes,w.type)&&Number.isFinite(d.holesPerShot)&&d.holesPerShot>0){
