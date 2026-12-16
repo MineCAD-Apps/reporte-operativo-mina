@@ -1,4 +1,4 @@
-import {weeklyMatchKeys,weeklyAliasKey,weeklyWorkKey} from './operation-weekly-table.mjs?v=49';
+import {weeklyMatchKeys,weeklyAliasKey,weeklyWorkKey} from './operation-weekly-table.mjs?v=50';
 import {operationKey} from './operation-data.mjs?v=42';
 export function dailyOperationActivity(reports,cutoff,mine,density=null){
   const works=new Map(),seen=new Set();

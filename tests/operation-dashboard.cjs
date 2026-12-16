@@ -69,7 +69,9 @@ function cubeStl() {
   await page.waitForFunction(()=>document.querySelector('.op-view-status').textContent.includes('2 / 2 obras ubicadas'));
   const marker=frame.locator('.dashboard-daily-activity.has-advance'),markBox=await marker.boundingBox();await page.mouse.move(markBox.x+10,markBox.y+5);await page.mouse.down();await page.mouse.move(markBox.x+60,markBox.y+30,{steps:5});await page.mouse.up();await page.waitForTimeout(50);const movedMarker=await marker.boundingBox();assert(Math.abs(movedMarker.x-markBox.x)>20,'Daily activity label can be dragged');
   const area=await page.locator('.op-view').boundingBox();assert(area.width*area.height>1440*900*.25,'Initial viewer must occupy at least one quarter of the viewport');
-  assert.equal(await frame.locator('.dashboard-daily-activity.has-advance').evaluate(e=>getComputedStyle(e).fontSize),'6px');assert.equal(await page.locator('.op-weekly table').evaluate(e=>getComputedStyle(e).fontSize),'8px');
+  assert.equal(await frame.locator('.dashboard-daily-activity.has-advance').evaluate(e=>getComputedStyle(e).fontSize),'8px');assert.equal(await page.locator('.op-weekly table').evaluate(e=>getComputedStyle(e).fontSize),'9px');
+  await page.click('[data-action=text-larger]');await frame.waitForFunction(()=>[...document.querySelectorAll('.dashboard-daily-activity')].every(e=>getComputedStyle(e).fontSize==='9px'));assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('minecad-operation-label-size-v1'))),9);
+  await page.click('[data-action=text-smaller]');await frame.waitForFunction(()=>[...document.querySelectorAll('.dashboard-daily-activity')].every(e=>getComputedStyle(e).fontSize==='8px'));
   const middle=page.locator('[data-split=middle]'),middleBox=await middle.boundingBox(),tableWidth=(await page.locator('.op-weekly').boundingBox()).width,chartWidth=(await page.locator('.op-chart').boundingBox()).width;
   await page.mouse.move(middleBox.x+middleBox.width/2,middleBox.y+middleBox.height/2);await page.mouse.down();await page.mouse.move(middleBox.x-70,middleBox.y+middleBox.height/2,{steps:6});await page.mouse.up();
   assert((await page.locator('.op-weekly').boundingBox()).width<tableWidth-50,'Dragging the middle separator resizes the plan table');assert((await page.locator('.op-chart').boundingBox()).width>chartWidth+50,'Dragging the middle separator gives space to the chart');
@@ -94,8 +96,10 @@ function cubeStl() {
   await page.click('button[data-max=view]');assert((await page.locator('.op-view').boundingBox()).height>area.height);await page.click('button[data-max=view]');
   await page.locator('.op-gantt-name').filter({hasText:'Obra 1'}).last().click();assert(await page.locator('.op-weekly tbody tr.selected').count());
   await frame.waitForFunction(()=>document.querySelectorAll('.dashboard-equipment').length===1);
+  await page.click('[data-action=text-larger]');
   await page.click('button[data-mine=unificacion]');await page.waitForFunction(()=>document.querySelector('.op-gantt-name[title]')?.textContent==='Obra 2');assert.match(await page.locator('[data-metric="0"]').textContent(),/600/);
   await page.click('button[data-mine=santa-maria]');await page.waitForFunction(()=>document.querySelector('.op-gantt-name[title]')?.textContent==='Obra 1');frame=page.frames().find(f=>f.url().includes('dashboard=1'));await frame.waitForFunction(()=>window.__viewer&&document.getElementById('loading-overlay').classList.contains('hidden'));await page.waitForTimeout(250);
+  await frame.locator('.dashboard-daily-activity').first().waitFor({state:'attached'});assert.equal(await frame.locator('.dashboard-daily-activity').first().evaluate(e=>getComputedStyle(e).fontSize),'9px','Label size survives mine changes');
   assert.deepEqual(await frame.evaluate(()=>window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray().slice(0,2)),capturedRotation,'Captured view is restored per mine');
   await page.locator('.op-gantt-name').filter({hasText:'Obra 1'}).last().click();
   await page.locator('[data-action=date]').fill('2026-12-10');await page.locator('[data-action=date]').dispatchEvent('change');assert.match(await page.locator('.op-weekly-period').textContent(),/15\/12/);

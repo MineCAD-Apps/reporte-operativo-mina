@@ -32,11 +32,13 @@
 .op-chart-summary strong{font-size:14px;color:#174e80}
 .op-chart-summary small{display:block;font-size:8px;margin-top:2px}
 .op-chart-summary .op-cutoff{margin:2px 0 0;font-size:8px}
-.op-weekly table{font-size:8px;min-width:272px}
-.op-weekly thead th{font-size:7.2px}
+.op-weekly table{font-size:9px;min-width:272px}
+.op-weekly thead th{font-size:8px}
 .op-weekly th,.op-weekly td{padding:2px;line-height:1.2}
 .op-weekly col.rank{width:16px}.op-weekly col.material{width:30px}.op-weekly col.quantity{width:30px}.op-weekly col.percent{width:40px}
-.op-weekly th:nth-child(2) small{font-size:6.4px}
-.op-weekly-controls,.op-weekly-status,.op-weekly-notes{font-size:7.2px;padding:3px 5px}
+.op-weekly th:nth-child(2) small{font-size:7.2px}
+.op-weekly-controls,.op-weekly-status,.op-weekly-notes{font-size:8px;padding:3px 5px}
 .op-weekly-controls select{font-size:8px;padding:2px 4px}
 .op-weekly-period{margin-top:3px}
+
+.op-label-size{display:inline-flex;align-items:center;gap:3px;font-size:9px;color:#526f85}.op-label-size button{min-width:24px;padding:3px 6px}.op-label-size button:disabled{opacity:.4;cursor:default}
