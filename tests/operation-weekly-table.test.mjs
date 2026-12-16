@@ -37,3 +37,20 @@ assert.equal(result.ambiguous.length,1);assert(result.rows.every(r=>r.real===nul
 result=weeklyOperationTable(namedWeek,[{fecha:week.end,obra:'FTE 1898-273 OTE',metrosLineales:1.5}],week.end,{mine:'santa-maria'});
 assert.equal(result.unmatched.length,1,'Other coordinate differences must not match approximately');
 console.log('PASS: abreviaturas FTE, Ote/Pte, alias Santa Maria 430/435 y prioridad de coincidencias exactas.');
+
+const unificationPairs=[
+ ['Rampa Negativa General','RMP.(-) GENERAL'],
+ ['Rampa Positiva-UH-1770-145','RMP. (+) UH-1770-145'],
+ ['Rampa By-Pass-UH-1780-320','FRENTE BY PASS 250'],
+ ['By-Pass 326 (Hallazgo)','BY-PASS-UH-1845-326'],
+ ['C/pozo-UH-1772-118','C/P VENT. UH-1772-118']
+];
+for(const reverse of [false,true]){
+ const pairs=unificationPairs.map(p=>reverse?[...p].reverse():p);
+ const w={start:week.start,end:week.end,entries:pairs.map(([name],i)=>({id:'U'+i,name,quantity:10}))};
+ const rs=pairs.map(([,obra],i)=>({fecha:week.end,obra,metrosLineales:i+1}));
+ result=weeklyOperationTable(w,rs,week.end,{mine:'unificacion'});
+ assert.equal(result.rows.length,5);assert.equal(result.unmatched.length,0);assert.deepEqual(result.rows.map(r=>r.real),[1,2,3,4,5]);assert.equal(result.totals[0].real,15);
+ result=weeklyOperationTable(w,rs,week.end,{mine:'santa-maria'});assert.equal(result.unmatched.length,5,'Unification aliases never apply to Santa Maria');
+}
+console.log('PASS: cinco equivalencias Unificacion, ambos sentidos, sin duplicar ni mezclar minas.');

@@ -1,10 +1,21 @@
 import {operationKey} from './operation-data.mjs?v=42';
 export const weeklyWorkKey=value=>operationKey(value).replace(/^fte\.?\s+/,'frente ').replace(/\s*[-–—]\s*/g,'-');
-// Confirmed Santa Maria naming discrepancy. Exact matches always take priority.
-export const weeklyAliasKey=(value,mine)=>{
-  const key=weeklyWorkKey(value);
-  return operationKey(mine).replace(/[-_]/g,' ')==='santa maria'&&/^frente 1930-43[05]$/.test(key)?'frente 1930-430':key;
+// Explicit, mine-specific equivalences confirmed by operations. Exact matches take priority.
+const aliases={
+  'santa maria':[['Frente 1930-430','Frente 1930-435']],
+  unificacion:[
+    ['Rampa Negativa General','RMP.(-) GENERAL'],
+    ['Rampa Positiva-UH-1770-145','RMP. (+) UH-1770-145'],
+    ['Rampa By-Pass-UH-1780-320','FRENTE BY PASS 250'],
+    ['By-Pass 326 (Hallazgo)','BY-PASS-UH-1845-326'],
+    ['C/pozo-UH-1772-118','C/P VENT. UH-1772-118']
+  ]
 };
+export function weeklyMatchKeys(value,mine){
+  const key=weeklyWorkKey(value),mineKey=operationKey(mine).replace(/[-_]/g,' '),groups=aliases[mineKey==='unificacion/hallazgo'?'unificacion':mineKey]||[];
+  return groups.map(group=>group.map(weeklyWorkKey)).find(group=>group.includes(key))||[key];
+}
+export const weeklyAliasKey=(value,mine)=>weeklyMatchKeys(value,mine)[0];
 const unit=value=>['t','ton','toneladas'].includes(operationKey(value))?'t':operationKey(value)||'m';
 const material=value=>['m','min','mineral'].includes(operationKey(value))?'M':['t','tepe','tepetate'].includes(operationKey(value))?'T':'';
 const valid=value=>value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value));
@@ -39,7 +50,7 @@ export function weeklyOperationTable(week,reports,cutoff,{metadata=[],density=nu
     row.real+=quantity;row.hasReal=true;const flag=material(report.material);if(flag)row.materials.add(flag);
   }
   const rows=[...grouped.values()].map(row=>{
-    const source=metadata.find(m=>weeklyWorkKey(m.name)===weeklyWorkKey(row.name)),flags=[...row.materials];
+    const source=metadata.find(m=>weeklyAliasKey(m.name,mine)===weeklyAliasKey(row.name,mine)),flags=[...row.materials];
     const real=available&&hasReports&&!row.ambiguous&&(row.plan!==null||row.hasReal)?row.real:null;
     const compliance=row.plan>0&&real!==null?real/row.plan*100:null;
     return {...row,materials:undefined,real,material:row.material||flags.sort().join('/')||material(source?.material)||'—',difference:row.plan!==null&&real!==null?real-row.plan:null,compliance,adherence:compliance===null?null:Math.min(100,compliance)};

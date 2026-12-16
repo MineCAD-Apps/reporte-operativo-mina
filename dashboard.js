@@ -28,7 +28,7 @@ for(const button of document.querySelectorAll('[data-mode]'))button.onclick=asyn
   for(const item of document.querySelectorAll('[data-mode]'))item.setAttribute('aria-pressed',item===button);
   const active=activeMode==='operation';document.body.classList.toggle('operation-mode',active);document.querySelector('.dashboard-grid').hidden=active;document.querySelector('.filter-heading h2').textContent=active?'Consulta operativa · una mina':executiveTitle;
   if(!active){operation?.hide();document.getElementById('operationWorkspace').hidden=true;requestAnimationFrame(()=>Object.values(charts).forEach(chart=>chart.resize()));return;}
-  try{operationLoading??=import('./operation-dashboard.mjs?v=46').then(({createOperationDashboard})=>operation=createOperationDashboard({root:document.getElementById('operationWorkspace'),getData:key=>operationSnapshots.get(key),query:specs=>dashboardClient.call('loadOperationalQueries',specs)}));await operationLoading;if(activeMode==='operation')operation.show();}
+  try{operationLoading??=import('./operation-dashboard.mjs?v=47').then(({createOperationDashboard})=>operation=createOperationDashboard({root:document.getElementById('operationWorkspace'),getData:key=>operationSnapshots.get(key),query:specs=>dashboardClient.call('loadOperationalQueries',specs)}));await operationLoading;if(activeMode==='operation')operation.show();}
   catch(error){operationLoading=null;showError('No se pudo abrir el modo operativo: '+error.message);}
 };
 const colors = { blue: "#3375c2", green: "#23845b", gold: "#e78139", red: "#b52828", purple: "#7257a8" };
