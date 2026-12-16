@@ -24,6 +24,7 @@ function installFixtures(){
     case 'plan_produccion_mensual':datos={metrosLinealesPlan:600*f,tonTumbePlan:1000*f,tonPlantaPlan:5000*f};break;
     case 'stock_patio':datos={stockPatioTon:1500*f,fecha:date};break;
     case 'dias_reportados':datos=Array.from({length:15},(_,i)=>'2026-12-'+String(i+1).padStart(2,'0'));break;
+    case 'perforacion_disparos':datos=[{fecha:date,barrenosDados:100*f}];break;
     case 'consumo_insumos':datos=[{insumo:'DIESEL',cantidad:600*f},{insumo:'EXPLOSIVO',cantidad:300*f},{insumo:'BROCA',cantidad:9*f},{insumo:'BARRA',cantidad:3*f}];break;
     case 'barrenacion':datos=[{...period,responsable:'Supervisor '+f,metrosLineales:5*f,m3:0}];break;
     default:throw Error(q.action);
@@ -46,7 +47,7 @@ function installFixtures(){
   assert.match(await field('santa-maria','tumblePlanChart').textContent(),/100\.0 t/);assert.match(await field('unificacion','tumblePlanChart').textContent(),/240\.0 t/);
   assert.equal(await field('santa-maria','kpiAvailability').textContent(),'100.0%');assert.equal(await field('unificacion','kpiAvailability').textContent(),'50.0%');
   assert.equal(await page.locator('#kpiPlantillaActual').textContent(),'112');
-  const queries=await page.evaluate(()=>window.__requests.at(-1));assert.equal(queries.filter(q=>q.action==='seguridad').length,1);assert.equal(queries.filter(q=>q.action==='personal').length,1);assert.equal(new Set(queries.map(q=>q.id)).size,queries.length);assert.equal(queries.length,31);
+  const queries=await page.evaluate(()=>window.__requests.at(-1));assert.equal(queries.filter(q=>q.action==='seguridad').length,1);assert.equal(queries.filter(q=>q.action==='personal').length,1);assert.equal(new Set(queries.map(q=>q.id)).size,queries.length);assert.equal(queries.length,33);
   assert.deepEqual(await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(x=>x.id);return ids.filter((id,i)=>ids.indexOf(id)!==i)}),[],'No duplicate field or chart IDs');
   for(const size of [{width:1440,height:900},{width:1366,height:768},{width:1920,height:1080},{width:390,height:844}]){
    await page.setViewportSize(size);await page.waitForTimeout(350);
@@ -61,7 +62,7 @@ function installFixtures(){
   await page.evaluate(()=>window.__failMine=true);await page.click('#applyFilters');await page.waitForFunction(()=>!document.getElementById('applyFilters').disabled);
   assert(await mine('unificacion').evaluate(el=>el.classList.contains('is-stale')));assert(!await mine('santa-maria').evaluate(el=>el.classList.contains('is-stale')));assert.match(await page.locator('#errorBox').textContent(),/Unificación/);
   await page.evaluate(()=>window.__failMine=false);await page.fill('#filterFrom','2027-01-01');await page.fill('#filterTo','2027-01-31');await page.click('#applyFilters');await page.waitForFunction(()=>document.getElementById('statusText').textContent==='Ambas minas actualizadas');
-  assert.equal((await page.evaluate(()=>window.__requests.at(-1))).length,25,'Future months must not query an inverted date range');
-  assert.deepEqual(errors,[]);console.log('PASS: two mines, scoped densities/metas, global data queried once, 31-query batch, dates, partial failure, responsive layout and details.');
+  assert.equal((await page.evaluate(()=>window.__requests.at(-1))).length,23,'Future months must not query an inverted date range');
+  assert.deepEqual(errors,[]);console.log('PASS: two mines, scoped densities/metas, global data queried once, 33-query batch, dates, partial failure, responsive layout and details.');
  }finally{await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
