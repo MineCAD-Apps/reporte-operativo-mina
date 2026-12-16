@@ -1,11 +1,11 @@
-import {loadOperationWeeks} from './operation-weekly-source.mjs?v=47';
-import {weeklyOperationTable,weeklyWorkKey} from './operation-weekly-table.mjs?v=47';
+import {loadOperationWeeks} from './operation-weekly-source.mjs?v=48';
+import {weeklyOperationTable,weeklyWorkKey} from './operation-weekly-table.mjs?v=48';
 import {operationKey} from './operation-data.mjs?v=42';
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const num=v=>v===null?'—':Number(v).toLocaleString('es-MX',{maximumFractionDigits:2});
 const pct=v=>v===null?'—':Number(v).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
 const short=d=>d?d.slice(8)+'/'+d.slice(5,7):'—';
-export function createWeeklyWidget({root,query,onSelect}){
+export function createWeeklyWidget({root,query,onSelect,onWeekChange=()=>{}}){
   root.innerHTML='<header><strong>Plan semanal · operación</strong><button type="button" data-max="weekly" aria-label="Maximizar tabla semanal">⛶</button></header><div class="op-weekly-controls"><label>Semana <select aria-label="Semana del plan"></select></label><p class="op-weekly-period" role="status"></p></div><div class="op-weekly-scroll"><table><colgroup><col class="rank"><col class="work"><col class="material"><col class="quantity"><col class="quantity"><col class="percent"><col class="percent"></colgroup><thead><tr><th scope="col">#</th><th scope="col">OBRAS</th><th scope="col">MIN/<br>TEPE</th><th scope="col">PLAN</th><th scope="col">REAL</th><th scope="col">CUMPL.</th><th scope="col">APEGO</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div><p class="op-weekly-status" role="status">Consultando el plan mensual publicado…</p><details class="op-weekly-notes"><summary>Fuente y criterios</summary><p>Plan completo de la semana publicada; real acumulado de los reportes diarios de Mina hasta el corte indicado. Apego por obra y global limitado al 100%. No se suman metros y toneladas. No incluye desbordes. Reconoce FTE como Frente y las equivalencias de nombres confirmadas para cada mina; las coincidencias exactas tienen prioridad.</p><div></div></details>';
   const select=root.querySelector('select'),body=root.querySelector('tbody'),foot=root.querySelector('tfoot'),period=root.querySelector('.op-weekly-period'),status=root.querySelector('.op-weekly-status'),cache=new Map();
   let current=null,source=null,generation=0,realGeneration=0,selectedName='',selectedWeek='',state=null;
@@ -21,7 +21,7 @@ export function createWeeklyWidget({root,query,onSelect}){
     highlight();
   }
   async function loadReal(){
-    const week=source?.weeks.find(w=>w.key===select.value);selectedWeek=select.value;const request=++realGeneration;body.replaceChildren();foot.replaceChildren();
+    const week=source?.weeks.find(w=>w.key===select.value);selectedWeek=select.value;onWeekChange(week);const request=++realGeneration;body.replaceChildren();foot.replaceChildren();
     if(!week){period.textContent='Sin semana publicada para el corte '+short(current?.snapshot.period.cutoff);status.textContent='Selecciona una semana disponible o publica el plan mensual correspondiente.';return;}
     const cutoff=current.snapshot.period.cutoff<week.end?current.snapshot.period.cutoff:week.end;
     if(cutoff<week.start){render(week,[],[],true);status.textContent='Semana futura; todavía no corresponde calcular el real.';return;}
@@ -40,16 +40,16 @@ export function createWeeklyWidget({root,query,onSelect}){
     async update({mine,snapshot}){
       const same=current?.mine.key===mine.key&&current.snapshot.period.month===snapshot.period.month&&current.snapshot.period.cutoff===snapshot.period.cutoff;
       if(current?.mine.key===mine.key&&current.snapshot===snapshot)return;
-      current={mine,snapshot};source=null;state=null;realGeneration++;const request=++generation;selectedName='';body.replaceChildren();foot.replaceChildren();select.replaceChildren();period.textContent='';status.textContent='Consultando el plan mensual publicado…';
+      onWeekChange(null);current={mine,snapshot};source=null;state=null;realGeneration++;const request=++generation;selectedName='';body.replaceChildren();foot.replaceChildren();select.replaceChildren();period.textContent='';status.textContent='Consultando el plan mensual publicado…';
       const cacheKey=mine.key+'|'+snapshot.period.month;
       try{
         let saved=cache.get(cacheKey);if(saved?.snapshot!==snapshot){saved={snapshot,promise:loadOperationWeeks(mine,snapshot.period.month)};cache.set(cacheKey,saved);}const result=await saved.promise;if(request!==generation)return;
         source=result;const options=[new Option('Selecciona semana',''),...result.weeks.map(w=>new Option(short(w.start)+' – '+short(w.end),w.key))];select.replaceChildren(...options);
         const preferred=same&&result.weeks.some(w=>w.key===selectedWeek)?selectedWeek:result.weeks.find(w=>w.start<=snapshot.period.cutoff&&w.end>=snapshot.period.cutoff)?.key||'';select.value=preferred;
         root.querySelector('.op-weekly-notes div').textContent=[...new Set(result.weeks.map(w=>w.source)),...result.warnings].join(' · ');
-        if(!result.weeks.length){status.textContent=result.warnings.join(' · ')||'No hay plan semanal publicado para el mes seleccionado.';return;}
+        if(!result.weeks.length){onWeekChange(null);status.textContent=result.warnings.join(' · ')||'No hay plan semanal publicado para el mes seleccionado.';return;}
         await loadReal();
-      }catch(error){if(request===generation){cache.delete(cacheKey);status.textContent='No se pudo cargar el plan semanal: '+error.message;}}
+      }catch(error){if(request===generation){cache.delete(cacheKey);onWeekChange(null);status.textContent='No se pudo cargar el plan semanal: '+error.message;}}
     },
     select(name){selectedName=name||'';highlight();},
     clear(){generation++;realGeneration++;current=null;source=null;state=null;selectedName='';selectedWeek='';body.replaceChildren();foot.replaceChildren();select.replaceChildren();period.textContent='';status.textContent='Esperando los datos de la mina…';}

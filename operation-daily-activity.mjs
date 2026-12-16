@@ -1,4 +1,4 @@
-import {weeklyMatchKeys,weeklyAliasKey} from './operation-weekly-table.mjs?v=47';
+import {weeklyMatchKeys,weeklyAliasKey,weeklyWorkKey} from './operation-weekly-table.mjs?v=48';
 import {operationKey} from './operation-data.mjs?v=42';
 export function dailyOperationActivity(reports,cutoff,mine,density=null){
   const works=new Map(),seen=new Set();
@@ -14,4 +14,17 @@ export function dailyOperationActivity(reports,cutoff,mine,density=null){
   }
   const n=v=>Number(v).toLocaleString('es-MX',{maximumFractionDigits:2});
   return [...works.values()].map(item=>({...item,text:[item.metres?n(item.metres)+' m':'',item.tonnes?n(item.tonnes)+' t de tumbe':'',item.volume?n(item.volume)+' m³ de tumbe':''].filter(Boolean).join(' · ')}));
+}
+
+export function planOperationLabels(entries,activity,mine){
+  const planned=[...new Map((entries||[]).filter(e=>Number(e.quantity)>0&&!/desborde/i.test(e.name)).map(e=>[weeklyWorkKey(e.name),e])).values()],used=new Set();
+  const labels=planned.map(entry=>{
+    let matches=activity.filter(item=>weeklyWorkKey(item.name)===weeklyWorkKey(entry.name));
+    if(!matches.length)matches=activity.filter(item=>weeklyAliasKey(item.name,mine)===weeklyAliasKey(entry.name,mine));
+    const ambiguous=planned.filter(p=>weeklyAliasKey(p.name,mine)===weeklyAliasKey(entry.name,mine)).length>1;
+    const item=matches.length===1&&(!ambiguous||weeklyWorkKey(matches[0].name)===weeklyWorkKey(entry.name))?matches[0]:null;
+    if(item)used.add(item);
+    return {...(item||{}),name:entry.name,matchKeys:weeklyMatchKeys(entry.name,mine),hasAdvance:!!item,text:item?.text||'',planned:true};
+  });
+  return [...labels,...activity.filter(item=>!used.has(item)).map(item=>({...item,hasAdvance:true,planned:false}))];
 }

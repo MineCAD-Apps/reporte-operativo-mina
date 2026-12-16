@@ -37,3 +37,5 @@ La tabla lee los planes mensuales publicados mediante el lector compartido de Un
 Cumplimiento = REAL / PLAN; apego por obra = min(cumplimiento, 100%). Apego TOTAL = min(sum(REAL) / sum(PLAN), 100%), según el criterio acordado. Los totales se separan por unidad. Las obras sin meta semanal no reciben porcentajes inventados y los nombres ambiguos se identifican.
 
 node tests/operation-weekly-table.test.mjs reproduce el ejemplo de 36 m plan y 19.77 m real, con 54.92% de cumplimiento y apego total. MINECAD_TEST_REAL=1 añade a la prueba de navegador la lectura de los Excel reales del checkout Underground.
+
+El visor operativo etiqueta todas las obras con meta de la semana seleccionada. Sin avance del día de corte: café y solo nombre; con avance: verde, nombre y cantidad. Las etiquetas conservan el anclaje al inicio de la línea y pueden arrastrarse. Se retiró el control temporal Configurar vista; se mantienen los encuadres publicados y guardados.
