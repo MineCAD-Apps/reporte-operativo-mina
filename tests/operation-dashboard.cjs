@@ -56,17 +56,26 @@ function cubeStl() {
   let frame=page.frames().find(f=>f.url().includes('dashboard=1'));await page.waitForFunction(()=>document.querySelectorAll('.op-gantt-row').length===2);frame=page.frames().find(f=>f.url().includes('dashboard=1'));
   await frame.waitForFunction(()=>window.__viewer&&document.getElementById('loading-overlay').classList.contains('hidden'));
   assert.equal(await page.locator('#operationWorkspace iframe').count(),1);assert.match(await page.locator('.op-plan-note').textContent(),/2026-12-01/);
+  const sideMetrics=await page.locator('.op-metrics').boundingBox(),sideDetail=await page.locator('.op-details').boundingBox(),viewBox=await page.locator('.op-view').boundingBox();
+  assert(sideMetrics.x>sideDetail.x,'KPIs must be beside the operational detail');assert(Math.abs(sideMetrics.y-viewBox.y)<2&&Math.abs(sideMetrics.height-viewBox.height)<2,'KPIs share the right-hand viewer height');
+  const rock=await frame.evaluate(()=>{let model;window.__viewer.scene.traverse(o=>{if(o.isMesh&&o.material.userData.rockEnabled)model=o});return {color:model.material.color.getHex(),opacity:model.material.opacity,transparent:model.material.transparent}});assert.deepEqual(rock,{color:0x248bd1,opacity:.18,transparent:true});
   const area=await page.locator('.op-view').boundingBox();assert(area.width*area.height>1440*900*.25,'Initial viewer must occupy at least one quarter of the viewport');
   const canvas=frame.locator('#canvas-container>canvas'),rect=await canvas.boundingBox();
   const before=await frame.evaluate(()=>({rotation:window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray(),camera:window.__viewer.camera.position.toArray()}));
-  await page.mouse.move(rect.x+rect.width*.5,rect.y+rect.height*.5);await page.mouse.down();await page.mouse.move(rect.x+rect.width*.5+50,rect.y+rect.height*.5+25,{steps:7});await page.mouse.up();await page.waitForTimeout(80);
+  await page.mouse.move(rect.x+rect.width*.2,rect.y+rect.height*.2);await page.mouse.down();await page.mouse.move(rect.x+rect.width*.2+50,rect.y+rect.height*.2+25,{steps:7});await page.mouse.up();await page.waitForTimeout(80);
   const after=await frame.evaluate(()=>({rotation:window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray(),camera:window.__viewer.camera.position.toArray()}));assert.deepEqual(after.rotation,before.rotation,'Left drag pans without orbit');assert.notDeepEqual(after.camera,before.camera);
+  for(const mode of ['planta','longitudinal']){
+    await page.click('[data-action='+mode+']');await page.waitForTimeout(80);
+    const extent=await frame.evaluate(()=>{const {scene,camera}=window.__viewer,group=scene.children.find(o=>o.isGroup);let maximum=0;scene.traverse(o=>{if(o.isMesh&&o.material.userData.rockEnabled){const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld).project(camera);maximum=Math.max(maximum,Math.abs(v.x),Math.abs(v.y))}}});return {maximum,rotation:group.rotation.toArray().slice(0,2)}});
+    assert(extent.maximum<=.95,'Preset must fit the mine without manual zoom');assert.deepEqual(extent.rotation,[0,0],'Plan and longitudinal do not inherit the configured isometric orbit');
+  }
+  await page.click('[data-action=isometrico]');await page.waitForTimeout(70);
   await page.click('[data-action=configure]');await frame.locator('.dashboard-camera-config').waitFor({state:'visible'});
   await page.mouse.move(rect.x+rect.width*.65,rect.y+rect.height*.35);await page.mouse.down();await page.mouse.move(rect.x+rect.width*.65+30,rect.y+rect.height*.35+15,{steps:5});await page.mouse.up();
-  await frame.locator('[data-action=save]').click();const captured=await frame.evaluate(()=>JSON.parse(localStorage.getItem('minecad-dashboard-views-v1')));assert(captured.mines['Santa-María'].planta.center.every(Number.isFinite));
+  await frame.locator('[data-action=save]').click();const captured=await frame.evaluate(()=>JSON.parse(localStorage.getItem('minecad-dashboard-views-v1')));assert(captured.mines['Santa-María'].isometrico.center.every(Number.isFinite));
   const downloadPromise=page.waitForEvent('download');await frame.locator('[data-action=export]').click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'dashboard-views.json');
   await frame.locator('[data-action=close]').click();await page.click('[data-action=reset]');await page.waitForTimeout(70);
-  assert.deepEqual(await frame.evaluate(()=>window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray().slice(0,2)),captured.mines['Santa-María'].planta.rotation.map(v=>v*Math.PI/180));
+  assert.deepEqual(await frame.evaluate(()=>window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray().slice(0,2)),captured.mines['Santa-María'].isometrico.rotation.map(v=>v*Math.PI/180));
   const divider=page.locator('[data-split=top]'),split=await divider.boundingBox(),originalHeight=(await page.locator('.op-gantt').boundingBox()).height;
   await page.mouse.move(split.x+split.width/2,split.y+split.height/2);await page.mouse.down();await page.mouse.move(split.x+split.width/2,split.y-80,{steps:8});await page.mouse.up();assert((await page.locator('.op-gantt').boundingBox()).height>originalHeight+50);
   assert(await page.evaluate(()=>localStorage.getItem('minecad-operation-layout-v1')));
@@ -75,13 +84,13 @@ function cubeStl() {
   await page.click('[data-tab=equipment]');await page.waitForFunction(()=>document.querySelector('.op-details').textContent.includes('ST-1'));await frame.waitForFunction(()=>document.querySelectorAll('.dashboard-equipment').length===1,{},{timeout:4000}).catch(async e=>{console.log('DETAIL',await page.locator('.op-details').textContent());console.log('MARKERS',await frame.locator('.dashboard-equipment').count());console.log('ERRORS',errors);throw e;});
   await page.click('button[data-mine=unificacion]');await page.waitForFunction(()=>document.querySelector('.op-gantt-name[title]')?.textContent==='Obra 2');assert.match(await page.locator('[data-metric="0"]').textContent(),/600/);
   await page.click('button[data-mine=santa-maria]');await page.waitForFunction(()=>document.querySelector('.op-gantt-name[title]')?.textContent==='Obra 1');frame=page.frames().find(f=>f.url().includes('dashboard=1'));await frame.waitForFunction(()=>window.__viewer&&document.getElementById('loading-overlay').classList.contains('hidden'));await page.waitForTimeout(250);
-  assert.deepEqual(await frame.evaluate(()=>window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray().slice(0,2)),captured.mines['Santa-María'].planta.rotation.map(v=>v*Math.PI/180),'Captured view is restored per mine');
+  assert.deepEqual(await frame.evaluate(()=>window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray().slice(0,2)),captured.mines['Santa-María'].isometrico.rotation.map(v=>v*Math.PI/180),'Captured view is restored per mine');
   await page.locator('.op-gantt-name').filter({hasText:'Obra 1'}).last().click();
   await page.locator('[data-action=date]').fill('2026-12-10');await page.locator('[data-action=date]').dispatchEvent('change');assert.match(await page.locator('.op-details').textContent(),/Sin medición/);
   await page.locator('[data-action=date]').fill('2026-12-16');await page.locator('[data-action=date]').dispatchEvent('change');assert.match(await page.locator('.op-details').textContent(),/100 m/);
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(150);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert(await page.locator('.op-side').isVisible());
   if(process.env.MINECAD_TEST_OUTPUT)await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'operation-mobile.png'),fullPage:true});
-  await page.setViewportSize({width:1440,height:900});await page.waitForTimeout(150);
+  await page.setViewportSize({width:1440,height:900});await page.waitForTimeout(150);assert(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+15),'Desktop layout must fit after returning from a scrolled mobile layout');
   if(process.env.MINECAD_TEST_OUTPUT){fs.mkdirSync(process.env.MINECAD_TEST_OUTPUT,{recursive:true});await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'operation.png'),fullPage:true});}
   await page.click('[data-mode=executive]');assert(await page.locator('.dashboard-grid').isVisible());assert(!await page.locator('#operationWorkspace').isVisible());assert.equal(await page.locator('.mine-panel').count(),2);
   await page.waitForTimeout(100);const rendered=await frame.evaluate(()=>window.__viewer.renderer.info.render.frame);await page.waitForTimeout(150);assert.equal(await frame.evaluate(()=>window.__viewer.renderer.info.render.frame),rendered,'Hidden operational viewer must stop rendering');

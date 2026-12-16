@@ -3,3 +3,12 @@
 .op-view>header{flex-wrap:wrap}.op-view-status{min-width:0}
 
 @media(max-width:600px){.operation-workspace{min-height:1250px}.op-layout{min-height:1000px}.op-upper{grid-template-columns:1fr;grid-template-rows:minmax(250px,1fr) minmax(220px,.7fr);gap:8px}.op-side{display:grid;min-height:220px}.op-upper>.op-separator{display:none}}
+
+/* KPI rail shares the viewer height and remains adjustable independently. */
+.op-side{--metrics:36%;grid-template-columns:minmax(0,1fr) 8px minmax(95px,var(--metrics));grid-template-rows:minmax(0,1fr)}
+.op-side-stack{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,var(--chart)) 8px minmax(0,1fr)}
+.op-side>.op-metrics{min-width:0;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:auto repeat(4,minmax(0,1fr));gap:6px}
+.op-side>.op-metrics>div{min-width:0;min-height:0;overflow:auto;align-content:center;padding:6px 8px}
+.op-side>.op-metrics strong{font-size:clamp(12px,1.1vw,17px)}
+.op-cutoff{font-size:9px;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:600px){.op-side{grid-template-columns:minmax(0,1fr) 8px minmax(95px,var(--metrics))}.op-side>.op-metrics{grid-template-columns:1fr}.op-side>.op-metrics>div{padding:4px 5px}.op-side>.op-metrics span,.op-side>.op-metrics small{font-size:8px}.op-side-stack{min-height:220px}}

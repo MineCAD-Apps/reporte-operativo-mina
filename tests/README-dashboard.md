@@ -24,4 +24,6 @@ node tests/operation-data.test.mjs comprueba periodos oficiales y reportes diari
 
 node tests/operation-dashboard.cjs sirve ambos repositorios localmente. Define MINECAD_UNDERGROUND_ROOT con el checkout de Underground, MINECAD_CHART_JS con Chart.js y las mismas variables de Playwright anteriores. Verifica el modo ejecutivo sin WebGL, un único visor por mina, paneo izquierdo, configuración WCS, exportación, divisores, maximización, equipos y Gantt. Los datos de esta prueba son simulados.
 
-Para preparar encuadres reales: abre Operativo, elige mina, pulsa Configurar vista, acomoda Planta y Longitudinal y guarda cada encuadre. Se guardan en el navegador. Exportar vistas descarga dashboard-views.json; publícalo en la raíz del repositorio Underground para compartirlo con todos.
+Para preparar encuadres reales: abre Operativo, elige mina, pulsa Configurar vista, acomoda Isométrico y guarda el encuadre de cada mina. Se guardan en el navegador. Exportar vistas descarga dashboard-views.json; publícalo en la raíz del repositorio Underground para compartirlo con todos.
+
+Planta y Longitudinal recuperan el rumbo de cada mina y ejecutan zoom extent. Isométrico es la vista inicial y guarda el ángulo manual. Los indicadores están en una columna ajustable a la derecha de la gráfica y el detalle.
