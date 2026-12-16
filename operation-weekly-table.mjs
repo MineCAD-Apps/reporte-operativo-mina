@@ -1,12 +1,17 @@
 import {operationKey} from './operation-data.mjs?v=42';
-export const weeklyWorkKey=value=>operationKey(value).replace(/\s*[-–—]\s*/g,'-');
+export const weeklyWorkKey=value=>operationKey(value).replace(/^fte\.?\s+/,'frente ').replace(/\s*[-–—]\s*/g,'-');
+// Confirmed Santa Maria naming discrepancy. Exact matches always take priority.
+const workAlias=(value,mine)=>{
+  const key=weeklyWorkKey(value);
+  return operationKey(mine).replace(/[-_]/g,' ')==='santa maria'&&/^frente 1930-43[05]$/.test(key)?'frente 1930-430':key;
+};
 const unit=value=>['t','ton','toneladas'].includes(operationKey(value))?'t':operationKey(value)||'m';
 const material=value=>['m','min','mineral'].includes(operationKey(value))?'M':['t','tepe','tepetate'].includes(operationKey(value))?'T':'';
 const valid=value=>value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value));
 
 // Plan: whole published week. Real: daily Mine reports through the stated cutoff.
 // Aggregate adherence follows the agreed global rule, capped at 100%.
-export function weeklyOperationTable(week,reports,cutoff,{metadata=[],density=null,reportedDays=[],available=true}={}){
+export function weeklyOperationTable(week,reports,cutoff,{metadata=[],density=null,reportedDays=[],available=true,mine=''}={}){
   const grouped=new Map(),unmatched=[],ambiguous=[];
   for(const entry of week.entries||[]){
     if(valid(entry.quantity)?Number(entry.quantity)<0:entry.quantity!==null&&entry.quantity!==undefined&&entry.quantity!=='')continue;
@@ -25,10 +30,12 @@ export function weeklyOperationTable(week,reports,cutoff,{metadata=[],density=nu
       u='t';if(valid(report.tonelaje))quantity=Number(report.tonelaje);else if(valid(report.m3)&&density>0)quantity=Number(report.m3)*density;
     }
     if(quantity===null||quantity<=0)continue;
-    const matches=[...grouped.values()].filter(row=>row.unit===u&&weeklyWorkKey(row.name)===weeklyWorkKey(report.obra));
+    const candidates=[...grouped.values()].filter(row=>row.unit===u);
+    let matches=candidates.filter(row=>weeklyWorkKey(row.name)===weeklyWorkKey(report.obra));
+    if(!matches.length)matches=candidates.filter(row=>workAlias(row.name,mine)===workAlias(report.obra,mine));
     if(matches.length>1){ambiguous.push(report);for(const row of matches)row.ambiguous=true;continue;}
     let row=matches[0];
-    if(!row){const id='extra:'+operationKey(report.obra)+'|'+u;row=grouped.get(id);if(!row){row={id,name:report.obra,unit:u,plan:null,real:0,material:'',materials:new Set(),hasReal:false,unplanned:true};grouped.set(id,row);}unmatched.push(report);}
+    if(!row){const id='extra:'+weeklyWorkKey(report.obra)+'|'+u;row=grouped.get(id);if(!row){row={id,name:report.obra,unit:u,plan:null,real:0,material:'',materials:new Set(),hasReal:false,unplanned:true};grouped.set(id,row);}unmatched.push(report);}
     row.real+=quantity;row.hasReal=true;const flag=material(report.material);if(flag)row.materials.add(flag);
   }
   const rows=[...grouped.values()].map(row=>{

@@ -1,4 +1,4 @@
-const CACHE_NAME = "minecad-control-shell-v44";
+const CACHE_NAME = "minecad-control-shell-v45";
 
 const APP_SHELL = [
   "./",
@@ -17,15 +17,15 @@ const APP_SHELL = [
   "./app.js",
   "./catalogos-loader.js",
   "./dashboard.js",
-  "./dashboard.js?v=operation-44",
+  "./dashboard.js?v=operation-45",
   "./dashboard.css?v=compact-41",
   "./dashboard-data.mjs?v=41",
-  "./operation-dashboard.mjs?v=44",
+  "./operation-dashboard.mjs?v=45",
   "./operation-data.mjs?v=42",
-  "./operation-weekly-source.mjs?v=44",
-  "./operation-weekly-table.mjs?v=44",
-  "./operation-weekly-widget.mjs?v=44",
-  "./operation-dashboard.css?v=44",
+  "./operation-weekly-source.mjs?v=45",
+  "./operation-weekly-table.mjs?v=45",
+  "./operation-weekly-widget.mjs?v=45",
+  "./operation-dashboard.css?v=45",
   "./reportes.js",
   "./catalogos.json",
   "./manifest.json",

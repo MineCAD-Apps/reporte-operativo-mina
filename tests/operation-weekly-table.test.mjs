@@ -14,3 +14,26 @@ result=weeklyOperationTable(mixed,[...reports,{fecha:'2026-12-01',obra:'Rebaje',
 const duplicate={...week,entries:[{id:'A',name:'Frente',quantity:10},{id:'B',name:'Frente',quantity:10}]};result=weeklyOperationTable(duplicate,[{fecha:'2026-12-01',obra:'Frente',metrosLineales:4}],'2026-12-01');assert.equal(result.ambiguous.length,1);assert(result.rows.every(row=>row.real===null));
 assert.equal(weeklyOperationTable({start:week.start,end:week.end,entries:[{id:'H',name:'Frente 1910-530 Pte',quantity:4.5}]},[{fecha:'2026-12-01',obra:'FRENTE 1910 – 530 PTE',metrosLineales:1.5}],'2026-12-01').rows[0].real,1.5,'Equivalent hyphen spacing must match without fuzzy names');
 console.log('PASS: tabla del ejemplo, apego global acordado, corte diario, desbordes, unidades y coincidencias ambiguas.');
+
+const namedWeek={start:week.start,end:week.end,entries:[
+ {id:'E',name:'Frente 1898-272 Ote',quantity:4.5},
+ {id:'W',name:'Frente 1898-272 Pte',quantity:4.5},
+ {id:'N',name:'Frente 1930-435',quantity:4.5}
+]};
+const namedReports=[
+ {fecha:week.end,obra:'FTE 1898 - 272 OTE',metrosLineales:1.5},
+ {fecha:week.end,obra:'FTE. 1898-272 PTE',metrosLineales:2},
+ {fecha:week.end,obra:'FTE 1930-430',metrosLineales:3}
+];
+result=weeklyOperationTable(namedWeek,namedReports,week.end,{mine:'santa-maria'});
+assert.deepEqual(result.rows.map(r=>r.real),[1.5,2,3]);assert.equal(result.unmatched.length,0);
+assert.equal(result.totals[0].real,6.5);
+result=weeklyOperationTable(namedWeek,namedReports,week.end,{mine:'unificacion'});
+assert.equal(result.rows[2].real,0);assert.equal(result.unmatched.length,1,'The numeric alias is restricted to Santa Maria');
+result=weeklyOperationTable({...namedWeek,entries:[...namedWeek.entries,{id:'X',name:'Frente 1930-430',quantity:5}]},namedReports,week.end,{mine:'santa-maria'});
+assert.equal(result.rows[2].real,0);assert.equal(result.rows[3].real,3,'Exact 430 takes priority over the confirmed alias');
+result=weeklyOperationTable({...namedWeek,entries:[namedWeek.entries[0],{id:'dup',name:'FTE 1898-272 Ote',quantity:5}]},[namedReports[0]],week.end,{mine:'santa-maria'});
+assert.equal(result.ambiguous.length,1);assert(result.rows.every(r=>r.real===null),'Equivalent duplicate plan names must remain ambiguous');
+result=weeklyOperationTable(namedWeek,[{fecha:week.end,obra:'FTE 1898-273 OTE',metrosLineales:1.5}],week.end,{mine:'santa-maria'});
+assert.equal(result.unmatched.length,1,'Other coordinate differences must not match approximately');
+console.log('PASS: abreviaturas FTE, Ote/Pte, alias Santa Maria 430/435 y prioridad de coincidencias exactas.');

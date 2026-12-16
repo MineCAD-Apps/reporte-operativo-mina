@@ -1,4 +1,4 @@
-import {createWeeklyWidget} from './operation-weekly-widget.mjs?v=44';
+import {createWeeklyWidget} from './operation-weekly-widget.mjs?v=45';
 import {DASHBOARD_MINES} from './dashboard-data.mjs?v=41';
 import {operationKey,day,date,operationActualQueries,matchOperationActual,operationPlanned,operationEquipment} from './operation-data.mjs?v=42';
 const CHANNEL='minecad-operation-v1',LAYOUT='minecad-operation-layout-v2';
