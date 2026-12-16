@@ -1,4 +1,4 @@
-const CACHE_NAME = "minecad-control-shell-v50";
+const CACHE_NAME = "minecad-control-shell-v51-insumos";
 
 const APP_SHELL = [
   "./",
@@ -17,9 +17,12 @@ const APP_SHELL = [
   "./app.js",
   "./catalogos-loader.js",
   "./dashboard.js",
-  "./dashboard.js?v=operation-50",
-  "./dashboard.css?v=compact-41",
-  "./dashboard-data.mjs?v=41",
+  "./insumos-kpi.mjs?v=51",
+  "./insumos-panel.mjs?v=51",
+  "./consumos-unificacion.json?v=51",
+  "./dashboard.js?v=insumos-51",
+  "./dashboard.css?v=insumos-51",
+  "./dashboard-data.mjs?v=51",
   "./operation-dashboard.mjs?v=50",
   "./operation-data.mjs?v=42",
   "./operation-weekly-source.mjs?v=50",

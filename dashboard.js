@@ -1,5 +1,7 @@
+import {monthPeriod} from './insumos-kpi.mjs?v=51';
+import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=51';
 import {PlanningClient} from './reportes-client.mjs';
-import {DASHBOARD_MINES,dashboardPeriod,dashboardQueries,dashboardResults} from './dashboard-data.mjs?v=41';
+import {DASHBOARD_MINES,dashboardPeriod,dashboardQueries,dashboardResults} from './dashboard-data.mjs?v=51';
 "use strict";
 const API_URL = "https://script.google.com/macros/s/AKfycbzstqms0HqJ5wWqt8oECspm9VkqRy5i5cYrMQ3kY3rhYADVnttDVu2He9tZuCu44w7p/exec";
 let renderRoot=null;
@@ -13,6 +15,7 @@ for(const mine of DASHBOARD_MINES){
   root.querySelector('[data-field="mineTitle"]').textContent=mine.name;
   mineRoots.set(mine.key,root);document.getElementById('minePanels').append(fragment);
 }
+const inputsPanels = new Map([...mineRoots].map(([key,root])=>[key,createInputsPanel(root)]));
 Chart.defaults.font.size=9;
 Chart.defaults.font.family='Inter, system-ui, sans-serif';
 Chart.defaults.plugins.legend.labels.boxWidth=10;
@@ -93,18 +96,20 @@ async function load() {
   const from=$('filterFrom').value,to=$('filterTo').value;
   if(!from||!to||from>to)return alert('Selecciona un rango de fechas válido.');
   const button=$('applyFilters');button.disabled=true;button.textContent='Consultando…';$('statusText').textContent='Consultando ambas minas…';clearError();$('dashboardConnection').hidden=true;
+  for(const panel of inputsPanels.values())panel.invalidate('Actualizando el acumulado mensual…');
   const period=dashboardPeriod(from,to,iso(new Date())),queries=dashboardQueries(period);
   const stale=(root,message)=>{root.classList.add('is-stale');root.querySelector('[data-field="mineStatus"]').textContent=message;};
   try{
     const response=await dashboardClient.call('loadOperationalQueries',queries);
     const {results,errors}=dashboardResults(queries,response),messages=[];
+    const archiveResult=await loadWeeklyArchive();
     for(const [id,render] of [['safety',renderSafety],['people',renderPersonal]]){
       if(errors.has(id))messages.push((id==='safety'?'Seguridad':'Personal')+': '+errors.get(id));
       else render(results.get(id)?.datos||{});
     }
     let updated=0;
     for(const mine of DASHBOARD_MINES){
-      const root=mineRoots.get(mine.key),failures=[...errors].filter(([id])=>id.startsWith(mine.key+':')||id==='catalogs');
+      const root=mineRoots.get(mine.key),failures=[...errors].filter(([id])=>(id.startsWith(mine.key+':')&&!['inputs','monthDrilling'].includes(id.split(':').at(-1)))||id==='catalogs');
       if(failures.length){stale(root,'Sin actualizar · revisa la conexión');messages.push(mine.name+': '+failures.map(([id,error])=>id.split(':').at(-1)+' · '+error).join(' | '));continue;}
       renderRoot=root;
       try{
@@ -112,9 +117,10 @@ async function load() {
         renderProduction(data('production'),raw('production'));renderFleet(data('equipment'),data('movements'),data('mp'));renderMp(data('mp'));renderPlant(data('shipments'));renderStope(data('stope'));renderExploration(data('exploration'));
         const hasMonth=period.cutoff>=period.monthStart;
         renderExecutiveMonth({...period,mine:mine.value,plan:raw('plan')?.datos??null,stock:raw('stock')?.datos??null,days:data('days'),shipments:data('monthShipments'),drilling:data('monthProduction'),drillingMeta:raw('monthProduction')||{},catalogs:results.get('catalogs')?.datos||[],daysOk:hasMonth,shipmentsOk:hasMonth,drillingOk:hasMonth,catalogsOk:true});
-        renderInputs(data('inputs'),data('shipments'),true,true);renderReportedWorks(data('reported'));
+        renderReportedWorks(data('reported'));
+        inputsPanels.get(mine.key).update({mine:mine.value,period:monthPeriod(period.month,to,iso(new Date())),inputs:data('inputs'),shipments:data('monthShipments'),drilling:data('monthDrilling'),inputsOk:!errors.has(mine.key+':inputs'),shipmentsOk:hasMonth,drillingOk:!errors.has(mine.key+':monthDrilling'),archiveResult});
         operationSnapshots.set(mine.key,{period,equipment:data('equipment'),movements:data('movements'),catalogs:results.get('catalogs')?.datos||[],chart:structuredClone(charts[$('shipmentChart').id].data),values:Object.fromEntries(['monthPlantActual','monthPlantPlanned','kpiAvailability','kpiProductivity'].map(id=>[id,$(id).textContent]).concat([['linearPlanned',$('linearPlanChart').cells[1].textContent],['linearReal',$('linearPlanChart').cells[2].textContent],['tumblePlanned',$('tumblePlanChart').cells[1].textContent],['tumbleReal',$('tumblePlanChart').cells[2].textContent]]))});
-        $('rangeSourceNote').textContent='Consumos y embarques corresponden a '+mine.name+' en el rango seleccionado.';
+        $('rangeSourceNote').textContent='Insumos: acumulado mensual de '+mine.name+'. Los demás indicadores operativos usan el rango seleccionado.';
         $('mineStatus').textContent=from+' a '+to;root.classList.remove('is-stale');updated++;
       }finally{renderRoot=null;}
     }
@@ -239,31 +245,6 @@ function renderPlant(rows) { $('kpiPlantTons').textContent=`${sum(rows,"tonelaje
 function renderStope(rows) { $('kpiStopeMate').textContent=`${sum(rows,"metrosDia")||sum(rows,"metrosTurno")} m`; const map={};rows.forEach(x=>map[x.lugar||"Sin lugar"]=(map[x.lugar||"Sin lugar"]||0)+n(x.metrosDia||x.metrosTurno));renderSummary("stopeLocationSummary",map," m"); }
 function renderExploration(rows) { $('kpiExploration').textContent=`${sum(rows,"metrosBarrenados").toFixed(2)} m`; const map={};rows.forEach(x=>map[x.objetivo||"Sin objetivo"]=(map[x.objetivo||"Sin objetivo"]||0)+n(x.metrosBarrenados));renderSummary("explorationSummary",map," m"); }
 
-function renderInputs(inputs, shipments, inputsOk, shipmentsOk) {
-  const grouped = {};
-  (inputs || []).forEach(row => {
-    const key = normalized(row.insumo);
-    (grouped[key] ||= {cantidad:0,registros:0}).cantidad += n(row.cantidad);
-    grouped[key].registros++;
-  });
-  const amount = key => grouped[key]?.registros ? grouped[key].cantidad : null;
-  const diesel = amount("DIESEL"), explosive = amount("EXPLOSIVO");
-  const tons = shipmentsOk ? sum(shipments || [],"tonelaje") : null;
-  $('kpiBrocas').textContent=inputsOk&&amount("BROCA")!==null?formatted(amount("BROCA"),0):"—";
-  $('kpiBarras').textContent=inputsOk&&amount("BARRA")!==null?formatted(amount("BARRA"),0):"—";
-  $('kpiDieselTotal').textContent=inputsOk&&diesel!==null?`${formatted(diesel,1)} L`:"—";
-  $('kpiExplosiveTotal').textContent=inputsOk&&explosive!==null?`${formatted(explosive,1)} kg`:"—";
-  $('kpiShipmentForInputs').textContent=tons!==null?`${formatted(tons,1)} t`:"—";
-  $('kpiDieselRate').textContent=inputsOk&&diesel!==null&&tons>0?`${formatted(diesel/tons,2)} L/t`:"—";
-  $('kpiExplosiveRate').textContent=inputsOk&&explosive!==null&&tons>0?`${formatted(explosive/tons,3)} kg/t`:"—";
-  const messages=[];
-  if(!inputsOk)messages.push("No se pudieron consultar los consumos de almacén.");
-  else if(!inputs.length)messages.push("Sin consumos registrados en el periodo.");
-  if(!shipmentsOk)messages.push("No se pudieron consultar los embarques a planta.");
-  else if(tons<=0)messages.push("No hay toneladas enviadas a planta; no se calcula una razón por tonelada.");
-  messages.push("Consumos de almacén y embarques acumulados de la misma mina y el mismo rango de fechas. Las piezas se muestran solo cuando hay registros.");
-  $('inputsNote').textContent=messages.join(" ");
-}
 
 function renderExecutiveMonth({mine,month,monthStart,monthEnd,cutoff,plan,stock,days,shipments,drilling,drillingMeta,catalogs,daysOk,shipmentsOk,drillingOk,catalogsOk}) {
   $('shipmentMonth').textContent=monthLabel(month);
@@ -332,4 +313,5 @@ $('dashboardReconnect').addEventListener('click', () => {
   dashboardClient = new PlanningClient(connectionConfig);
   load();
 });
+['filterFrom','filterTo'].forEach(id=>$(id).addEventListener('change',()=>{for(const panel of inputsPanels.values())panel.invalidate('Filtros modificados. Actualiza el tablero para consultar el acumulado.');}));
 $('applyFilters').addEventListener("click",load); defaults(); load();

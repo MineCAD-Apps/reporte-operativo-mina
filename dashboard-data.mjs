@@ -16,8 +16,8 @@ export function dashboardQueries(period){
   const queries=[{id:'safety',action:'seguridad',params:{}},{id:'people',action:'personal',params:{}},{id:'catalogs',action:'catalogos',params:{}}];
   for(const mine of DASHBOARD_MINES){
     const range={mina:mine.value,desde:from,hasta:to},monthly={mina:mine.value,desde:monthStart,hasta:cutoff};
-    const specs=[['production','avance_topografico',range],['equipment','equipos',range],['movements','movimiento_material',range],['mp','maquinas_pierna',range],['shipments','acarreo_planta',range],['stope','stopemate',range],['exploration','barrenacion_exploracion',range],['plan','plan_produccion_mensual',{mina:mine.value,mes:month}],['stock','stock_patio',{mina:mine.value,hasta:cutoff}],['inputs','consumo_insumos',range],['reported','barrenacion',range]];
-    if(cutoff>=monthStart)specs.push(['days','dias_reportados',monthly],['monthShipments','acarreo_planta',monthly],['monthProduction','avance_topografico',monthly]);
+    const specs=[['production','avance_topografico',range],['equipment','equipos',range],['movements','movimiento_material',range],['mp','maquinas_pierna',range],['shipments','acarreo_planta',range],['stope','stopemate',range],['exploration','barrenacion_exploracion',range],['plan','plan_produccion_mensual',{mina:mine.value,mes:month}],['stock','stock_patio',{mina:mine.value,hasta:cutoff}],['reported','barrenacion',range]];
+    if(cutoff>=monthStart)specs.push(['inputs','consumo_insumos',monthly],['monthDrilling','perforacion_disparos',monthly],['days','dias_reportados',monthly],['monthShipments','acarreo_planta',monthly],['monthProduction','avance_topografico',monthly]);
     for(const [key,action,params] of specs)queries.push({id:mine.key+':'+key,action,params});
   }
   return queries;
