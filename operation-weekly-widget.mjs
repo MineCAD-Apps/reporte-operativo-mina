@@ -1,5 +1,5 @@
-import {loadOperationWeeks} from './operation-weekly-source.mjs?v=45';
-import {weeklyOperationTable,weeklyWorkKey} from './operation-weekly-table.mjs?v=45';
+import {loadOperationWeeks} from './operation-weekly-source.mjs?v=46';
+import {weeklyOperationTable,weeklyWorkKey} from './operation-weekly-table.mjs?v=46';
 import {operationKey} from './operation-data.mjs?v=42';
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const num=v=>v===null?'—':Number(v).toLocaleString('es-MX',{maximumFractionDigits:2});

@@ -1,7 +1,7 @@
 import {operationKey} from './operation-data.mjs?v=42';
 export const weeklyWorkKey=value=>operationKey(value).replace(/^fte\.?\s+/,'frente ').replace(/\s*[-–—]\s*/g,'-');
 // Confirmed Santa Maria naming discrepancy. Exact matches always take priority.
-const workAlias=(value,mine)=>{
+export const weeklyAliasKey=(value,mine)=>{
   const key=weeklyWorkKey(value);
   return operationKey(mine).replace(/[-_]/g,' ')==='santa maria'&&/^frente 1930-43[05]$/.test(key)?'frente 1930-430':key;
 };
@@ -32,7 +32,7 @@ export function weeklyOperationTable(week,reports,cutoff,{metadata=[],density=nu
     if(quantity===null||quantity<=0)continue;
     const candidates=[...grouped.values()].filter(row=>row.unit===u);
     let matches=candidates.filter(row=>weeklyWorkKey(row.name)===weeklyWorkKey(report.obra));
-    if(!matches.length)matches=candidates.filter(row=>workAlias(row.name,mine)===workAlias(report.obra,mine));
+    if(!matches.length)matches=candidates.filter(row=>weeklyAliasKey(row.name,mine)===weeklyAliasKey(report.obra,mine));
     if(matches.length>1){ambiguous.push(report);for(const row of matches)row.ambiguous=true;continue;}
     let row=matches[0];
     if(!row){const id='extra:'+weeklyWorkKey(report.obra)+'|'+u;row=grouped.get(id);if(!row){row={id,name:report.obra,unit:u,plan:null,real:0,material:'',materials:new Set(),hasReal:false,unplanned:true};grouped.set(id,row);}unmatched.push(report);}
