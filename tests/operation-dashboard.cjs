@@ -1,0 +1,90 @@
+const {chromium}=require(process.env.MINECAD_PLAYWRIGHT_MODULE||'playwright'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const source=path.resolve(process.env.MINECAD_DASHBOARD_ROOT||path.join(__dirname,'..')),underground=path.resolve(process.env.MINECAD_UNDERGROUND_ROOT||path.join(source,'../Underground'));
+const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost'),isViewer=url.pathname.startsWith('/Underground/'),root=isViewer?underground:source,name=decodeURIComponent(url.pathname).replace(/^\/(?:Underground|reporte-operativo-mina)\//,'')||'index.html',file=path.resolve(root,name);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)){res.writeHead(404);return res.end()}const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json'};res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file))});
+function installFixtures(){
+ const realDate=Date,fixed=realDate.parse('2026-12-16T18:00:00Z');globalThis.Date=class extends realDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return realDate.now()}};
+ window.__requests=[];window.__failMine=false;
+ window.__fakeReply=queries=>{
+  window.__requests.push(queries);
+  return queries.map(q=>{
+   const f=q.params?.mina==='Unificación/Hallazgo'?2:1,date='2026-12-15',period={periodoInicio:'2026-12-08',periodoFin:date,fecha:date,fuente:'TOPOGRAFIA',fechaMedicion:date,obra:'Obra '+f,material:'MINERAL'};
+   if(window.__failMine&&q.params?.mina==='Unificación/Hallazgo'&&q.action==='equipos')return {id:q.id,ok:false,error:'Falla simulada de consulta'};
+   let datos;
+   switch(q.action){
+    case 'seguridad':datos={anioActual:2026,mesActual:12,fechaActual:'2026-12-16',diasSinAccidenteA:123,diasSinAccidenteB:234,diasSinAccidenteC:345,diasSinAccidenteD:456,diasSinAccidenteT:567,indiceFrecuencia:.123,indiceGravedad:.234,indiceAccidentabilidad:.345,accidentesMesA:['2026-12-05']};break;
+    case 'personal':datos={plantillaActual:112,plantillaRequerida:120,cumplimientoPlantilla:93.3,indiceAusentismo:2.5,indiceRotacion:1.2};break;
+    case 'catalogos':datos=[{tipoCatalogo:'MATERIAL',nombre:'MINERAL',mina:'Santa Maria',valor:2.5},{tipoCatalogo:'MATERIAL',nombre:'MINERAL',mina:'Unificación/Hallazgo',valor:3}];break;
+    case 'avance_topografico':datos=[{...period,metrosLineales:100*f,m3:0,tipoTrabajo:'CUELE'},{...period,metrosLineales:0,m3:40*f,tipoTrabajo:'TUMBE'}];break;
+    case 'equipos':datos=[{fecha:date,equipo:'ST-'+f,familiaEquipo:'SCOOPTRAM',estadoTecnico:'DISPONIBLE',horasOperadas:10*f},{fecha:date,equipo:'CA-'+f,familiaEquipo:'CAMION',estadoTecnico:f===1?'DISPONIBLE':'FUERA DE SERVICIO',horasOperadas:0,motivo:'Falla de Equipo'}];break;
+    case 'movimiento_material':datos=[{equipo:'ST-'+f,fecha:date,tonelajeEstimado:50*f,procedencia:'Obra '+f}];break;
+    case 'maquinas_pierna':datos=[{fecha:date,totalMaquinas:10*f,disponiblesTecnicamente:8*f,programadas:7*f,pobladas:6*f}];break;
+    case 'acarreo_planta':datos=[{fecha:'2026-12-01',tonelaje:100*f,procedencia:'Patio'},{fecha:date,tonelaje:200*f,procedencia:'Patio'}];break;
+    case 'stopemate':datos=[{metrosDia:12*f,lugar:'Rebaje '+f}];break;
+    case 'barrenacion_exploracion':datos=[{metrosBarrenados:14*f,objetivo:'Sondeo '+f}];break;
+    case 'plan_produccion_mensual':datos={metrosLinealesPlan:600*f,tonTumbePlan:1000*f,tonPlantaPlan:5000*f};break;
+    case 'stock_patio':datos={stockPatioTon:1500*f,fecha:date};break;
+    case 'dias_reportados':datos=Array.from({length:15},(_,i)=>'2026-12-'+String(i+1).padStart(2,'0'));break;
+    case 'consumo_insumos':datos=[{insumo:'DIESEL',cantidad:600*f},{insumo:'EXPLOSIVO',cantidad:300*f},{insumo:'BROCA',cantidad:9*f},{insumo:'BARRA',cantidad:3*f}];break;
+    case 'barrenacion':datos=[{...period,responsable:'Supervisor '+f,metrosLineales:5*f,m3:0}];break;
+    default:throw Error(q.action);
+   }
+   return {id:q.id,ok:true,result:{ok:true,datos,...(q.action==='avance_topografico'?{totalOficiales:2,totalProvisionales:0,periodosPendientes:[]}:{} )}};
+  });
+ };
+}
+function cubeStl() {
+  const points = [[428790,2983990,1797],[428810,2983990,1797],[428810,2984010,1797],[428790,2984010,1797],[428790,2983990,1803],[428810,2983990,1803],[428810,2984010,1803],[428790,2984010,1800]];
+  const faces = [[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
+  return 'solid test\n' + faces.map(f => { const [a,b,c]=f.map(i=>points[i]),u=b.map((v,i)=>v-a[i]),v=c.map((n,i)=>n-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],length=Math.hypot(...n);return 'facet normal '+n.map(x=>x/length).join(' ')+'\nouter loop\n'+f.map(i=>'vertex '+points[i].join(' ')).join('\n')+'\nendloop\nendfacet';}).join('\n') + '\nendsolid';
+}
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true,executablePath:process.env.MINECAD_CHROMIUM_EXECUTABLE,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:900},serviceWorkers:'block',acceptDownloads:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(installFixtures);
+  await page.route('**/reportes-client.mjs',r=>r.fulfill({contentType:'text/javascript',body:"export class PlanningClient{async call(method,queries){return window.__fakeReply(queries)}dispose(){}authorizationUrl(){return 'about:blank'}}"}));
+  await page.route('https://cdn.jsdelivr.net/npm/chart.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(process.env.MINECAD_CHART_JS)}));
+  await page.route('**/models.json',r=>r.fulfill({json:{models:['topo.stl'],geologia:['no-cargar.stl'],planAnual:r.request().url().includes('Santa-')?'Santa.xlsx':'Unificacion.xlsx',proyectosDiseno:'Proy_Diseno_General.json'}}));
+  await page.route('**/*.stl',r=>r.fulfill({body:cubeStl()}));
+  await page.route('**/*.xlsx',r=>r.fulfill({body:'fixture'}));
+  await page.route('**/print/xlsx-reader.js*',r=>r.fulfill({contentType:'text/javascript',body:`export async function readMiningWorkbook(file){const f=file.name.includes('Santa')?1:2;return {scenario:{name:'Escenario '+f},activities:[{id:'W'+f,name:'Obra '+f,unit:'m',start:'2026-12-01',end:'2026-12-20',quantity:100},{id:'A'+f,name:'Auxiliar '+f,unit:'m',start:'2026-12-10',end:'2026-12-31',quantity:50}],days:[...Array.from({length:20},(_,i)=>({id:'W'+f,name:'Obra '+f,unit:'m',date:'2026-12-'+String(i+1).padStart(2,'0'),metres:5})),{id:'A'+f,name:'Auxiliar '+f,unit:'m',date:'2026-12-10',metres:50}]};}` }));
+  await page.route('**/Proy_Diseno_General.json',r=>{const f=r.request().url().includes('Santa-')?1:2;r.fulfill({json:{lineas:[{idObra:'W'+f,nombre:'Obra '+f,ancho:4,alto:3,tipo:'R',vertices:[[428750,2984000,1800],[428850,2984000,1800]]},{idObra:'A'+f,nombre:'Auxiliar '+f,ancho:3,alto:3,tipo:'F',vertices:[[428800,2984000,1800],[428800,2984050,1800]]}]}});});
+  await page.route('https://api.github.com/repos/MineCAD-Apps/Underground/contents/**',r=>r.fulfill({json:[]}));
+  await page.route('**/vendor/three.min.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(underground,'vendor/three.min.js'),'utf8')+`;(()=>{const R=THREE.WebGLRenderer;THREE.WebGLRenderer=function(...a){const self=new R(...a),render=self.render;self.render=function(scene,camera){window.__viewer={scene,camera,renderer:self};return render.call(this,scene,camera)};return self};THREE.WebGLRenderer.prototype=R.prototype})();`}));
+  await page.goto('http://127.0.0.1:'+server.address().port+'/reporte-operativo-mina/dashboard.html');await page.waitForFunction(()=>document.getElementById('statusText').textContent==='Ambas minas actualizadas');
+  assert.equal(await page.locator('iframe').count(),0,'Executive must not load a 3D context');
+  await page.click('[data-mode=operation]');await page.locator('#operationWorkspace iframe').waitFor();
+  let frame=page.frames().find(f=>f.url().includes('dashboard=1'));await page.waitForFunction(()=>document.querySelectorAll('.op-gantt-row').length===2);frame=page.frames().find(f=>f.url().includes('dashboard=1'));
+  await frame.waitForFunction(()=>window.__viewer&&document.getElementById('loading-overlay').classList.contains('hidden'));
+  assert.equal(await page.locator('#operationWorkspace iframe').count(),1);assert.match(await page.locator('.op-plan-note').textContent(),/2026-12-01/);
+  const area=await page.locator('.op-view').boundingBox();assert(area.width*area.height>1440*900*.25,'Initial viewer must occupy at least one quarter of the viewport');
+  const canvas=frame.locator('#canvas-container>canvas'),rect=await canvas.boundingBox();
+  const before=await frame.evaluate(()=>({rotation:window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray(),camera:window.__viewer.camera.position.toArray()}));
+  await page.mouse.move(rect.x+rect.width*.5,rect.y+rect.height*.5);await page.mouse.down();await page.mouse.move(rect.x+rect.width*.5+50,rect.y+rect.height*.5+25,{steps:7});await page.mouse.up();await page.waitForTimeout(80);
+  const after=await frame.evaluate(()=>({rotation:window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray(),camera:window.__viewer.camera.position.toArray()}));assert.deepEqual(after.rotation,before.rotation,'Left drag pans without orbit');assert.notDeepEqual(after.camera,before.camera);
+  await page.click('[data-action=configure]');await frame.locator('.dashboard-camera-config').waitFor({state:'visible'});
+  await page.mouse.move(rect.x+rect.width*.65,rect.y+rect.height*.35);await page.mouse.down();await page.mouse.move(rect.x+rect.width*.65+30,rect.y+rect.height*.35+15,{steps:5});await page.mouse.up();
+  await frame.locator('[data-action=save]').click();const captured=await frame.evaluate(()=>JSON.parse(localStorage.getItem('minecad-dashboard-views-v1')));assert(captured.mines['Santa-María'].planta.center.every(Number.isFinite));
+  const downloadPromise=page.waitForEvent('download');await frame.locator('[data-action=export]').click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'dashboard-views.json');
+  await frame.locator('[data-action=close]').click();await page.click('[data-action=reset]');await page.waitForTimeout(70);
+  assert.deepEqual(await frame.evaluate(()=>window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray().slice(0,2)),captured.mines['Santa-María'].planta.rotation.map(v=>v*Math.PI/180));
+  const divider=page.locator('[data-split=top]'),split=await divider.boundingBox(),originalHeight=(await page.locator('.op-gantt').boundingBox()).height;
+  await page.mouse.move(split.x+split.width/2,split.y+split.height/2);await page.mouse.down();await page.mouse.move(split.x+split.width/2,split.y-80,{steps:8});await page.mouse.up();assert((await page.locator('.op-gantt').boundingBox()).height>originalHeight+50);
+  assert(await page.evaluate(()=>localStorage.getItem('minecad-operation-layout-v1')));
+  await page.click('button[data-max=view]');assert((await page.locator('.op-view').boundingBox()).height>area.height);await page.click('button[data-max=view]');
+  await page.locator('.op-gantt-name').filter({hasText:'Obra 1'}).last().click();assert.match(await page.locator('.op-details').textContent(),/100 m/);
+  await page.click('[data-tab=equipment]');await page.waitForFunction(()=>document.querySelector('.op-details').textContent.includes('ST-1'));await frame.waitForFunction(()=>document.querySelectorAll('.dashboard-equipment').length===1,{},{timeout:4000}).catch(async e=>{console.log('DETAIL',await page.locator('.op-details').textContent());console.log('MARKERS',await frame.locator('.dashboard-equipment').count());console.log('ERRORS',errors);throw e;});
+  await page.click('button[data-mine=unificacion]');await page.waitForFunction(()=>document.querySelector('.op-gantt-name[title]')?.textContent==='Obra 2');assert.match(await page.locator('[data-metric="0"]').textContent(),/600/);
+  await page.click('button[data-mine=santa-maria]');await page.waitForFunction(()=>document.querySelector('.op-gantt-name[title]')?.textContent==='Obra 1');frame=page.frames().find(f=>f.url().includes('dashboard=1'));await frame.waitForFunction(()=>window.__viewer&&document.getElementById('loading-overlay').classList.contains('hidden'));await page.waitForTimeout(250);
+  assert.deepEqual(await frame.evaluate(()=>window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray().slice(0,2)),captured.mines['Santa-María'].planta.rotation.map(v=>v*Math.PI/180),'Captured view is restored per mine');
+  await page.locator('.op-gantt-name').filter({hasText:'Obra 1'}).last().click();
+  await page.locator('[data-action=date]').fill('2026-12-10');await page.locator('[data-action=date]').dispatchEvent('change');assert.match(await page.locator('.op-details').textContent(),/Sin medición/);
+  await page.locator('[data-action=date]').fill('2026-12-16');await page.locator('[data-action=date]').dispatchEvent('change');assert.match(await page.locator('.op-details').textContent(),/100 m/);
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(150);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert(await page.locator('.op-side').isVisible());
+  if(process.env.MINECAD_TEST_OUTPUT)await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'operation-mobile.png'),fullPage:true});
+  await page.setViewportSize({width:1440,height:900});await page.waitForTimeout(150);
+  if(process.env.MINECAD_TEST_OUTPUT){fs.mkdirSync(process.env.MINECAD_TEST_OUTPUT,{recursive:true});await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'operation.png'),fullPage:true});}
+  await page.click('[data-mode=executive]');assert(await page.locator('.dashboard-grid').isVisible());assert(!await page.locator('#operationWorkspace').isVisible());assert.equal(await page.locator('.mine-panel').count(),2);
+  await page.waitForTimeout(100);const rendered=await frame.evaluate(()=>window.__viewer.renderer.info.render.frame);await page.waitForTimeout(150);assert.equal(await frame.evaluate(()=>window.__viewer.renderer.info.render.frame),rendered,'Hidden operational viewer must stop rendering');
+  assert.deepEqual(errors,[]);console.log('PASS: operativo integrado con Underground, plan, real, equipos, paneo, encuadres WCS, exportación, divisores, maximizar y cambio de mina.');
+ }finally{await browser.close();await new Promise(r=>server.close(r));}
+})().catch(error=>{console.error(error);server.close();process.exitCode=1});

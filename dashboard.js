@@ -20,6 +20,17 @@ Chart.defaults.plugins.legend.labels.boxHeight=3;
 Chart.defaults.plugins.legend.labels.padding=8;
 Chart.defaults.animation.duration=250;
 const charts = {};
+const operationSnapshots=new Map();
+let operation=null,operationLoading=null,activeMode='executive';
+const executiveTitle=document.querySelector('.filter-heading h2').textContent;
+for(const button of document.querySelectorAll('[data-mode]'))button.onclick=async()=>{
+  activeMode=button.dataset.mode;
+  for(const item of document.querySelectorAll('[data-mode]'))item.setAttribute('aria-pressed',item===button);
+  const active=activeMode==='operation';document.body.classList.toggle('operation-mode',active);document.querySelector('.dashboard-grid').hidden=active;document.querySelector('.filter-heading h2').textContent=active?'Consulta operativa · una mina':executiveTitle;
+  if(!active){operation?.hide();document.getElementById('operationWorkspace').hidden=true;requestAnimationFrame(()=>Object.values(charts).forEach(chart=>chart.resize()));return;}
+  try{operationLoading??=import('./operation-dashboard.mjs?v=42').then(({createOperationDashboard})=>operation=createOperationDashboard({root:document.getElementById('operationWorkspace'),getData:key=>operationSnapshots.get(key),query:specs=>dashboardClient.call('loadOperationalQueries',specs)}));await operationLoading;if(activeMode==='operation')operation.show();}
+  catch(error){operationLoading=null;showError('No se pudo abrir el modo operativo: '+error.message);}
+};
 const colors = { blue: "#3375c2", green: "#23845b", gold: "#e78139", red: "#b52828", purple: "#7257a8" };
 const valueLabelsPlugin = {
   id: "valueLabels",
@@ -102,6 +113,7 @@ async function load() {
         const hasMonth=period.cutoff>=period.monthStart;
         renderExecutiveMonth({...period,mine:mine.value,plan:raw('plan')?.datos??null,stock:raw('stock')?.datos??null,days:data('days'),shipments:data('monthShipments'),drilling:data('monthProduction'),drillingMeta:raw('monthProduction')||{},catalogs:results.get('catalogs')?.datos||[],daysOk:hasMonth,shipmentsOk:hasMonth,drillingOk:hasMonth,catalogsOk:true});
         renderInputs(data('inputs'),data('shipments'),true,true);renderReportedWorks(data('reported'));
+        operationSnapshots.set(mine.key,{period,equipment:data('equipment'),movements:data('movements'),catalogs:results.get('catalogs')?.datos||[],chart:structuredClone(charts[$('shipmentChart').id].data),values:Object.fromEntries(['monthPlantActual','monthPlantPlanned','kpiAvailability','kpiProductivity'].map(id=>[id,$(id).textContent]).concat([['linearPlanned',$('linearPlanChart').cells[1].textContent],['linearReal',$('linearPlanChart').cells[2].textContent],['tumblePlanned',$('tumblePlanChart').cells[1].textContent],['tumbleReal',$('tumblePlanChart').cells[2].textContent]]))});
         $('rangeSourceNote').textContent='Consumos y embarques corresponden a '+mine.name+' en el rango seleccionado.';
         $('mineStatus').textContent=from+' a '+to;root.classList.remove('is-stale');updated++;
       }finally{renderRoot=null;}
@@ -109,7 +121,7 @@ async function load() {
     $('statusText').textContent=updated===2?'Ambas minas actualizadas':updated+'/2 minas actualizadas';
     if(messages.length){showError(messages.join(' · '));$('dashboardConnection').hidden=false;}
   }catch(error){renderRoot=null;showError(error.message);$('statusText').textContent='Tablero sin actualizar';$('dashboardConnection').hidden=false;for(const root of mineRoots.values())stale(root,'Datos sin actualizar · revisa la conexión');}
-  finally{renderRoot=null;button.disabled=false;button.textContent='Actualizar';}
+  finally{renderRoot=null;button.disabled=false;button.textContent='Actualizar';for(const [key,snapshot] of operationSnapshots)snapshot.stale=mineRoots.get(key).classList.contains('is-stale');operation?.update();}
 }
 
 function dateSet(list, last) { const set = new Set(Array.isArray(list) ? list : []); if (last) set.add(last); return set; }

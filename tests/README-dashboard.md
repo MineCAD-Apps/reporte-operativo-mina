@@ -17,3 +17,11 @@ red, `MINECAD_CHART_JS` puede apuntar a una copia local. Opcionalmente,
 
 La consulta autenticada reutiliza el cliente existente. No se modifican
 datos de operación ni el servicio de Google durante estas pruebas.
+
+## Modo operativo
+
+node tests/operation-data.test.mjs comprueba periodos oficiales y reportes diarios provisionales, unidades, densidad y referencias de equipos. No reparte mediciones de un periodo entre días ni cruza el inicio del plan sin una base medida.
+
+node tests/operation-dashboard.cjs sirve ambos repositorios localmente. Define MINECAD_UNDERGROUND_ROOT con el checkout de Underground, MINECAD_CHART_JS con Chart.js y las mismas variables de Playwright anteriores. Verifica el modo ejecutivo sin WebGL, un único visor por mina, paneo izquierdo, configuración WCS, exportación, divisores, maximización, equipos y Gantt. Los datos de esta prueba son simulados.
+
+Para preparar encuadres reales: abre Operativo, elige mina, pulsa Configurar vista, acomoda Planta y Longitudinal y guarda cada encuadre. Se guardan en el navegador. Exportar vistas descarga dashboard-views.json; publícalo en la raíz del repositorio Underground para compartirlo con todos.

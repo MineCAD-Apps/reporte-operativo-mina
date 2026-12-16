@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {operationActualQueries,matchOperationActual,operationPlanned,operationEquipment,day} from '../operation-data.mjs';
+const specs=operationActualQueries('Santa Maria','2026-01-01','2028-02-29');assert(specs.length>1);assert(specs.every(s=>day(s.params.hasta)-day(s.params.desde)<=365));for(let i=1;i<specs.length;i++)assert.equal(day(specs[i].params.desde),day(specs[i-1].params.hasta)+1);
+assert.deepEqual(operationActualQueries('Santa Maria','2027-01-01','2026-12-16'),[]);
+const tasks=[{id:'A',name:'Rampa Norte',unit:'m',events:[{day:day('2026-12-01'),metres:10}]},{id:'B',name:'Rebaje',unit:'t',events:[]}];
+const row={obra:' RAMPA   NORTE ',metrosLineales:12,periodoInicio:'2026-12-01',periodoFin:'2026-12-08',fuente:'TOPOGRAFIA'};
+let data=matchOperationActual(tasks,[row,row], '2026-12-07',2.5);assert(!data.works.get('A').measured,'Survey periods must not be spread into unmeasured daily values');
+data=matchOperationActual(tasks,[row,row,{obra:'Rebaje',tipoTrabajo:'TUMBE',material:'MINERAL',m3:10,fecha:'2026-12-08',fuente:'TOPOGRAFIA'},{obra:'Sin vínculo',fecha:'2026-12-08',metrosLineales:3}],'2026-12-08',2.5);assert.equal(data.quantities.A,12);assert.equal(data.quantities.B,25);assert.equal(data.unmatched.length,1);
+assert.equal(matchOperationActual([...tasks,{id:'C',name:'Rampa Norte',unit:'m'}],[row],'2026-12-08',2.5).ambiguous.length,1);
+assert.equal(operationPlanned(tasks[0],'2026-12-01'),10);
+const equipment=operationEquipment([{equipo:'ST1',fecha:'2026-12-08',estado:'DISPONIBLE'},{equipo:'ST1',fecha:'2026-12-09',estado:'DETENIDO'}],[{equipo:'ST1',fecha:'2026-12-08',procedencia:'Rampa Norte'}],'2026-12-08');assert.equal(equipment.length,1);assert(equipment[0].available);assert.equal(equipment[0].location,'Rampa Norte');assert.equal(equipment[0].date,'2026-12-08');
+assert.equal(matchOperationActual(tasks,[{obra:'Rampa Norte',metrosLineales:2,fecha:'2026-12-09',periodoFin:'2026-12-15',fuente:'REPORTE_MINA'}],'2026-12-09',2.5).quantities.A,2,'Daily provisional reports remain visible before survey close');
+assert.equal(matchOperationActual(tasks,[{...row,periodoInicio:'2026-11-29'}],'2026-12-08',2.5,'2026-12-01').boundary.length,1,'A partial survey across the baseline cannot be prorated');
+console.log('PASS: periodos medidos, nombres inequívocos, unidades, densidad, días y referencias de equipos.');
