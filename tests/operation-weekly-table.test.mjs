@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {weeklyOperationTable} from '../operation-weekly-table.mjs';
+const values=[1.5,2.54,8.39,1.26,1.67,0,0,4.41];
+const week={start:'2026-11-25',end:'2026-12-01',entries:values.map((_,i)=>({id:String(i),name:'Frente '+i,unit:'m',quantity:4.5,material:'M'})).concat([{id:'D',name:'Desbordes zona 5020',unit:'m',quantity:null,material:'T'}])};
+const reports=values.map((quantity,i)=>({fecha:'2026-12-01',obra:'Frente '+i,material:'MINERAL',metrosLineales:quantity}));
+let result=weeklyOperationTable(week,reports,'2026-12-01',{reportedDays:['2026-12-01']});
+assert.equal(result.rows.length,9);assert.equal(result.rows[2].adherence,100);assert(Math.abs(result.rows[2].compliance-186.44444444444446)<1e-8);
+assert.equal(result.totals[0].plan,36);assert(Math.abs(result.totals[0].real-19.77)<1e-8);assert.equal(result.totals[0].compliance.toFixed(2),'54.92');assert.equal(result.totals[0].adherence.toFixed(2),'54.92');assert.equal(result.rows[8].real,null);
+result=weeklyOperationTable(week,reports,'2026-11-30',{reportedDays:['2026-11-30']});assert.equal(result.totals[0].real,0,'Reports after the selected cutoff must not count');
+result=weeklyOperationTable(week,[],'2026-12-01');assert.equal(result.totals[0].real,null,'Missing reports must not be presented as measured zero');
+result=weeklyOperationTable(week,[...reports,{fecha:'2026-12-01',obra:'Desbordes zona 5020',tipoTrabajo:'DESBORDE',material:'TEPETATE',metrosLineales:20}],'2026-12-01');assert(Math.abs(result.totals[0].real-19.77)<1e-8,'Desbordes are excluded');
+const mixed={...week,entries:[...week.entries,{id:'T',name:'Rebaje',unit:'t',quantity:100,material:'M'}]};
+result=weeklyOperationTable(mixed,[...reports,{fecha:'2026-12-01',obra:'Rebaje',tipoTrabajo:'TUMBE',material:'MINERAL',m3:50}],'2026-12-01',{density:2.5});assert.equal(result.totals.length,2);assert.equal(result.totals.find(t=>t.unit==='t').real,125);assert.equal(result.totals.find(t=>t.unit==='t').adherence,100);
+const duplicate={...week,entries:[{id:'A',name:'Frente',quantity:10},{id:'B',name:'Frente',quantity:10}]};result=weeklyOperationTable(duplicate,[{fecha:'2026-12-01',obra:'Frente',metrosLineales:4}],'2026-12-01');assert.equal(result.ambiguous.length,1);assert(result.rows.every(row=>row.real===null));
+assert.equal(weeklyOperationTable({start:week.start,end:week.end,entries:[{id:'H',name:'Frente 1910-530 Pte',quantity:4.5}]},[{fecha:'2026-12-01',obra:'FRENTE 1910 – 530 PTE',metrosLineales:1.5}],'2026-12-01').rows[0].real,1.5,'Equivalent hyphen spacing must match without fuzzy names');
+console.log('PASS: tabla del ejemplo, apego global acordado, corte diario, desbordes, unidades y coincidencias ambiguas.');

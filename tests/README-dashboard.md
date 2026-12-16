@@ -27,3 +27,13 @@ node tests/operation-dashboard.cjs sirve ambos repositorios localmente. Define M
 Para preparar encuadres reales: abre Operativo, elige mina, pulsa Configurar vista, acomoda Isométrico y guarda el encuadre de cada mina. Se guardan en el navegador. Exportar vistas descarga dashboard-views.json; publícalo en la raíz del repositorio Underground para compartirlo con todos.
 
 Planta y Longitudinal recuperan el rumbo de cada mina y ejecutan zoom extent. Isométrico es la vista inicial y guarda el ángulo manual. Los indicadores están en una columna ajustable a la derecha de la gráfica y el detalle.
+
+## Tabla semanal y tres columnas
+
+El operativo muestra visor, tabla semanal y resultados mensuales en columnas ajustables. El panel de detalle anterior se retira. El corte inicial es ayer y el rango acumulado inicia el primer día de ese mes.
+
+La tabla lee los planes mensuales publicados mediante el lector compartido de Underground. Conserva las fechas de las semanas del formato flexible, incluso al cruzar meses. Consulta directamente barrenacion y dias_reportados de Mina para el real semanal; no prorratea topografía ni sustituye el plan mensual por el escenario anual. MIN/TEPE usa el material reportado o la clasificación de la línea.
+
+Cumplimiento = REAL / PLAN; apego por obra = min(cumplimiento, 100%). Apego TOTAL = min(sum(REAL) / sum(PLAN), 100%), según el criterio acordado. Los totales se separan por unidad. Las obras sin meta semanal no reciben porcentajes inventados y los nombres ambiguos se identifican.
+
+node tests/operation-weekly-table.test.mjs reproduce el ejemplo de 36 m plan y 19.77 m real, con 54.92% de cumplimiento y apego total. MINECAD_TEST_REAL=1 añade a la prueba de navegador la lectura de los Excel reales del checkout Underground.
