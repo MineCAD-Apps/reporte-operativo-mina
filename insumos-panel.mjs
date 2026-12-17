@@ -1,17 +1,22 @@
-import {calculateMonthly, monthlyReportHtml} from './insumos-kpi.mjs?v=51';
+import {calculateMonthly, monthlyReportHtml} from './insumos-kpi.mjs?v=55';
 const archivePromise = fetch('./consumos-unificacion.json?v=51').then(response => {
   if (!response.ok) throw Error('No se pudo leer el archivo semanal.');
   return response.json();
 }).then(data => ({data}), error => ({error: error.message}));
-export const loadWeeklyArchive = () => archivePromise;
+const vouchersPromise=fetch('./consumo-explosivos-santa-maria.json?v=55').then(r=>{if(!r.ok)throw Error('No se pudieron leer los vales de Santa María.');return r.json();}).then(data=>({data}),error=>({error:error.message}));
+export const loadWeeklyArchive = async () => {const [archive,vouchers]=await Promise.all([archivePromise,vouchersPromise]);return {...archive,explosiveLedger:vouchers.data,vouchersError:vouchers.error};};
 export function createInputsPanel(root) {
   const $ = id => root.querySelector('[data-field="' + id + '"]');
   const formatted = (value, decimals=1) => Number(value).toLocaleString('es-MX',{maximumFractionDigits:decimals,minimumFractionDigits:decimals});
   const monthLabel = month => new Date(month+'-02T12:00:00').toLocaleDateString('es-MX',{month:'long',year:'numeric'});
   const shortDate = date => new Date(date+'T12:00:00').toLocaleDateString('es-MX',{day:'2-digit',month:'short'});
   let context = null, current = null;
+  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const voucherDetail=document.createElement('details');voucherDetail.className='inline-detail';voucherDetail.hidden=true;
+  voucherDetail.innerHTML='<summary>Ver vales de explosivo de Santa María</summary><p class="data-note"></p><div class="table-wrap"><table><thead><tr><th>Folio</th><th>Fecha</th><th>Turno</th><th>Obra</th><th>Mexamon · kg</th><th>Emulex 1×8 · kg</th><th>Emulex 1×39 · kg</th><th>Emulex C1 · kg</th><th>Total · kg</th></tr></thead><tbody></tbody></table></div>' ;
+  root.querySelector('.inputs-close').before(voucherDetail);
 function invalidateInputs(message) {
-  context = null; current = null;
+  context = null; current = null;voucherDetail.hidden=true;
   $('inputsCloseConfirm').checked = false;
   $('inputsCloseConfirm').disabled = true;
   $('inputsMonthlyReport').disabled = true;
@@ -34,9 +39,10 @@ function renderMonthlyInputs() {
     return;
   }
   try {
-    current = calculateMonthly({...data, archive: archiveResult.data, source: selection});
+    current = calculateMonthly({...data, archive: archiveResult.data, explosiveLedger:archiveResult.explosiveLedger, source: selection});
   } catch (error) { invalidateInputs(error.message); return; }
   const result = current, period = result.period;
+  if(archiveResult.vouchersError&&data.mine==='Santa Maria'&&selection==='auto'&&period.month==='2026-12'){result.totals.EXPLOSIVO=null;result.rates.explosive=null;result.canClose=false;result.problems.push(archiveResult.vouchersError);}
   const show = (id, value, unit, decimals = 3) => $(id).textContent = value === null ? '—' : `${formatted(value, decimals)}${unit ? ' ' + unit : ''}`;
   show('kpiDieselRate', result.rates.diesel, 'L/t');
   show('kpiExplosiveRate', result.rates.explosive, 'kg/t');
@@ -54,6 +60,10 @@ function renderMonthlyInputs() {
   $('inputsCoverage').textContent = result.source === 'weekly'
     ? `Archivo semanal · ${result.coveredDays} de ${period.days} días cubiertos · consumos y piezas prorrateados por días.`
     : 'Registro MineCAD · valida que estén capturados todos los consumos, embarques y barrenos hasta el corte.';
+  if(result.vouchers)$('inputsCoverage').textContent=`Explosivo: ${result.vouchers.rows.length} vales de Santa María · kilos reportados · ${shortDate(result.vouchers.from)} a ${shortDate(result.vouchers.to)}. Otros insumos: registro MineCAD.`;
+  voucherDetail.hidden=!result.vouchers;
+  if(result.vouchers){voucherDetail.querySelector('p').textContent='Se usan los kilos del vale. Folio 480: fecha normalizada a 07/12/2026. Folio 476: se conservan 8 kg de C1 aunque registre cero piezas. Folio 482: sin obra, incluido en el total de la mina.';
+    voucherDetail.querySelector('tbody').innerHTML=result.vouchers.rows.map(row=>`<tr><td>${escape(row.folio)}</td><td>${escape(row.fecha)}</td><td>${row.turno}</td><td>${escape(row.obra||'Sin obra')}</td>${['mexamonKg','emulex1x8Kg','emulex1x39Kg','emulexC1x39Kg','kg'].map(key=>`<td>${formatted(row[key],3)}</td>`).join('')}</tr>`).join('');}
   const notes = [...result.problems];
   if (archiveResult.error && selection === 'auto') notes.push('Archivo semanal no disponible; se utiliza únicamente el registro MineCAD.');
   notes.push('Metros barrenados = barrenos dados × 1.70 m. Acero: consumos desde inicio de mes, sin ajuste por piezas a medio usar.');

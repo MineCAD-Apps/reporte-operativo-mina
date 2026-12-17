@@ -45,6 +45,12 @@ const server = http.createServer((req,res) => {
     await loaded();
     await page.fill('#filterTo','2026-12-16');
     await page.click('#applyFilters');await loaded();
+    const santa=field=>page.locator('[data-mine="santa-maria"] [data-field="'+field+'"]');
+    assert.match(await santa('kpiExplosiveTotal').textContent(),/1,014\.994 kg/);
+    assert.match(await santa('kpiExplosiveRate').textContent(),/10\.150 kg\/t/);
+    assert.match(await santa('inputsCoverage').textContent(),/27 vales.*15-dic/);
+    assert.match(await santa('inputsNote').textContent(),/faltan consumos posteriores/);
+    assert.equal(await page.locator('[data-mine="santa-maria"] details').filter({has:page.locator('summary',{hasText:'Ver vales de explosivo de Santa María'})}).locator('tbody tr').count(),27);
     assert.match(await page.locator(sel('#inputsCoverage')).textContent(),/13 de 16/);
     assert.equal(await page.locator('[data-mine="santa-maria"] [data-field="kpiDieselRate"]').textContent(),'—');
     assert.match(await page.locator(sel('#kpiExplosiveTotal')).textContent(),/968\.102/);

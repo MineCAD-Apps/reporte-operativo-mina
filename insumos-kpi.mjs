@@ -1,5 +1,6 @@
-// Cálculos mensuales independientes del DOM. Los datos reales nunca se mezclan
-// con el archivo semanal: se selecciona una fuente completa para el periodo.
+import {selectExplosiveVouchers} from './explosive-vouchers.mjs?v=55';
+// El archivo semanal es una fuente alternativa. Los vales de explosivo
+// sustituyen esa categoría en su cobertura, sin duplicar los registros de Mina.
 export const LONGITUD_BARRENO = 1.70;
 const DAY = 86400000;
 const timestamp = value => Date.parse(`${value}T00:00:00Z`);
@@ -47,12 +48,14 @@ export function allocateWeeks(archive, mine, period) {
 function periodRows(rows, mine, period) {
   return (rows || []).filter(row => (!row.mina || row.mina === mine) && row.fecha >= period.start && row.fecha <= period.cutoff);
 }
-export function calculateMonthly({mine, period, inputs = [], shipments = [], drilling = [], archive, source = 'auto', inputsOk = true, shipmentsOk = true, drillingOk = true}) {
+export function calculateMonthly({mine, period, inputs = [], shipments = [], drilling = [], archive, explosiveLedger, source = 'auto', inputsOk = true, shipmentsOk = true, drillingOk = true}) {
   const live = periodRows(inputs, mine, period);
   const weekly = allocateWeeks(archive, mine, period);
   const useWeekly = source === 'weekly' || (source === 'auto' && inputsOk && !live.length && weekly.coveredDays > 0);
   const totals = {DIESEL: null, EXPLOSIVO: null, BROCA: null, BARRA: null};
   const problems = [];
+  const vouchers=source==='auto'?selectExplosiveVouchers(explosiveLedger,mine,period):null;
+  let invalidOutsideExplosive=false;
   if (useWeekly) Object.assign(totals, weekly.totals);
   else if (inputsOk) {
     const units = {DIESEL: ['L', 'LITRO', 'LITROS'], EXPLOSIVO: ['KG', 'KILOGRAMO', 'KILOGRAMOS'], BROCA: ['PZA','PZAS','PIEZA','PIEZAS'], BARRA: ['PZA','PZAS','PIEZA','PIEZAS']};
@@ -60,12 +63,18 @@ export function calculateMonthly({mine, period, inputs = [], shipments = [], dri
     for (const row of live) {
       const key = String(row.insumo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
       if (!(key in totals)) continue;
+      if(vouchers&&key==='EXPLOSIVO'&&row.fecha>=vouchers.from&&row.fecha<=vouchers.to)continue;
       const number = validNumber(row.cantidad);
       if (number === null || !units[key].includes(String(row.unidad || '').trim().toUpperCase())) {invalid.add(key); continue;}
       totals[key] = (totals[key] ?? 0) + number;
     }
     for (const key of invalid) {totals[key] = null; problems.push(`Revisar cantidad o unidad de ${key}.`);}
+    invalidOutsideExplosive=invalid.has('EXPLOSIVO');
   } else problems.push('No se pudo consultar el registro de consumos.');
+  if(vouchers&&!invalidOutsideExplosive)totals.EXPLOSIVO=(totals.EXPLOSIVO??0)+vouchers.kg;
+  const laterExplosive=vouchers&&live.some(row=>String(row.insumo).trim().toUpperCase()==='EXPLOSIVO'&&row.fecha>vouchers.to);
+  const vouchersLimited=!!vouchers&&period.cutoff>vouchers.to&&!laterExplosive;
+  if(vouchersLimited)problems.push(`Explosivo: vales disponibles hasta ${vouchers.to}; faltan consumos posteriores al corte de los vales. KPI provisional.`);
   const sumRequired = (rows, key) => {
     if (!rows.length) return null;
     const values = rows.map(row => validNumber(row[key]));
@@ -86,11 +95,11 @@ export function calculateMonthly({mine, period, inputs = [], shipments = [], dri
   if (useWeekly && weekly.coveredDays < period.days) problems.push(`Consumos con cobertura parcial: ${weekly.coveredDays} de ${period.days} días. Los KPI son provisionales.`);
   if (!period.ended) problems.push('Mes en curso; el reporte mensual requiere terminar y validar el mes.');
   else if (period.cutoff !== period.end) problems.push('Selecciona el último día del mes para el reporte mensual.');
-  const canClose = period.ended && period.cutoff === period.end && !missing.length && tons > 0 && meters !== null && (!useWeekly || weekly.coveredDays === period.days);
-  return {mine, period, source: useWeekly ? 'weekly' : 'live', totals, tons, holes, meters, rates, problems, canClose,
+  const canClose = period.ended && period.cutoff === period.end && !missing.length && tons > 0 && meters !== null && (!useWeekly || weekly.coveredDays === period.days)&&!vouchersLimited;
+  return {mine, period, source: useWeekly ? 'weekly' : 'live', totals, tons, holes, meters, rates, problems, canClose,vouchers,
     coveredDays: useWeekly ? weekly.coveredDays : null, detail: useWeekly ? weekly.detail : [],
-    sourceLabel: useWeekly ? archive?.fuente || 'Archivo semanal' : 'Registro MineCAD',
-    methodology: 'Consumos desde inicio de mes; embarques reales a planta; metros = barrenos dados × 1.70 m. Acero sin ajuste por vida remanente. Archivo semanal prorrateado por días.'};
+    sourceLabel: useWeekly ? archive?.fuente || 'Archivo semanal' : vouchers?'Vales de Santa María para explosivo; registro MineCAD para otros insumos y fechas fuera de su cobertura.':'Registro MineCAD',
+    methodology: 'Consumos desde inicio de mes; embarques reales a planta; metros = barrenos dados × 1.70 m. Acero sin ajuste por vida remanente. '+(vouchers?'Explosivo con kilos reportados en vales, sin recalcular piezas ni duplicar registros de su cobertura.':'Archivo semanal prorrateado por días.')};
 }
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
