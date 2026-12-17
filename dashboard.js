@@ -1,5 +1,5 @@
-import {monthPeriod} from './insumos-kpi.mjs?v=56';
-import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=56';
+import {monthPeriod} from './insumos-kpi.mjs?v=57';
+import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=57';
 import {PlanningClient} from './reportes-client.mjs';
 import {DASHBOARD_MINES,dashboardPeriod,dashboardQueries,dashboardResults} from './dashboard-data.mjs?v=51';
 "use strict";
@@ -118,9 +118,9 @@ async function load() {
         const hasMonth=period.cutoff>=period.monthStart;
         renderExecutiveMonth({...period,mine:mine.value,plan:raw('plan')?.datos??null,stock:raw('stock')?.datos??null,days:data('days'),shipments:data('monthShipments'),drilling:data('monthProduction'),drillingMeta:raw('monthProduction')||{},catalogs:results.get('catalogs')?.datos||[],daysOk:hasMonth,shipmentsOk:hasMonth,drillingOk:hasMonth,catalogsOk:true});
         renderReportedWorks(data('reported'));
-        inputsPanels.get(mine.key).update({mine:mine.value,period:monthPeriod(period.month,to,iso(new Date())),inputs:data('inputs'),shipments:data('monthShipments'),drilling:data('monthDrilling'),inputsOk:!errors.has(mine.key+':inputs'),shipmentsOk:hasMonth,drillingOk:!errors.has(mine.key+':monthDrilling'),archiveResult});
+        inputsPanels.get(mine.key).update({mine:mine.value,period:monthPeriod(period.month,to,iso(new Date()),from),inputs:data('inputs'),shipments:data('monthShipments'),drilling:data('monthDrilling'),inputsOk:!errors.has(mine.key+':inputs'),shipmentsOk:hasMonth,drillingOk:!errors.has(mine.key+':monthDrilling'),archiveResult});
         operationSnapshots.set(mine.key,{period,equipment:data('equipment'),movements:data('movements'),catalogs:results.get('catalogs')?.datos||[],chart:structuredClone(charts[$('shipmentChart').id].data),values:Object.fromEntries(['monthPlantActual','monthPlantPlanned','kpiAvailability','kpiProductivity'].map(id=>[id,$(id).textContent]).concat([['linearPlanned',$('linearPlanChart').cells[1].textContent],['linearReal',$('linearPlanChart').cells[2].textContent],['tumblePlanned',$('tumblePlanChart').cells[1].textContent],['tumbleReal',$('tumblePlanChart').cells[2].textContent]]))});
-        $('rangeSourceNote').textContent='Insumos: acumulado mensual de '+mine.name+'. Los demás indicadores operativos usan el rango seleccionado.';
+        $('rangeSourceNote').textContent='Insumos de '+mine.name+': rango Desde/Hasta dentro del mes seleccionado.';
         $('mineStatus').textContent=from+' a '+to;root.classList.remove('is-stale');updated++;
       }finally{renderRoot=null;}
     }

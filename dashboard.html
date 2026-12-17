@@ -11,7 +11,7 @@
 </defs></svg>
 <header class="topbar"><div class="brand"><span class="brand-mark"><img src="logo-minecad.png" alt=""></span><div><p class="eyebrow">MineCAD · Operación de ambas minas</p><h1>Centro de control</h1></div></div><nav class="dashboard-modes" aria-label="Modo del tablero"><button type="button" data-mode="executive" aria-pressed="true">Ejecutivo</button><button type="button" data-mode="operation" aria-pressed="false">Operativo</button></nav><a class="back-link" href="index.html">Menú principal</a></header>
 <main class="container">
-<section class="card filters-card" aria-label="Periodo del tablero"><div class="filter-heading"><h2>Santa María + Unificación / Hallazgo</h2><span id="statusText" class="status-text" role="status">Consultando…</span></div><div class="filters-grid"><label>Desde<input id="filterFrom" type="date"></label><label>Hasta<input id="filterTo" type="date"></label><button id="applyFilters" class="primary" type="button">Actualizar</button></div><p class="filter-note">Metas e insumos: acumulado del mes de «Hasta». Otros indicadores: rango seleccionado.</p></section>
+<section class="card filters-card" aria-label="Periodo del tablero"><div class="filter-heading"><h2>Santa María + Unificación / Hallazgo</h2><span id="statusText" class="status-text" role="status">Consultando…</span></div><div class="filters-grid"><label>Desde<input id="filterFrom" type="date"></label><label>Hasta<input id="filterTo" type="date"></label><button id="applyFilters" class="primary" type="button">Actualizar</button></div><p class="filter-note">Metas: mes de «Hasta». Insumos: rango «Desde / Hasta» dentro de ese mes.</p></section>
 <div id="errorBox" class="error-box" hidden role="alert"></div><section id="dashboardConnection" class="card connection-card" hidden aria-label="Conexión del tablero"><span>Inicia sesión con una cuenta autorizada y vuelve a conectar.</span><button id="dashboardAuthorize" class="primary" type="button">Autorizar Google</button><button id="dashboardReconnect" class="primary" type="button">Reconectar</button></section>
 <div class="dashboard-grid">
 <aside class="global-column" aria-label="Indicadores globales de ambas minas">
@@ -25,8 +25,8 @@
 <section class="executive-grid" aria-label="Indicadores operativos del rango"><div><span>Disponibilidad</span><strong id="kpiAvailability">—</strong></div><div><span>Productividad</span><strong id="kpiProductivity">—</strong></div><div><span>Stock en patio</span><strong id="kpiStockPatio">—</strong><small id="stockDate">Sin medición</small></div></section>
 <section class="other-work"><header class="section-title"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg><h3>Perforación · rango seleccionado</h3></header><div class="mini-grid"><div><span>StopeMate</span><strong id="kpiStopeMate">—</strong></div><div><span>Termita</span><strong id="kpiExploration">—</strong></div><div><span>Piernas disponibles</span><strong id="kpiMpAvailable">—</strong></div></div></section>
     <section class="inputs-panel" aria-labelledby="inputsTitle">
-      <div class="section-title"><div><p class="eyebrow">Acumulado mensual · insumos</p><h2 id="inputsTitle">Rendimiento de insumos</h2></div><span id="inputsStatus" class="period-tag" role="status">Consultando…</span></div>
-      <p id="inputsMonth" class="data-note">Desde inicio del mes seleccionado hasta el corte de «Hasta».</p>
+      <div class="section-title"><div><p class="eyebrow">Consumos · periodo seleccionado</p><h2 id="inputsTitle">Rendimiento de insumos</h2></div><span id="inputsStatus" class="period-tag" role="status">Consultando…</span></div>
+      <p id="inputsMonth" class="data-note">Rango «Desde / Hasta» dentro del mes seleccionado.</p>
       <div class="inputs-toolbar"><label>Fuente de consumos<select id="inputsSource"><option value="auto">Automática</option><option value="live">Registro MineCAD</option><option value="weekly">Archivo semanal · Unificación</option></select></label></div>
       <div class="inputs-grid">
         <div class="input-metric"><span>Diésel por tonelada enviada a planta</span><strong id="kpiDieselRate">—</strong><small>Litros consumidos / toneladas embarcadas</small></div>
@@ -89,4 +89,4 @@
       </details>
 
 <details class="area-detail"><summary>Perforación y otras labores</summary><div class="detail-body"><div class="metric-strip"><div><span>Piernas · total</span><strong id="kpiMpTotal">—</strong></div><div><span>Programadas</span><strong id="kpiMpScheduled">—</strong></div><div><span>Pobladas</span><strong id="kpiMpOperating">—</strong></div></div><h3>StopeMate · lugares</h3><div id="stopeLocationSummary" class="summary-list"></div><h3>Termita · objetivos</h3><div id="explorationSummary" class="summary-list"></div></div></details></div>
-</article></template></main><script type="module" src="dashboard.js?v=consumos-sm-56"></script></body></html>
+</article></template></main><script type="module" src="dashboard.js?v=acero-semanal-57"></script></body></html>

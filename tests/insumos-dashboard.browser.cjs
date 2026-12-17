@@ -46,6 +46,8 @@ const server = http.createServer((req,res) => {
     await page.fill('#filterTo','2026-12-16');
     await page.click('#applyFilters');await loaded();
     const santa=field=>page.locator('[data-mine="santa-maria"] [data-field="'+field+'"]');
+    assert.match(await santa('kpiBrocas').textContent(),/37\.250 pzas/);
+    assert.match(await santa('kpiBarras').textContent(),/7\.250 pzas/);
     assert.match(await santa('kpiExplosiveTotal').textContent(),/1,014\.994 kg/);
     assert.match(await santa('kpiExplosiveRate').textContent(),/10\.150 kg\/t/);
     assert.match(await santa('inputsCoverage').textContent(),/27 vales.*15-dic/);
@@ -68,11 +70,13 @@ const server = http.createServer((req,res) => {
     await page.setViewportSize({width:1440,height:1000});
     await page.fill('#filterTo','2026-12-17');await page.click('#applyFilters');await loaded();
     assert.match(await santa('kpiDieselTotal').textContent(),/24,330\.500 L/);
-    assert.match(await santa('kpiBrocas').textContent(),/41\.000 pzas/);
-    assert.match(await santa('kpiBarras').textContent(),/8\.000 pzas/);
-    assert.match(await santa('kpiBrocaRate').textContent(),/4\.1 m\/broca/);
-    assert.match(await santa('kpiBarraRate').textContent(),/21\.3 m\/barra/);
-    await page.fill('#filterFrom','2026-11-15');await page.fill('#filterTo','2026-11-30');
+    assert.match(await santa('kpiBrocas').textContent(),/37\.250 pzas/);
+    assert.match(await santa('kpiBarras').textContent(),/7\.250 pzas/);
+    assert.match(await santa('kpiBrocaRate').textContent(),/4\.6 m\/broca/);
+    assert.match(await santa('kpiBarraRate').textContent(),/23\.4 m\/barra/);
+    await page.fill('#filterFrom','2026-12-03');await page.fill('#filterTo','2026-12-09');await page.click('#applyFilters');await loaded();
+    assert.match(await santa('kpiBrocas').textContent(),/20\.000 pzas/);assert.match(await santa('kpiBarras').textContent(),/2\.000 pzas/);
+    await page.fill('#filterFrom','2026-11-01');await page.fill('#filterTo','2026-11-30');
     await page.click('#applyFilters');await loaded();
     assert.equal(await page.locator(sel('#inputsCloseConfirm')).isDisabled(),true,'Archive November missing first 8 days');
     await page.evaluate(()=>window.__mode='live');await page.click('#applyFilters');await loaded();

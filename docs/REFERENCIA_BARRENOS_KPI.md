@@ -11,7 +11,7 @@ Acuerdo del usuario del 16 de diciembre de 2026: la evaluación se realiza cada 
 - Explosivo: kilogramos consumidos del mes / toneladas embarcadas a planta del mismo mes y mina (kg/t).
 - Etiquetar ambos indicadores como «por tonelada enviada a planta», de acuerdo con el dashboard existente.
 - Calcular cada indicador mensual a partir de sus totales; no promediar cocientes semanales o diarios.
-- El bloque de insumos usa el mes de «Hasta», desde el día 1 hasta el corte seleccionado o la fecha actual, lo que ocurra primero. El filtro «Desde» no cambia este acumulado mensual. Consumos, embarques y barrenación usan la misma mina y corte.
+- El bloque de insumos respeta Desde/Hasta dentro del mes de Hasta, con límite en la fecha actual. Desde se limita al primer día del mes si se eligió una fecha anterior. Usar Desde = día 1 para el acumulado mensual y las fechas de la semana para consultas semanales. Consumos, embarques y barrenación usan la misma mina y rango. El reporte mensual requiere Desde = día 1.
 - Si faltan consumos o no hay toneladas embarcadas, mostrar el indicador como no disponible y explicar el dato faltante; no representar la falta de datos como consumo cero.
 - Los indicadores de acero conservan su base en metros barrenados por broca o barra consumida; no utilizan toneladas embarcadas.
 

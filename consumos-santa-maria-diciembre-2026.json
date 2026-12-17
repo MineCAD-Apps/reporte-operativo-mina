@@ -1308,16 +1308,187 @@
     "totalLitros": 24330.5
   },
   "acero": {
-    "desde": "2026-12-01",
-    "fechaCorte": "2026-12-17",
-    "brocas": 41,
-    "barras": 8,
-    "fuente": "Acumulado mensual comunicado por el usuario el 17 de diciembre de 2026; sin desglose diario."
+    "fuente": "Informe de Salidas de Almacen Mina Santa María 17-12-26.xlsx",
+    "sourceSha256": "1a15e50f7281312a32723efdcbb75993a6ef9113597f6716894b54f6caed0ab5",
+    "fechaRecepcion": "2026-12-17",
+    "desde": "2026-11-05",
+    "hasta": "2026-12-16",
+    "criterio": "Periodos sin solapamiento: se incluye la fecha inicial y se excluye la fecha final del rótulo, confirmado por el usuario. Prorrateo por días calendario. Barras de 4, 6 y 8 pies agrupadas; amacice y luces LED excluidos.",
+    "semanas": [
+      {
+        "desde": "2026-11-05",
+        "hasta": "2026-11-11",
+        "finRotulo": "2026-11-12",
+        "hoja": "Salidas 5 Nov- 12 Nov",
+        "brocas": 17,
+        "barras": 4,
+        "filas": [
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"4\"",
+            "cantidad": 1,
+            "celda": "C9"
+          },
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"6\"",
+            "cantidad": 3,
+            "celda": "C10"
+          },
+          {
+            "insumo": "BROCA",
+            "descripcion": "Broca 38 mm",
+            "cantidad": 17,
+            "celda": "C14"
+          }
+        ]
+      },
+      {
+        "desde": "2026-11-12",
+        "hasta": "2026-11-17",
+        "finRotulo": "2026-11-18",
+        "hoja": "Salidas 12- 18 Noviembre",
+        "brocas": 6,
+        "barras": 3,
+        "filas": [
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"4\"",
+            "cantidad": 1,
+            "celda": "C7"
+          },
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"6\"",
+            "cantidad": 2,
+            "celda": "C8"
+          },
+          {
+            "insumo": "BROCA",
+            "descripcion": "Broca 38 mm",
+            "cantidad": 6,
+            "celda": "C11"
+          }
+        ]
+      },
+      {
+        "desde": "2026-11-18",
+        "hasta": "2026-11-24",
+        "finRotulo": "2026-11-25",
+        "hoja": "Salidas 18 - 25 Noviembre",
+        "brocas": 19,
+        "barras": 5,
+        "filas": [
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"4\"",
+            "cantidad": 2,
+            "celda": "C10"
+          },
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"6\"",
+            "cantidad": 3,
+            "celda": "C11"
+          },
+          {
+            "insumo": "BROCA",
+            "descripcion": "Brcoas 38 mm",
+            "cantidad": 19,
+            "celda": "C12"
+          }
+        ]
+      },
+      {
+        "desde": "2026-11-25",
+        "hasta": "2026-12-02",
+        "finRotulo": "2026-12-03",
+        "hoja": "Salidas 25 Nov - 3 Dic ",
+        "brocas": 25,
+        "barras": 5,
+        "filas": [
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"4\"",
+            "cantidad": 1,
+            "celda": "C12"
+          },
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"6\"",
+            "cantidad": 3,
+            "celda": "C13"
+          },
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"8\"",
+            "cantidad": 1,
+            "celda": "C14"
+          },
+          {
+            "insumo": "BROCA",
+            "descripcion": "Brocas 38 mm",
+            "cantidad": 25,
+            "celda": "C18"
+          }
+        ]
+      },
+      {
+        "desde": "2026-12-03",
+        "hasta": "2026-12-09",
+        "finRotulo": "2026-12-10",
+        "hoja": "Salidas 3 Diciembre-10 Diciemb ",
+        "brocas": 20,
+        "barras": 2,
+        "filas": [
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"6\"",
+            "cantidad": 2,
+            "celda": "B5"
+          },
+          {
+            "insumo": "BROCA",
+            "descripcion": "Brocas 38 mm",
+            "cantidad": 20,
+            "celda": "B8"
+          }
+        ]
+      },
+      {
+        "desde": "2026-12-10",
+        "hasta": "2026-12-16",
+        "finRotulo": "2026-12-17",
+        "hoja": "Salidas 10 Dic- 17 Dic",
+        "brocas": 11,
+        "barras": 4,
+        "filas": [
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra de \"4\"",
+            "cantidad": 1,
+            "celda": "B9"
+          },
+          {
+            "insumo": "BARRA",
+            "descripcion": "Barra \"6\"",
+            "cantidad": 3,
+            "celda": "B10"
+          },
+          {
+            "insumo": "BROCA",
+            "descripcion": "Broca 38 mm",
+            "cantidad": 11,
+            "celda": "B12"
+          }
+        ]
+      }
+    ]
   },
   "notas": [
     "Se importa únicamente la hoja Diciembre 2026 y la columna G (Salidas), sin sumar Entradas, precios, importes ni totales de otras hojas.",
     "Los 400 litros del 17 de diciembre son la captura disponible de ese día; el mes permanece provisional.",
-    "El acero es un acumulado al 17 de diciembre, no un movimiento diario. No se prorratea hacia fechas anteriores.",
-    "Se conservan todos los movimientos físicos del archivo, identificados por hoja y fila; no se eliminan cargas repetidas por similitud de equipo o cantidad."
+    "Se conservan todos los movimientos físicos del archivo, identificados por hoja y fila; no se eliminan cargas repetidas por similitud de equipo o cantidad.",
+    "El acero proviene ahora del desglose semanal de almacén. La fecha de recepción del archivo no es un corte de consumo. Se prorratean periodos parciales y semanas entre meses."
   ]
 }

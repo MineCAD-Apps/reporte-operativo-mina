@@ -5,7 +5,7 @@ La referencia completa del proyecto está en `REFERENCIA_BARRENOS_KPI.md`.
 
 ## Comportamiento
 
-El bloque existente «Rendimiento de insumos» muestra cuatro KPI: L/t enviada a planta, kg/t enviada a planta, m/broca y m/barra. Todos usan el mes del filtro «Hasta», desde el día 1 hasta el corte o la fecha actual. El filtro «Desde» sigue aplicando a los otros indicadores del dashboard.
+El bloque existente «Rendimiento de insumos» muestra cuatro KPI: L/t enviada a planta, kg/t enviada a planta, m/broca y m/barra. Todos respetan Desde/Hasta dentro del mes del filtro Hasta, con corte máximo en la fecha actual. Desde se limita al día 1 de ese mes cuando se selecciona un mes anterior. Usar Desde = día 1 para el acumulado mensual o las fechas de una semana para su consulta; consumos, embarques y barrenos usan el mismo rango. El reporte mensual requiere Desde = día 1 y Hasta = último día del mes.
 
 Los metros barrenados se calculan con los barrenos dados de `perforacion_disparos` multiplicados por 1.70 m. No se utilizan los metros lineales avanzados ni los barrenos pegados. Los consumos de acero son los registrados en el mes, sin ajustar por piezas a medio usar.
 
