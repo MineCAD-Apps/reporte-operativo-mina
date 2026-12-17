@@ -1,5 +1,5 @@
 import {dailyOperationActivity,planOperationLabels} from './operation-daily-activity.mjs?v=50';
-import {createWeeklyWidget} from './operation-weekly-widget.mjs?v=50';
+import {createWeeklyWidget} from './operation-weekly-widget.mjs?v=54';
 import {DASHBOARD_MINES} from './dashboard-data.mjs?v=41';
 import {operationKey,day,date,operationActualQueries,matchOperationActual,operationPlanned,operationEquipment} from './operation-data.mjs?v=42';
 const CHANNEL='minecad-operation-v1',LAYOUT='minecad-operation-layout-v2';
@@ -47,7 +47,7 @@ export function createOperationDashboard({root,getData,query}){
   function limits(){const period=snapshot?.period;if(find('[data-action=scope]').value==='all'&&plan)return {start:plan.start,end:plan.end};if(find('[data-action=scope]').value==='month'&&period)return {start:period.monthStart,end:period.monthEnd};return {start:period?.from||plan?.start||currentDate,end:period?.to||plan?.end||currentDate};}
   function currentActual(){const densityRows=(snapshot?.catalogs||[]).filter(c=>operationKey(c.tipoCatalogo)==='material'&&operationKey(c.nombre)==='mineral'&&Number(c.valor)>0),density=densityRows.find(c=>operationKey(c.mina)===operationKey(mine.value))||densityRows.find(c=>operationKey(c.mina)==='todas');return matchOperationActual(plan?.tasks||[],actualRows,currentDate,density?Number(density.valor):null,plan?.start);}
   function equipment(){return operationEquipment(snapshot?.equipment,snapshot?.movements,currentDate);}
-  function setDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return;const bounds=limits();currentDate=value<bounds.start?bounds.start:value>bounds.end?bounds.end:value;cursorDate.value=currentDate;cursorRange.value=day(currentDate);send('date',{date:currentDate});sendActual();syncSelection();drawCursor();}
+  function setDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return;const bounds=limits();currentDate=value<bounds.start?bounds.start:value>bounds.end?bounds.end:value;cursorDate.value=currentDate;cursorRange.value=day(currentDate);send('date',{date:currentDate});sendActual();syncSelection();drawCursor();weeklyWidget.setDate(currentDate);}
   function syncDailyLabels(){
     dailyItems=planOperationLabels(plannedEntries,dailyActivity,mine.key);
     send('daily-activity',{date:snapshot?.period.cutoff||'',items:dailyItems});

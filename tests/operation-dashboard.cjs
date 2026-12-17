@@ -24,6 +24,7 @@ function installFixtures(){
     case 'plan_produccion_mensual':datos={metrosLinealesPlan:600*f,tonTumbePlan:1000*f,tonPlantaPlan:5000*f};break;
     case 'stock_patio':datos={stockPatioTon:1500*f,fecha:date};break;
     case 'dias_reportados':datos=Array.from({length:15},(_,i)=>'2026-12-'+String(i+1).padStart(2,'0'));break;
+    case 'perforacion_disparos':datos=[{fecha:date,barrenosDados:100*f}];break;
     case 'consumo_insumos':datos=[{insumo:'DIESEL',cantidad:600*f},{insumo:'EXPLOSIVO',cantidad:300*f},{insumo:'BROCA',cantidad:9*f},{insumo:'BARRA',cantidad:3*f}];break;
     case 'barrenacion':datos=[{...period,responsable:'Supervisor '+f,metrosLineales:5*f,m3:0}];break;
     default:throw Error(q.action);
@@ -102,7 +103,7 @@ function cubeStl() {
   await frame.locator('.dashboard-daily-activity').first().waitFor({state:'attached'});assert.equal(await frame.locator('.dashboard-daily-activity').first().evaluate(e=>getComputedStyle(e).fontSize),'9px','Label size survives mine changes');
   assert.deepEqual(await frame.evaluate(()=>window.__viewer.scene.children.find(o=>o.isGroup).rotation.toArray().slice(0,2)),capturedRotation,'Captured view is restored per mine');
   await page.locator('.op-gantt-name').filter({hasText:'Obra 1'}).last().click();
-  await page.locator('[data-action=date]').fill('2026-12-10');await page.locator('[data-action=date]').dispatchEvent('change');assert.match(await page.locator('.op-weekly-period').textContent(),/15\/12/);
+  await page.locator('[data-action=date]').fill('2026-12-10');await page.locator('[data-action=date]').dispatchEvent('change');await page.waitForFunction(()=>document.querySelector('.op-weekly-period').textContent.includes('Provisional de Mina al 10/12'));
   await page.locator('[data-action=date]').fill('2026-12-16');await page.locator('[data-action=date]').dispatchEvent('change');assert.match(await page.locator('.op-weekly-period').textContent(),/15\/12/);
   await page.click('button[data-max=weekly]');assert((await page.locator('.op-weekly').boundingBox()).width>1000);await page.click('button[data-max=weekly]');
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(150);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert(await page.locator('.op-side').isVisible());

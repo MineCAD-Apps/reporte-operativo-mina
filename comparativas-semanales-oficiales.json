@@ -1,0 +1,1073 @@
+{
+  "version": 1,
+  "source": "COMPARATIVAS PLAN REAL.xlsx",
+  "sourceSha256": "8f59a7b153110afe97166f2eeb6e2ae2b5b8785d0db693b4ba93c85b5d8168d2",
+  "year": 2026,
+  "importedOn": "2026-12-17",
+  "unit": "m",
+  "materialLegend": {
+    "M": "Mineral",
+    "T": "Tepetate"
+  },
+  "weeks": [
+    {
+      "key": "2026-11-04|2026-11-10",
+      "start": "2026-11-04",
+      "end": "2026-11-10",
+      "mine": "santa-maria",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Santa María",
+      "closed": true,
+      "entries": [
+        {
+          "id": "santa-maria:2",
+          "name": "Frente 1910 - 520 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 5.15,
+          "sourceRow": 2
+        },
+        {
+          "id": "santa-maria:3",
+          "name": "Frente 1910 - 420 Nte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 5.03,
+          "sourceRow": 3
+        },
+        {
+          "id": "santa-maria:4",
+          "name": "Frente 1930 - 435",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 10.59,
+          "sourceRow": 4
+        },
+        {
+          "id": "santa-maria:5",
+          "name": "Frente 1895 - 398 Ote",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 3.61,
+          "sourceRow": 5
+        },
+        {
+          "id": "santa-maria:6",
+          "name": "Frente 1895 - 398 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 5.02,
+          "sourceRow": 6
+        },
+        {
+          "id": "santa-maria:7",
+          "name": "Cargaderos 1880-050 Sur",
+          "unit": "m",
+          "material": "T",
+          "quantity": 3,
+          "real": 1.25,
+          "sourceRow": 7
+        },
+        {
+          "id": "santa-maria:8",
+          "name": "Cargaderos 1880-052 Nte",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 1.45,
+          "sourceRow": 8
+        },
+        {
+          "id": "santa-maria:9",
+          "name": "Frente 1898 - 272 Ote",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 2.84,
+          "sourceRow": 9
+        },
+        {
+          "id": "santa-maria:10",
+          "name": "Crucero 1910 - 503",
+          "unit": "m",
+          "material": "M",
+          "quantity": 6,
+          "real": 5.97,
+          "sourceRow": 10
+        },
+        {
+          "id": "santa-maria:11",
+          "name": "Frente 1898 -272 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 8.18,
+          "sourceRow": 11
+        }
+      ]
+    },
+    {
+      "key": "2026-11-11|2026-11-17",
+      "start": "2026-11-11",
+      "end": "2026-11-17",
+      "mine": "santa-maria",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Santa María",
+      "closed": true,
+      "entries": [
+        {
+          "id": "santa-maria:12",
+          "name": "Frente 1910 -530 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 3.4,
+          "sourceRow": 12
+        },
+        {
+          "id": "santa-maria:13",
+          "name": "Frente 1910 - 420 Nte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 4.03,
+          "sourceRow": 13
+        },
+        {
+          "id": "santa-maria:14",
+          "name": "Frente 1930 - 435",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 5.23,
+          "sourceRow": 14
+        },
+        {
+          "id": "santa-maria:15",
+          "name": "Frente 1895 - 398 Ote",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 3.15,
+          "sourceRow": 15
+        },
+        {
+          "id": "santa-maria:16",
+          "name": "Frente 1895 - 398 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 1.49,
+          "sourceRow": 16
+        },
+        {
+          "id": "santa-maria:17",
+          "name": "Cargaderos 1880-050 Sur",
+          "unit": "m",
+          "material": "T",
+          "quantity": 1.5,
+          "real": 1.57,
+          "sourceRow": 17
+        },
+        {
+          "id": "santa-maria:18",
+          "name": "Cargaderos 1880-052 Nte",
+          "unit": "m",
+          "material": "T",
+          "quantity": 1.5,
+          "real": 1.53,
+          "sourceRow": 18
+        },
+        {
+          "id": "santa-maria:19",
+          "name": "Frente 1898 - 272 Ote",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 1.62,
+          "sourceRow": 19
+        },
+        {
+          "id": "santa-maria:20",
+          "name": "Frente 1898 -272 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 4.64,
+          "sourceRow": 20
+        },
+        {
+          "id": "santa-maria:21",
+          "name": "Xro 1910 - 503",
+          "unit": "m",
+          "material": "M",
+          "quantity": 6,
+          "real": 6.39,
+          "sourceRow": 21
+        }
+      ]
+    },
+    {
+      "key": "2026-11-18|2026-11-24",
+      "start": "2026-11-18",
+      "end": "2026-11-24",
+      "mine": "santa-maria",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Santa María",
+      "closed": true,
+      "entries": [
+        {
+          "id": "santa-maria:22",
+          "name": "Frente 1910 -530 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 2.53,
+          "sourceRow": 22
+        },
+        {
+          "id": "santa-maria:23",
+          "name": "Frente 1910 - 420 Nte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 4.45,
+          "sourceRow": 23
+        },
+        {
+          "id": "santa-maria:24",
+          "name": "Frente 1930 - 435",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 7.55,
+          "sourceRow": 24
+        },
+        {
+          "id": "santa-maria:25",
+          "name": "Frente 1895 - 398 Ote",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 4.49,
+          "sourceRow": 25
+        },
+        {
+          "id": "santa-maria:26",
+          "name": "Frente 1895 - 398 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 3.56,
+          "sourceRow": 26
+        },
+        {
+          "id": "santa-maria:27",
+          "name": "Frente 1898 - 272 Ote",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 0,
+          "sourceRow": 27
+        },
+        {
+          "id": "santa-maria:28",
+          "name": "Frente 1898 - 272 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 0,
+          "sourceRow": 28
+        },
+        {
+          "id": "santa-maria:29",
+          "name": "Frente 1910 - 503",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 8,
+          "sourceRow": 29
+        }
+      ]
+    },
+    {
+      "key": "2026-11-25|2026-12-01",
+      "start": "2026-11-25",
+      "end": "2026-12-01",
+      "mine": "santa-maria",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Santa María",
+      "closed": true,
+      "entries": [
+        {
+          "id": "santa-maria:30",
+          "name": "Frente 1910 -530 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 1.5,
+          "sourceRow": 30
+        },
+        {
+          "id": "santa-maria:31",
+          "name": "Frente 1910 - 420 Nte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 2.54,
+          "sourceRow": 31
+        },
+        {
+          "id": "santa-maria:32",
+          "name": "Frente 1930 - 435",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 8.39,
+          "sourceRow": 32
+        },
+        {
+          "id": "santa-maria:33",
+          "name": "Frente 1895 - 398 Ote",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 1.26,
+          "sourceRow": 33
+        },
+        {
+          "id": "santa-maria:34",
+          "name": "Frente 1895 - 398 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 1.67,
+          "sourceRow": 34
+        },
+        {
+          "id": "santa-maria:35",
+          "name": "Frente 1898 - 272 Ote",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 0,
+          "sourceRow": 35
+        },
+        {
+          "id": "santa-maria:36",
+          "name": "Frente 1898 - 272 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 0,
+          "sourceRow": 36
+        },
+        {
+          "id": "santa-maria:37",
+          "name": "Frente 1910 - 503",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 4.41,
+          "sourceRow": 37
+        }
+      ]
+    },
+    {
+      "key": "2026-12-02|2026-12-08",
+      "start": "2026-12-02",
+      "end": "2026-12-08",
+      "mine": "santa-maria",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Santa María",
+      "closed": true,
+      "entries": [
+        {
+          "id": "santa-maria:38",
+          "name": "Fte SM 1910 - 530 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 0,
+          "sourceRow": 38
+        },
+        {
+          "id": "santa-maria:39",
+          "name": "Fte SM 1910 - 420 Nte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 0,
+          "sourceRow": 39
+        },
+        {
+          "id": "santa-maria:40",
+          "name": "Fte SM 1930 - 435",
+          "unit": "m",
+          "material": "M",
+          "quantity": 9,
+          "real": 9.97,
+          "sourceRow": 40
+        },
+        {
+          "id": "santa-maria:41",
+          "name": "Fte SM 1895 - 398 Ote",
+          "unit": "m",
+          "material": "M",
+          "quantity": 1.5,
+          "real": 1.75,
+          "sourceRow": 41
+        },
+        {
+          "id": "santa-maria:42",
+          "name": "Fte SM 1895 - 398 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 1.5,
+          "real": 1.56,
+          "sourceRow": 42
+        },
+        {
+          "id": "santa-maria:43",
+          "name": "C/P SM 1895 - 400",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 7.39,
+          "sourceRow": 43
+        },
+        {
+          "id": "santa-maria:44",
+          "name": "Fte SM 1910 - 503",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 0,
+          "sourceRow": 44
+        },
+        {
+          "id": "santa-maria:45",
+          "name": "Nicho 2 SM 1795",
+          "unit": "m",
+          "material": "T",
+          "quantity": 1.5,
+          "real": 1.62,
+          "sourceRow": 45
+        },
+        {
+          "id": "santa-maria:46",
+          "name": "Fte SM 1898 - 272 Ote",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 0,
+          "sourceRow": 46
+        },
+        {
+          "id": "santa-maria:47",
+          "name": "Frente 1898-272 Pte",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 0,
+          "sourceRow": 47
+        }
+      ]
+    },
+    {
+      "key": "2026-10-20|2026-10-26",
+      "start": "2026-10-20",
+      "end": "2026-10-26",
+      "mine": "unificacion",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Unificación",
+      "closed": true,
+      "entries": [
+        {
+          "id": "unificacion:2",
+          "name": "RPA GRAL UH A 1750",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 2.51,
+          "sourceRow": 2
+        },
+        {
+          "id": "unificacion:3",
+          "name": "Sill-UH-1772-150",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 0,
+          "sourceRow": 3
+        },
+        {
+          "id": "unificacion:4",
+          "name": "Acc UH 1770-145",
+          "unit": "m",
+          "material": "T",
+          "quantity": 7.5,
+          "real": 4.72,
+          "sourceRow": 4
+        },
+        {
+          "id": "unificacion:5",
+          "name": "Xro UH-1795-240",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 9.92,
+          "sourceRow": 5
+        },
+        {
+          "id": "unificacion:6",
+          "name": "Xro vent UH 1770-202",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 1.57,
+          "sourceRow": 6
+        },
+        {
+          "id": "unificacion:7",
+          "name": "C/pozo-UH-1772-118",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 5.05,
+          "sourceRow": 7
+        },
+        {
+          "id": "unificacion:8",
+          "name": "Rampa el Capricho",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 1.43,
+          "sourceRow": 8
+        },
+        {
+          "id": "unificacion:9",
+          "name": "C/P UH 1780 - 297",
+          "unit": "m",
+          "material": "M",
+          "quantity": 0,
+          "real": 5.06,
+          "sourceRow": 9
+        }
+      ]
+    },
+    {
+      "key": "2026-10-27|2026-11-02",
+      "start": "2026-10-27",
+      "end": "2026-11-02",
+      "mine": "unificacion",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Unificación",
+      "closed": true,
+      "entries": [
+        {
+          "id": "unificacion:10",
+          "name": "RPA GRAL UH A 1750",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 1.43,
+          "sourceRow": 10
+        },
+        {
+          "id": "unificacion:11",
+          "name": "Sill UH 1772-150",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 1.79,
+          "sourceRow": 11
+        },
+        {
+          "id": "unificacion:12",
+          "name": "Acc UH 1770-145",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 1.41,
+          "sourceRow": 12
+        },
+        {
+          "id": "unificacion:13",
+          "name": "Xro UH 1795-240",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 0,
+          "sourceRow": 13
+        },
+        {
+          "id": "unificacion:14",
+          "name": "Xro vent UH 1770-202",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 0.5,
+          "sourceRow": 14
+        },
+        {
+          "id": "unificacion:15",
+          "name": "C/pozo UH 1772-118",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 3.37,
+          "sourceRow": 15
+        },
+        {
+          "id": "unificacion:16",
+          "name": "C/P UH 1780 - 297",
+          "unit": "m",
+          "material": "M",
+          "quantity": 0,
+          "real": 4.7,
+          "sourceRow": 16
+        }
+      ]
+    },
+    {
+      "key": "2026-11-03|2026-11-09",
+      "start": "2026-11-03",
+      "end": "2026-11-09",
+      "mine": "unificacion",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Unificación",
+      "closed": true,
+      "entries": [
+        {
+          "id": "unificacion:17",
+          "name": "Rampa Negativa General",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 3.54,
+          "sourceRow": 17
+        },
+        {
+          "id": "unificacion:18",
+          "name": "Sill UH-1772-150",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 3.13,
+          "sourceRow": 18
+        },
+        {
+          "id": "unificacion:19",
+          "name": "Rampa By-Pass-UH-1780-320",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 4.73,
+          "sourceRow": 19
+        },
+        {
+          "id": "unificacion:20",
+          "name": "Rampa Positiva-UH-1770-145",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 6.53,
+          "sourceRow": 20
+        },
+        {
+          "id": "unificacion:21",
+          "name": "C/pozo-vent-UH-1770-202",
+          "unit": "m",
+          "material": "M",
+          "quantity": 6,
+          "real": 4.37,
+          "sourceRow": 21
+        },
+        {
+          "id": "unificacion:22",
+          "name": "Xro vent UH-1770-202",
+          "unit": "m",
+          "material": "T",
+          "quantity": 1.5,
+          "real": 1.64,
+          "sourceRow": 22
+        },
+        {
+          "id": "unificacion:23",
+          "name": "C/pozo-UH-1772-118",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 1.09,
+          "sourceRow": 23
+        },
+        {
+          "id": "unificacion:24",
+          "name": "C/pozo UH 1780  - 297 Sur",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 4.61,
+          "sourceRow": 24
+        },
+        {
+          "id": "unificacion:25",
+          "name": "Sill-UH-1795-245",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 8.59,
+          "sourceRow": 25
+        }
+      ]
+    },
+    {
+      "key": "2026-11-10|2026-11-16",
+      "start": "2026-11-10",
+      "end": "2026-11-16",
+      "mine": "unificacion",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Unificación",
+      "closed": true,
+      "entries": [
+        {
+          "id": "unificacion:26",
+          "name": "Rampa Negativa General",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 5.22,
+          "sourceRow": 26
+        },
+        {
+          "id": "unificacion:27",
+          "name": "Sill-UH-1772-150",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 1.27,
+          "sourceRow": 27
+        },
+        {
+          "id": "unificacion:28",
+          "name": "Rampa By-Pass-UH-1780-320",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 2.47,
+          "sourceRow": 28
+        },
+        {
+          "id": "unificacion:29",
+          "name": "Rampa Positiva-UH-1770-145",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 3.92,
+          "sourceRow": 29
+        },
+        {
+          "id": "unificacion:30",
+          "name": "C/pozo-vent-UH-1770-202",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 4.47,
+          "sourceRow": 30
+        },
+        {
+          "id": "unificacion:31",
+          "name": "C/pozo-UH-1772-118",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 5.05,
+          "sourceRow": 31
+        },
+        {
+          "id": "unificacion:32",
+          "name": "Sill-UH-1795-245",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 3.4,
+          "sourceRow": 32
+        },
+        {
+          "id": "unificacion:33",
+          "name": "C/pozo UH 1780  - 297 sur",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 3.08,
+          "sourceRow": 33
+        },
+        {
+          "id": "unificacion:34",
+          "name": "By Pass 1845 -326 (tiro SF)",
+          "unit": "m",
+          "material": "T",
+          "quantity": 1.5,
+          "real": 1.44,
+          "sourceRow": 34
+        }
+      ]
+    },
+    {
+      "key": "2026-11-17|2026-11-23",
+      "start": "2026-11-17",
+      "end": "2026-11-23",
+      "mine": "unificacion",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Unificación",
+      "closed": true,
+      "entries": [
+        {
+          "id": "unificacion:35",
+          "name": "Rampa Negativa General",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 5.12,
+          "sourceRow": 35
+        },
+        {
+          "id": "unificacion:36",
+          "name": "Sill-UH-1772-150",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 3.13,
+          "sourceRow": 36
+        },
+        {
+          "id": "unificacion:37",
+          "name": "Rampa By-Pass-UH-1780-320",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 8.78,
+          "sourceRow": 37
+        },
+        {
+          "id": "unificacion:38",
+          "name": "Rampa Positiva-UH-1770-145",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 6.14,
+          "sourceRow": 38
+        },
+        {
+          "id": "unificacion:39",
+          "name": "C/pozo-vent-UH-1770-202",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 4.14,
+          "sourceRow": 39
+        },
+        {
+          "id": "unificacion:40",
+          "name": "C/pozo-UH-1772-118",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 4.47,
+          "sourceRow": 40
+        },
+        {
+          "id": "unificacion:41",
+          "name": "C/pozo UH 1780  - 297 sur",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 3.18,
+          "sourceRow": 41
+        },
+        {
+          "id": "unificacion:42",
+          "name": "By Pass 1845 -326 (tiro SF)",
+          "unit": "m",
+          "material": "T",
+          "quantity": 1.5,
+          "real": 2.39,
+          "sourceRow": 42
+        }
+      ]
+    },
+    {
+      "key": "2026-11-24|2026-11-30",
+      "start": "2026-11-24",
+      "end": "2026-11-30",
+      "mine": "unificacion",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Unificación",
+      "closed": true,
+      "entries": [
+        {
+          "id": "unificacion:43",
+          "name": "Rampa Negativa General",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 5.96,
+          "sourceRow": 43
+        },
+        {
+          "id": "unificacion:44",
+          "name": "Rampa By-Pass-UH-1780-320",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 4.88,
+          "sourceRow": 44
+        },
+        {
+          "id": "unificacion:45",
+          "name": "Rampa Positiva-UH-1770-145",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 5.38,
+          "sourceRow": 45
+        },
+        {
+          "id": "unificacion:46",
+          "name": "C/pozo-vent-UH-1770-202",
+          "unit": "m",
+          "material": "T",
+          "quantity": 3,
+          "real": 4.07,
+          "sourceRow": 46
+        },
+        {
+          "id": "unificacion:47",
+          "name": "C/pozo-UH-1772-118",
+          "unit": "m",
+          "material": "M",
+          "quantity": 3,
+          "real": 2.21,
+          "sourceRow": 47
+        },
+        {
+          "id": "unificacion:48",
+          "name": "Xro 1780 - 288",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 4.41,
+          "sourceRow": 48
+        },
+        {
+          "id": "unificacion:49",
+          "name": "C/p 1780 - 288",
+          "unit": "m",
+          "material": "T",
+          "quantity": 1.5,
+          "real": 1.63,
+          "sourceRow": 49
+        },
+        {
+          "id": "unificacion:50",
+          "name": "By Pass 1845 -326 (tiro SF)",
+          "unit": "m",
+          "material": "T",
+          "quantity": 3,
+          "real": 2.59,
+          "sourceRow": 50
+        }
+      ]
+    },
+    {
+      "key": "2026-12-01|2026-12-07",
+      "start": "2026-12-01",
+      "end": "2026-12-07",
+      "mine": "unificacion",
+      "source": "COMPARATIVAS PLAN REAL.xlsx",
+      "sheet": "Unificación",
+      "closed": true,
+      "entries": [
+        {
+          "id": "unificacion:51",
+          "name": "Rpa gral a 1750",
+          "unit": "m",
+          "material": "T",
+          "quantity": 7.5,
+          "real": 7.1,
+          "sourceRow": 51
+        },
+        {
+          "id": "unificacion:52",
+          "name": "Sill UH 1772 - 150",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 0,
+          "sourceRow": 52
+        },
+        {
+          "id": "unificacion:53",
+          "name": "Rpa By Pass UH 1780-320",
+          "unit": "m",
+          "material": "T",
+          "quantity": 4.5,
+          "real": 2.79,
+          "sourceRow": 53
+        },
+        {
+          "id": "unificacion:54",
+          "name": "Acc UH 1770-145",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 3.23,
+          "sourceRow": 54
+        },
+        {
+          "id": "unificacion:55",
+          "name": "By pass UH 1845 - 326 (Hallazgo)",
+          "unit": "m",
+          "material": "T",
+          "quantity": 3,
+          "real": 1.36,
+          "sourceRow": 55
+        },
+        {
+          "id": "unificacion:56",
+          "name": "C/P UH 1770 - 202",
+          "unit": "m",
+          "material": "T",
+          "quantity": 6,
+          "real": 2.71,
+          "sourceRow": 56
+        },
+        {
+          "id": "unificacion:57",
+          "name": "C/P UH 1772 - 118",
+          "unit": "m",
+          "material": "M",
+          "quantity": 4.5,
+          "real": 2.85,
+          "sourceRow": 57
+        },
+        {
+          "id": "unificacion:58",
+          "name": "C/P 1780 - 320",
+          "unit": "m",
+          "material": "M",
+          "quantity": 6,
+          "real": 7.76,
+          "sourceRow": 58
+        }
+      ]
+    }
+  ]
+}

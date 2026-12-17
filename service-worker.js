@@ -1,4 +1,4 @@
-const CACHE_NAME = "minecad-control-shell-v53-voladuras-completo";
+const CACHE_NAME = "minecad-control-shell-v54-cierres-oficiales";
 
 const APP_SHELL = [
   "./voladuras/index.html",
@@ -46,15 +46,17 @@ const APP_SHELL = [
   "./insumos-kpi.mjs?v=51",
   "./insumos-panel.mjs?v=51",
   "./consumos-unificacion.json?v=51",
-  "./dashboard.js?v=insumos-51",
+  "./dashboard.js?v=oficial-semanal-54",
   "./dashboard.css?v=insumos-51",
   "./dashboard-data.mjs?v=51",
-  "./operation-dashboard.mjs?v=50",
+  "./operation-dashboard.mjs?v=54",
   "./operation-data.mjs?v=42",
-  "./operation-weekly-source.mjs?v=50",
+  "./operation-weekly-source.mjs?v=54",
   "./operation-weekly-table.mjs?v=50",
   "./operation-daily-activity.mjs?v=50",
-  "./operation-weekly-widget.mjs?v=50",
+  "./operation-weekly-widget.mjs?v=54",
+  "./operation-weekly-official.mjs?v=54",
+  "./comparativas-semanales-oficiales.json?v=54",
   "./operation-dashboard.css?v=50",
   "./reportes.js",
   "./catalogos.json",

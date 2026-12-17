@@ -4,8 +4,20 @@ import {workClassification} from '../Underground/print/work-annotations.js';
 import {discoverPlans} from '../Underground/production-catalog.js?v=39';
 import {planFilePeriod} from '../Underground/print/plan-file.js';
 import {day,date,operationKey} from './operation-data.mjs?v=42';
+import {officialWeeksForMonth,mergeOfficialWeeks} from './operation-weekly-official.mjs?v=54';
 
 export async function loadOperationWeeks(mine,month){
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'});
+  const [plan,closures]=await Promise.allSettled([
+    loadPublishedOperationWeeks(mine,month),
+    fetch('./comparativas-semanales-oficiales.json?v=54',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>officialWeeksForMonth(data,mine.key,month,today))
+  ]);
+  const result=plan.status==='fulfilled'?plan.value:{weeks:[],metadata:[],warnings:['No se pudo cargar el plan publicado: '+plan.reason.message]};
+  if(closures.status==='rejected')return {...result,warnings:[...result.warnings,'No se pudo consultar el acumulado oficial; el real de Mina es provisional. '+closures.reason.message]};
+  return {...result,weeks:mergeOfficialWeeks(result.weeks,closures.value)};
+}
+
+async function loadPublishedOperationWeeks(mine,month){
   const name=mine.key==='santa-maria'?'Santa-María':'Unificacion',base=new URL('../Underground/'+name+'/',location.href);
   const response=await fetch(new URL('models.json',base),{cache:'no-store'});if(!response.ok)throw Error('No se pudo consultar el catálogo de la mina: HTTP '+response.status);
   const manifest=await response.json(),catalog=await discoverPlans({path:name+'/',planMensual:manifest.planMensual});
