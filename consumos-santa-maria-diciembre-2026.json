@@ -1,0 +1,1323 @@
+{
+  "version": 1,
+  "mina": "Santa Maria",
+  "fuente": "Control Diésel Diciembre santa maría 17-12-26.xlsx",
+  "sourceSha256": "8f351e276e49ed8455758c8185ccfede09e4ac55100a9ce5271f8915033fe70d",
+  "diesel": {
+    "desde": "2026-12-01",
+    "hasta": "2026-12-17",
+    "hoja": "Diciembre 2026",
+    "columnaConsumo": "G: Salidas",
+    "registros": [
+      {
+        "id": "Diciembre 2026!G6",
+        "fecha": "2026-12-01",
+        "equipo": "Generador nuevo",
+        "litros": 200,
+        "fila": 6
+      },
+      {
+        "id": "Diciembre 2026!G7",
+        "fecha": "2026-12-01",
+        "equipo": "compresor nuevo",
+        "litros": 224,
+        "fila": 7
+      },
+      {
+        "id": "Diciembre 2026!G8",
+        "fecha": "2026-12-01",
+        "equipo": "Pozo",
+        "litros": 215,
+        "fila": 8
+      },
+      {
+        "id": "Diciembre 2026!G9",
+        "fecha": "2026-12-01",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 80,
+        "fila": 9
+      },
+      {
+        "id": "Diciembre 2026!G10",
+        "fecha": "2026-12-01",
+        "equipo": "Retro",
+        "litros": 41,
+        "fila": 10
+      },
+      {
+        "id": "Diciembre 2026!G11",
+        "fecha": "2026-12-01",
+        "equipo": "Generador nuevo",
+        "litros": 200,
+        "fila": 11
+      },
+      {
+        "id": "Diciembre 2026!G12",
+        "fecha": "2026-12-01",
+        "equipo": "compresor nuevo",
+        "litros": 250,
+        "fila": 12
+      },
+      {
+        "id": "Diciembre 2026!G13",
+        "fecha": "2026-12-01",
+        "equipo": "Scoop Tram #11",
+        "litros": 29.4,
+        "fila": 13
+      },
+      {
+        "id": "Diciembre 2026!G14",
+        "fecha": "2026-12-01",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 40.5,
+        "fila": 14
+      },
+      {
+        "id": "Diciembre 2026!G15",
+        "fecha": "2026-12-01",
+        "equipo": "D4",
+        "litros": 30,
+        "fila": 15
+      },
+      {
+        "id": "Diciembre 2026!G16",
+        "fecha": "2026-12-01",
+        "equipo": "Generador nuevo",
+        "litros": 200,
+        "fila": 16
+      },
+      {
+        "id": "Diciembre 2026!G17",
+        "fecha": "2026-12-01",
+        "equipo": "compresor nuevo",
+        "litros": 400,
+        "fila": 17
+      },
+      {
+        "id": "Diciembre 2026!G18",
+        "fecha": "2026-12-01",
+        "equipo": "Scoop Tram #11",
+        "litros": 23,
+        "fila": 18
+      },
+      {
+        "id": "Diciembre 2026!G19",
+        "fecha": "2026-12-01",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 82,
+        "fila": 19
+      },
+      {
+        "id": "Diciembre 2026!G20",
+        "fecha": "2026-12-02",
+        "equipo": "Generador nuevo",
+        "litros": 200,
+        "fila": 20
+      },
+      {
+        "id": "Diciembre 2026!G21",
+        "fecha": "2026-12-02",
+        "equipo": "compresor nuevo",
+        "litros": 200,
+        "fila": 21
+      },
+      {
+        "id": "Diciembre 2026!G22",
+        "fecha": "2026-12-02",
+        "equipo": "Scoop Tram #11",
+        "litros": 22,
+        "fila": 22
+      },
+      {
+        "id": "Diciembre 2026!G23",
+        "fecha": "2026-12-02",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 20,
+        "fila": 23
+      },
+      {
+        "id": "Diciembre 2026!G24",
+        "fecha": "2026-12-02",
+        "equipo": "Generador nuevo",
+        "litros": 200,
+        "fila": 24
+      },
+      {
+        "id": "Diciembre 2026!G25",
+        "fecha": "2026-12-02",
+        "equipo": "compresor nuevo",
+        "litros": 200,
+        "fila": 25
+      },
+      {
+        "id": "Diciembre 2026!G26",
+        "fecha": "2026-12-02",
+        "equipo": "Scoop Tram #11",
+        "litros": 39.7,
+        "fila": 26
+      },
+      {
+        "id": "Diciembre 2026!G27",
+        "fecha": "2026-12-02",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 58.4,
+        "fila": 27
+      },
+      {
+        "id": "Diciembre 2026!G28",
+        "fecha": "2026-12-02",
+        "equipo": "Generador nuevo",
+        "litros": 200,
+        "fila": 28
+      },
+      {
+        "id": "Diciembre 2026!G29",
+        "fecha": "2026-12-02",
+        "equipo": "compresor nuevo",
+        "litros": 215.7,
+        "fila": 29
+      },
+      {
+        "id": "Diciembre 2026!G30",
+        "fecha": "2026-12-02",
+        "equipo": "Scoop Tram #11",
+        "litros": 49,
+        "fila": 30
+      },
+      {
+        "id": "Diciembre 2026!G31",
+        "fecha": "2026-12-02",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 26.1,
+        "fila": 31
+      },
+      {
+        "id": "Diciembre 2026!G32",
+        "fecha": "2026-12-03",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 32
+      },
+      {
+        "id": "Diciembre 2026!G33",
+        "fecha": "2026-12-03",
+        "equipo": "compresor 915",
+        "litros": 200,
+        "fila": 33
+      },
+      {
+        "id": "Diciembre 2026!G34",
+        "fecha": "2026-12-03",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 46.3,
+        "fila": 34
+      },
+      {
+        "id": "Diciembre 2026!G35",
+        "fecha": "2026-12-03",
+        "equipo": "Scoop Tram #11",
+        "litros": 46.2,
+        "fila": 35
+      },
+      {
+        "id": "Diciembre 2026!G36",
+        "fecha": "2026-12-03",
+        "equipo": "Prueba Diésdel",
+        "litros": 10,
+        "fila": 36
+      },
+      {
+        "id": "Diciembre 2026!G37",
+        "fecha": "2026-12-03",
+        "equipo": "Pozo",
+        "litros": 213.2,
+        "fila": 37
+      },
+      {
+        "id": "Diciembre 2026!G38",
+        "fecha": "2026-12-03",
+        "equipo": "Compresor 915",
+        "litros": 220,
+        "fila": 38
+      },
+      {
+        "id": "Diciembre 2026!G39",
+        "fecha": "2026-12-03",
+        "equipo": "Generador #4",
+        "litros": 218.8,
+        "fila": 39
+      },
+      {
+        "id": "Diciembre 2026!G40",
+        "fecha": "2026-12-03",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 56.6,
+        "fila": 40
+      },
+      {
+        "id": "Diciembre 2026!G41",
+        "fecha": "2026-12-03",
+        "equipo": "Scoop Tram #11",
+        "litros": 29.1,
+        "fila": 41
+      },
+      {
+        "id": "Diciembre 2026!G42",
+        "fecha": "2026-12-03",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 42
+      },
+      {
+        "id": "Diciembre 2026!G43",
+        "fecha": "2026-12-03",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 43
+      },
+      {
+        "id": "Diciembre 2026!G44",
+        "fecha": "2026-12-03",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 40.3,
+        "fila": 44
+      },
+      {
+        "id": "Diciembre 2026!G45",
+        "fecha": "2026-12-03",
+        "equipo": "Scoop Tram #11",
+        "litros": 38.6,
+        "fila": 45
+      },
+      {
+        "id": "Diciembre 2026!G46",
+        "fecha": "2026-12-04",
+        "equipo": "Compresor 915",
+        "litros": 400,
+        "fila": 46
+      },
+      {
+        "id": "Diciembre 2026!G47",
+        "fecha": "2026-12-04",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 47
+      },
+      {
+        "id": "Diciembre 2026!G48",
+        "fecha": "2026-12-04",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 45,
+        "fila": 48
+      },
+      {
+        "id": "Diciembre 2026!G49",
+        "fecha": "2026-12-04",
+        "equipo": "Scoop Tram #11",
+        "litros": 34,
+        "fila": 49
+      },
+      {
+        "id": "Diciembre 2026!G50",
+        "fecha": "2026-12-04",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 7.5,
+        "fila": 50
+      },
+      {
+        "id": "Diciembre 2026!G51",
+        "fecha": "2026-12-04",
+        "equipo": "Compresor 915",
+        "litros": 358.4,
+        "fila": 51
+      },
+      {
+        "id": "Diciembre 2026!G52",
+        "fecha": "2026-12-04",
+        "equipo": "Generador #4",
+        "litros": 125.5,
+        "fila": 52
+      },
+      {
+        "id": "Diciembre 2026!G53",
+        "fecha": "2026-12-04",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 10.4,
+        "fila": 53
+      },
+      {
+        "id": "Diciembre 2026!G54",
+        "fecha": "2026-12-04",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 52.9,
+        "fila": 54
+      },
+      {
+        "id": "Diciembre 2026!G55",
+        "fecha": "2026-12-04",
+        "equipo": "Scoop Tram #11",
+        "litros": 28.4,
+        "fila": 55
+      },
+      {
+        "id": "Diciembre 2026!G56",
+        "fecha": "2026-12-04",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 56
+      },
+      {
+        "id": "Diciembre 2026!G57",
+        "fecha": "2026-12-04",
+        "equipo": "Generador #4",
+        "litros": 157.8,
+        "fila": 57
+      },
+      {
+        "id": "Diciembre 2026!G58",
+        "fecha": "2026-12-04",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 50.3,
+        "fila": 58
+      },
+      {
+        "id": "Diciembre 2026!G59",
+        "fecha": "2026-12-04",
+        "equipo": "Scoop Tram #11",
+        "litros": 50.4,
+        "fila": 59
+      },
+      {
+        "id": "Diciembre 2026!G60",
+        "fecha": "2026-12-05",
+        "equipo": "Retro",
+        "litros": 42.5,
+        "fila": 60
+      },
+      {
+        "id": "Diciembre 2026!G61",
+        "fecha": "2026-12-05",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 7.6,
+        "fila": 61
+      },
+      {
+        "id": "Diciembre 2026!G62",
+        "fecha": "2026-12-05",
+        "equipo": "Scoop Tram #11",
+        "litros": 42,
+        "fila": 62
+      },
+      {
+        "id": "Diciembre 2026!G63",
+        "fecha": "2026-12-05",
+        "equipo": "Compresor 915",
+        "litros": 400,
+        "fila": 63
+      },
+      {
+        "id": "Diciembre 2026!G64",
+        "fecha": "2026-12-05",
+        "equipo": "Generador #4",
+        "litros": 400,
+        "fila": 64
+      },
+      {
+        "id": "Diciembre 2026!G65",
+        "fecha": "2026-12-05",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 65
+      },
+      {
+        "id": "Diciembre 2026!G66",
+        "fecha": "2026-12-05",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 66
+      },
+      {
+        "id": "Diciembre 2026!G67",
+        "fecha": "2026-12-05",
+        "equipo": "Scoop Tram #11",
+        "litros": 20.7,
+        "fila": 67
+      },
+      {
+        "id": "Diciembre 2026!G68",
+        "fecha": "2026-12-05",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 45.7,
+        "fila": 68
+      },
+      {
+        "id": "Diciembre 2026!G69",
+        "fecha": "2026-12-05",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 12,
+        "fila": 69
+      },
+      {
+        "id": "Diciembre 2026!G70",
+        "fecha": "2026-12-05",
+        "equipo": "Scoop Tram #11",
+        "litros": 30,
+        "fila": 70
+      },
+      {
+        "id": "Diciembre 2026!G71",
+        "fecha": "2026-12-05",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 41,
+        "fila": 71
+      },
+      {
+        "id": "Diciembre 2026!G72",
+        "fecha": "2026-12-05",
+        "equipo": "Compresor 915",
+        "litros": 220,
+        "fila": 72
+      },
+      {
+        "id": "Diciembre 2026!G73",
+        "fecha": "2026-12-05",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 73
+      },
+      {
+        "id": "Diciembre 2026!G74",
+        "fecha": "2026-12-06",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 74
+      },
+      {
+        "id": "Diciembre 2026!G75",
+        "fecha": "2026-12-06",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 75
+      },
+      {
+        "id": "Diciembre 2026!G76",
+        "fecha": "2026-12-06",
+        "equipo": "Scoop Tram #11",
+        "litros": 46.7,
+        "fila": 76
+      },
+      {
+        "id": "Diciembre 2026!G77",
+        "fecha": "2026-12-06",
+        "equipo": "Compresor 915",
+        "litros": 400,
+        "fila": 77
+      },
+      {
+        "id": "Diciembre 2026!G78",
+        "fecha": "2026-12-06",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 78
+      },
+      {
+        "id": "Diciembre 2026!G79",
+        "fecha": "2026-12-06",
+        "equipo": "Compresor 915",
+        "litros": 400,
+        "fila": 79
+      },
+      {
+        "id": "Diciembre 2026!G80",
+        "fecha": "2026-12-06",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 50,
+        "fila": 80
+      },
+      {
+        "id": "Diciembre 2026!G81",
+        "fecha": "2026-12-06",
+        "equipo": "Scoop Tram #11",
+        "litros": 36.2,
+        "fila": 81
+      },
+      {
+        "id": "Diciembre 2026!G82",
+        "fecha": "2026-12-07",
+        "equipo": "Compresor 915",
+        "litros": 400,
+        "fila": 82
+      },
+      {
+        "id": "Diciembre 2026!G83",
+        "fecha": "2026-12-07",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 47.1,
+        "fila": 83
+      },
+      {
+        "id": "Diciembre 2026!G84",
+        "fecha": "2026-12-07",
+        "equipo": "Scoop Tram #11",
+        "litros": 28.1,
+        "fila": 84
+      },
+      {
+        "id": "Diciembre 2026!G85",
+        "fecha": "2026-12-07",
+        "equipo": "Retro",
+        "litros": 20,
+        "fila": 85
+      },
+      {
+        "id": "Diciembre 2026!G86",
+        "fecha": "2026-12-07",
+        "equipo": "pozo",
+        "litros": 205,
+        "fila": 86
+      },
+      {
+        "id": "Diciembre 2026!G87",
+        "fecha": "2026-12-07",
+        "equipo": "Generador #4",
+        "litros": 220,
+        "fila": 87
+      },
+      {
+        "id": "Diciembre 2026!G88",
+        "fecha": "2026-12-07",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 88
+      },
+      {
+        "id": "Diciembre 2026!G89",
+        "fecha": "2026-12-07",
+        "equipo": "Compresor 915",
+        "litros": 400.1,
+        "fila": 89
+      },
+      {
+        "id": "Diciembre 2026!G90",
+        "fecha": "2026-12-08",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 8,
+        "fila": 90
+      },
+      {
+        "id": "Diciembre 2026!G91",
+        "fecha": "2026-12-08",
+        "equipo": "Generador Interior Mina",
+        "litros": 60,
+        "fila": 91
+      },
+      {
+        "id": "Diciembre 2026!G92",
+        "fecha": "2026-12-08",
+        "equipo": "Camión Transporte",
+        "litros": 237,
+        "fila": 92
+      },
+      {
+        "id": "Diciembre 2026!G93",
+        "fecha": "2026-12-08",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 93
+      },
+      {
+        "id": "Diciembre 2026!G94",
+        "fecha": "2026-12-08",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 94
+      },
+      {
+        "id": "Diciembre 2026!G95",
+        "fecha": "2026-12-08",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 28.5,
+        "fila": 95
+      },
+      {
+        "id": "Diciembre 2026!G96",
+        "fecha": "2026-12-08",
+        "equipo": "Retro",
+        "litros": 49.4,
+        "fila": 96
+      },
+      {
+        "id": "Diciembre 2026!G97",
+        "fecha": "2026-12-08",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 8.2,
+        "fila": 97
+      },
+      {
+        "id": "Diciembre 2026!G98",
+        "fecha": "2026-12-08",
+        "equipo": "Compresor 915",
+        "litros": 220,
+        "fila": 98
+      },
+      {
+        "id": "Diciembre 2026!G99",
+        "fecha": "2026-12-08",
+        "equipo": "Generador #4",
+        "litros": 215,
+        "fila": 99
+      },
+      {
+        "id": "Diciembre 2026!G100",
+        "fecha": "2026-12-08",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 8,
+        "fila": 100
+      },
+      {
+        "id": "Diciembre 2026!G101",
+        "fecha": "2026-12-08",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 101
+      },
+      {
+        "id": "Diciembre 2026!G102",
+        "fecha": "2026-12-08",
+        "equipo": "Generador #4",
+        "litros": 210,
+        "fila": 102
+      },
+      {
+        "id": "Diciembre 2026!G103",
+        "fecha": "2026-12-09",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 103
+      },
+      {
+        "id": "Diciembre 2026!G104",
+        "fecha": "2026-12-09",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 104
+      },
+      {
+        "id": "Diciembre 2026!G105",
+        "fecha": "2026-12-09",
+        "equipo": "Retro",
+        "litros": 46.5,
+        "fila": 105
+      },
+      {
+        "id": "Diciembre 2026!G106",
+        "fecha": "2026-12-09",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 6.1,
+        "fila": 106
+      },
+      {
+        "id": "Diciembre 2026!G107",
+        "fecha": "2026-12-09",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 89,
+        "fila": 107
+      },
+      {
+        "id": "Diciembre 2026!G108",
+        "fecha": "2026-12-09",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 108
+      },
+      {
+        "id": "Diciembre 2026!G109",
+        "fecha": "2026-12-09",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 109
+      },
+      {
+        "id": "Diciembre 2026!G110",
+        "fecha": "2026-12-09",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 28,
+        "fila": 110
+      },
+      {
+        "id": "Diciembre 2026!G111",
+        "fecha": "2026-12-09",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 111
+      },
+      {
+        "id": "Diciembre 2026!G112",
+        "fecha": "2026-12-09",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 112
+      },
+      {
+        "id": "Diciembre 2026!G113",
+        "fecha": "2026-12-09",
+        "equipo": "Scoop Tram #11",
+        "litros": 48,
+        "fila": 113
+      },
+      {
+        "id": "Diciembre 2026!G114",
+        "fecha": "2026-12-09",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 8,
+        "fila": 114
+      },
+      {
+        "id": "Diciembre 2026!G115",
+        "fecha": "2026-12-09",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 42,
+        "fila": 115
+      },
+      {
+        "id": "Diciembre 2026!G116",
+        "fecha": "2026-12-09",
+        "equipo": "Scoop Tram #11",
+        "litros": 46.5,
+        "fila": 116
+      },
+      {
+        "id": "Diciembre 2026!G117",
+        "fecha": "2026-12-10",
+        "equipo": "Compresor 915",
+        "litros": 350,
+        "fila": 117
+      },
+      {
+        "id": "Diciembre 2026!G118",
+        "fecha": "2026-12-10",
+        "equipo": "Scoop Tram #11",
+        "litros": 22.3,
+        "fila": 118
+      },
+      {
+        "id": "Diciembre 2026!G119",
+        "fecha": "2026-12-10",
+        "equipo": "Generador 03",
+        "litros": 200,
+        "fila": 119
+      },
+      {
+        "id": "Diciembre 2026!G120",
+        "fecha": "2026-12-10",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 98,
+        "fila": 120
+      },
+      {
+        "id": "Diciembre 2026!G121",
+        "fecha": "2026-12-10",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 31,
+        "fila": 121
+      },
+      {
+        "id": "Diciembre 2026!G122",
+        "fecha": "2026-12-10",
+        "equipo": "Scoop Tram #11",
+        "litros": 28.5,
+        "fila": 122
+      },
+      {
+        "id": "Diciembre 2026!G123",
+        "fecha": "2026-12-10",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 27.7,
+        "fila": 123
+      },
+      {
+        "id": "Diciembre 2026!G124",
+        "fecha": "2026-12-10",
+        "equipo": "Compresor 915",
+        "litros": 416,
+        "fila": 124
+      },
+      {
+        "id": "Diciembre 2026!G125",
+        "fecha": "2026-12-10",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 29,
+        "fila": 125
+      },
+      {
+        "id": "Diciembre 2026!G126",
+        "fecha": "2026-12-10",
+        "equipo": "Compresor 915",
+        "litros": 350,
+        "fila": 126
+      },
+      {
+        "id": "Diciembre 2026!G127",
+        "fecha": "2026-12-10",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 127
+      },
+      {
+        "id": "Diciembre 2026!G128",
+        "fecha": "2026-12-11",
+        "equipo": "pozo",
+        "litros": 200,
+        "fila": 128
+      },
+      {
+        "id": "Diciembre 2026!G129",
+        "fecha": "2026-12-11",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 129
+      },
+      {
+        "id": "Diciembre 2026!G130",
+        "fecha": "2026-12-11",
+        "equipo": "Generador #4",
+        "litros": 381.5,
+        "fila": 130
+      },
+      {
+        "id": "Diciembre 2026!G131",
+        "fecha": "2026-12-11",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 200,
+        "fila": 131
+      },
+      {
+        "id": "Diciembre 2026!G132",
+        "fecha": "2026-12-11",
+        "equipo": "Scoop Tram #12",
+        "litros": 10,
+        "fila": 132
+      },
+      {
+        "id": "Diciembre 2026!G133",
+        "fecha": "2026-12-11",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 53,
+        "fila": 133
+      },
+      {
+        "id": "Diciembre 2026!G134",
+        "fecha": "2026-12-11",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 134
+      },
+      {
+        "id": "Diciembre 2026!G135",
+        "fecha": "2026-12-11",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 135
+      },
+      {
+        "id": "Diciembre 2026!G136",
+        "fecha": "2026-12-11",
+        "equipo": "Generador #4",
+        "litros": 215,
+        "fila": 136
+      },
+      {
+        "id": "Diciembre 2026!G137",
+        "fecha": "2026-12-12",
+        "equipo": "Generador #4",
+        "litros": 229.5,
+        "fila": 137
+      },
+      {
+        "id": "Diciembre 2026!G138",
+        "fecha": "2026-12-12",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 138
+      },
+      {
+        "id": "Diciembre 2026!G139",
+        "fecha": "2026-12-12",
+        "equipo": "Generador #4",
+        "litros": 170,
+        "fila": 139
+      },
+      {
+        "id": "Diciembre 2026!G140",
+        "fecha": "2026-12-12",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 24,
+        "fila": 140
+      },
+      {
+        "id": "Diciembre 2026!G141",
+        "fecha": "2026-12-13",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 141
+      },
+      {
+        "id": "Diciembre 2026!G142",
+        "fecha": "2026-12-13",
+        "equipo": "Generador #4",
+        "litros": 154,
+        "fila": 142
+      },
+      {
+        "id": "Diciembre 2026!G143",
+        "fecha": "2026-12-13",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 143
+      },
+      {
+        "id": "Diciembre 2026!G144",
+        "fecha": "2026-12-13",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 144
+      },
+      {
+        "id": "Diciembre 2026!G145",
+        "fecha": "2026-12-13",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 145
+      },
+      {
+        "id": "Diciembre 2026!G146",
+        "fecha": "2026-12-13",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 146
+      },
+      {
+        "id": "Diciembre 2026!G147",
+        "fecha": "2026-12-14",
+        "equipo": "Compresor 915",
+        "litros": 400,
+        "fila": 147
+      },
+      {
+        "id": "Diciembre 2026!G148",
+        "fecha": "2026-12-14",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 148
+      },
+      {
+        "id": "Diciembre 2026!G149",
+        "fecha": "2026-12-14",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 5.3,
+        "fila": 149
+      },
+      {
+        "id": "Diciembre 2026!G150",
+        "fecha": "2026-12-14",
+        "equipo": "Scoop Tram #11",
+        "litros": 45.2,
+        "fila": 150
+      },
+      {
+        "id": "Diciembre 2026!G151",
+        "fecha": "2026-12-14",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 31.9,
+        "fila": 151
+      },
+      {
+        "id": "Diciembre 2026!G152",
+        "fecha": "2026-12-14",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 124,
+        "fila": 152
+      },
+      {
+        "id": "Diciembre 2026!G153",
+        "fecha": "2026-12-14",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 153
+      },
+      {
+        "id": "Diciembre 2026!G154",
+        "fecha": "2026-12-14",
+        "equipo": "Generador #4",
+        "litros": 175,
+        "fila": 154
+      },
+      {
+        "id": "Diciembre 2026!G155",
+        "fecha": "2026-12-14",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 155
+      },
+      {
+        "id": "Diciembre 2026!G156",
+        "fecha": "2026-12-14",
+        "equipo": "Generador #4",
+        "litros": 171.9,
+        "fila": 156
+      },
+      {
+        "id": "Diciembre 2026!G157",
+        "fecha": "2026-12-15",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 4,
+        "fila": 157
+      },
+      {
+        "id": "Diciembre 2026!G158",
+        "fecha": "2026-12-15",
+        "equipo": "Scoop Tram #11",
+        "litros": 15.4,
+        "fila": 158
+      },
+      {
+        "id": "Diciembre 2026!G159",
+        "fecha": "2026-12-15",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 31.2,
+        "fila": 159
+      },
+      {
+        "id": "Diciembre 2026!G160",
+        "fecha": "2026-12-15",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 160
+      },
+      {
+        "id": "Diciembre 2026!G161",
+        "fecha": "2026-12-15",
+        "equipo": "Scoop Tram #11",
+        "litros": 24,
+        "fila": 161
+      },
+      {
+        "id": "Diciembre 2026!G162",
+        "fecha": "2026-12-15",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 9.5,
+        "fila": 162
+      },
+      {
+        "id": "Diciembre 2026!G163",
+        "fecha": "2026-12-15",
+        "equipo": "Compresor 915",
+        "litros": 210,
+        "fila": 163
+      },
+      {
+        "id": "Diciembre 2026!G164",
+        "fecha": "2026-12-15",
+        "equipo": "Generador #4",
+        "litros": 230,
+        "fila": 164
+      },
+      {
+        "id": "Diciembre 2026!G165",
+        "fecha": "2026-12-15",
+        "equipo": "Scoop Tram #11",
+        "litros": 15.8,
+        "fila": 165
+      },
+      {
+        "id": "Diciembre 2026!G166",
+        "fecha": "2026-12-15",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 71,
+        "fila": 166
+      },
+      {
+        "id": "Diciembre 2026!G167",
+        "fecha": "2026-12-15",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 167
+      },
+      {
+        "id": "Diciembre 2026!G168",
+        "fecha": "2026-12-15",
+        "equipo": "Generador #4",
+        "litros": 157.7,
+        "fila": 168
+      },
+      {
+        "id": "Diciembre 2026!G169",
+        "fecha": "2026-12-15",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 24.2,
+        "fila": 169
+      },
+      {
+        "id": "Diciembre 2026!G170",
+        "fecha": "2026-12-16",
+        "equipo": "Compresor 915",
+        "litros": 186,
+        "fila": 170
+      },
+      {
+        "id": "Diciembre 2026!G171",
+        "fecha": "2026-12-16",
+        "equipo": "Scoop Tram #12 Nuevo",
+        "litros": 8,
+        "fila": 171
+      },
+      {
+        "id": "Diciembre 2026!G172",
+        "fecha": "2026-12-16",
+        "equipo": "Scoop Tram #11",
+        "litros": 39.9,
+        "fila": 172
+      },
+      {
+        "id": "Diciembre 2026!G173",
+        "fecha": "2026-12-16",
+        "equipo": "Camion Bajo Perfil #22",
+        "litros": 38.1,
+        "fila": 173
+      },
+      {
+        "id": "Diciembre 2026!G174",
+        "fecha": "2026-12-16",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 54.4,
+        "fila": 174
+      },
+      {
+        "id": "Diciembre 2026!G175",
+        "fecha": "2026-12-16",
+        "equipo": "Scoop Tram #11",
+        "litros": 33.4,
+        "fila": 175
+      },
+      {
+        "id": "Diciembre 2026!G176",
+        "fecha": "2026-12-16",
+        "equipo": "Compresor 915",
+        "litros": 200,
+        "fila": 176
+      },
+      {
+        "id": "Diciembre 2026!G177",
+        "fecha": "2026-12-16",
+        "equipo": "Generador #4",
+        "litros": 200,
+        "fila": 177
+      },
+      {
+        "id": "Diciembre 2026!G178",
+        "fecha": "2026-12-16",
+        "equipo": "Camion Bajo Perfil #24",
+        "litros": 34,
+        "fila": 178
+      },
+      {
+        "id": "Diciembre 2026!G179",
+        "fecha": "2026-12-16",
+        "equipo": "Compresor 915",
+        "litros": 242.7,
+        "fila": 179
+      },
+      {
+        "id": "Diciembre 2026!G180",
+        "fecha": "2026-12-17",
+        "equipo": "Compresor 915",
+        "litros": 400,
+        "fila": 180
+      }
+    ],
+    "diario": [
+      {
+        "fecha": "2026-12-01",
+        "litros": 2014.9
+      },
+      {
+        "fecha": "2026-12-02",
+        "litros": 1430.9
+      },
+      {
+        "fecha": "2026-12-03",
+        "litros": 1719.1
+      },
+      {
+        "fecha": "2026-12-04",
+        "litros": 1720.6
+      },
+      {
+        "fecha": "2026-12-05",
+        "litros": 1861.5
+      },
+      {
+        "fecha": "2026-12-06",
+        "litros": 1532.9
+      },
+      {
+        "fecha": "2026-12-07",
+        "litros": 1520.3
+      },
+      {
+        "fecha": "2026-12-08",
+        "litros": 1644.1
+      },
+      {
+        "fecha": "2026-12-09",
+        "litros": 1514.1
+      },
+      {
+        "fecha": "2026-12-10",
+        "litros": 1752.5
+      },
+      {
+        "fecha": "2026-12-11",
+        "litros": 1659.5
+      },
+      {
+        "fecha": "2026-12-12",
+        "litros": 623.5
+      },
+      {
+        "fecha": "2026-12-13",
+        "litros": 1154.0
+      },
+      {
+        "fecha": "2026-12-14",
+        "litros": 1553.3
+      },
+      {
+        "fecha": "2026-12-15",
+        "litros": 1192.8
+      },
+      {
+        "fecha": "2026-12-16",
+        "litros": 1036.5
+      },
+      {
+        "fecha": "2026-12-17",
+        "litros": 400.0
+      }
+    ],
+    "totalLitros": 24330.5
+  },
+  "acero": {
+    "desde": "2026-12-01",
+    "fechaCorte": "2026-12-17",
+    "brocas": 41,
+    "barras": 8,
+    "fuente": "Acumulado mensual comunicado por el usuario el 17 de diciembre de 2026; sin desglose diario."
+  },
+  "notas": [
+    "Se importa únicamente la hoja Diciembre 2026 y la columna G (Salidas), sin sumar Entradas, precios, importes ni totales de otras hojas.",
+    "Los 400 litros del 17 de diciembre son la captura disponible de ese día; el mes permanece provisional.",
+    "El acero es un acumulado al 17 de diciembre, no un movimiento diario. No se prorratea hacia fechas anteriores.",
+    "Se conservan todos los movimientos físicos del archivo, identificados por hoja y fila; no se eliminan cargas repetidas por similitud de equipo o cantidad."
+  ]
+}

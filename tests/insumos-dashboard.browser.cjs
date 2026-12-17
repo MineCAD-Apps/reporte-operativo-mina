@@ -18,7 +18,7 @@ const server = http.createServer((req,res) => {
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{
     const RealDate=Date;
-    globalThis.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['2026-12-16T18:00:00Z']))}static now(){return RealDate.parse('2026-12-16T18:00:00Z')}};
+    globalThis.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['2026-12-17T18:00:00Z']))}static now(){return RealDate.parse('2026-12-17T18:00:00Z')}};
     window.__mode='weekly';window.__queries=[];
     window.__reply=queries=>{
       window.__queries.push(queries);
@@ -52,7 +52,7 @@ const server = http.createServer((req,res) => {
     assert.match(await santa('inputsNote').textContent(),/faltan consumos posteriores/);
     assert.equal(await page.locator('[data-mine="santa-maria"] details').filter({has:page.locator('summary',{hasText:'Ver vales de explosivo de Santa María'})}).locator('tbody tr').count(),27);
     assert.match(await page.locator(sel('#inputsCoverage')).textContent(),/13 de 16/);
-    assert.equal(await page.locator('[data-mine="santa-maria"] [data-field="kpiDieselRate"]').textContent(),'—');
+    assert.match(await page.locator('[data-mine="santa-maria"] [data-field="kpiDieselRate"]').textContent(),/239\.305 L\/t/);
     assert.match(await page.locator(sel('#kpiExplosiveTotal')).textContent(),/968\.102/);
     assert.match(await page.locator(sel('#kpiDrilledMeters')).textContent(),/170\.0 m/);
     assert.equal(await page.locator(sel('#inputsMonthlyReport')).isDisabled(),true);
@@ -66,6 +66,12 @@ const server = http.createServer((req,res) => {
       await page.locator('[data-mine="unificacion"] .inputs-panel').screenshot({path:path.join(output,`kpi-${width}.png`)});
     }
     await page.setViewportSize({width:1440,height:1000});
+    await page.fill('#filterTo','2026-12-17');await page.click('#applyFilters');await loaded();
+    assert.match(await santa('kpiDieselTotal').textContent(),/24,330\.500 L/);
+    assert.match(await santa('kpiBrocas').textContent(),/41\.000 pzas/);
+    assert.match(await santa('kpiBarras').textContent(),/8\.000 pzas/);
+    assert.match(await santa('kpiBrocaRate').textContent(),/4\.1 m\/broca/);
+    assert.match(await santa('kpiBarraRate').textContent(),/21\.3 m\/barra/);
     await page.fill('#filterFrom','2026-11-15');await page.fill('#filterTo','2026-11-30');
     await page.click('#applyFilters');await loaded();
     assert.equal(await page.locator(sel('#inputsCloseConfirm')).isDisabled(),true,'Archive November missing first 8 days');

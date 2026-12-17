@@ -1,4 +1,5 @@
 import {selectExplosiveVouchers} from './explosive-vouchers.mjs?v=55';
+import {selectSantaInputs} from './santa-maria-inputs.mjs?v=56';
 // El archivo semanal es una fuente alternativa. Los vales de explosivo
 // sustituyen esa categoría en su cobertura, sin duplicar los registros de Mina.
 export const LONGITUD_BARRENO = 1.70;
@@ -48,13 +49,15 @@ export function allocateWeeks(archive, mine, period) {
 function periodRows(rows, mine, period) {
   return (rows || []).filter(row => (!row.mina || row.mina === mine) && row.fecha >= period.start && row.fecha <= period.cutoff);
 }
-export function calculateMonthly({mine, period, inputs = [], shipments = [], drilling = [], archive, explosiveLedger, source = 'auto', inputsOk = true, shipmentsOk = true, drillingOk = true}) {
+export function calculateMonthly({mine, period, inputs = [], shipments = [], drilling = [], archive, explosiveLedger, consumptionLedger, source = 'auto', inputsOk = true, shipmentsOk = true, drillingOk = true}) {
   const live = periodRows(inputs, mine, period);
   const weekly = allocateWeeks(archive, mine, period);
   const useWeekly = source === 'weekly' || (source === 'auto' && inputsOk && !live.length && weekly.coveredDays > 0);
   const totals = {DIESEL: null, EXPLOSIVO: null, BROCA: null, BARRA: null};
   const problems = [];
   const vouchers=source==='auto'?selectExplosiveVouchers(explosiveLedger,mine,period):null;
+  const supplemental=source==='auto'?selectSantaInputs(consumptionLedger,mine,period):null;
+  let invalidOutsideInputs=new Set();
   let invalidOutsideExplosive=false;
   if (useWeekly) Object.assign(totals, weekly.totals);
   else if (inputsOk) {
@@ -64,14 +67,25 @@ export function calculateMonthly({mine, period, inputs = [], shipments = [], dri
       const key = String(row.insumo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
       if (!(key in totals)) continue;
       if(vouchers&&key==='EXPLOSIVO'&&row.fecha>=vouchers.from&&row.fecha<=vouchers.to)continue;
+      if(supplemental?.diesel&&key==='DIESEL'&&row.fecha>=supplemental.diesel.from&&row.fecha<=supplemental.diesel.to)continue;
+      if(supplemental?.steel&&['BROCA','BARRA'].includes(key)&&row.fecha>=supplemental.steel.desde&&row.fecha<=supplemental.steel.fechaCorte)continue;
       const number = validNumber(row.cantidad);
       if (number === null || !units[key].includes(String(row.unidad || '').trim().toUpperCase())) {invalid.add(key); continue;}
       totals[key] = (totals[key] ?? 0) + number;
     }
     for (const key of invalid) {totals[key] = null; problems.push(`Revisar cantidad o unidad de ${key}.`);}
     invalidOutsideExplosive=invalid.has('EXPLOSIVO');
+    invalidOutsideInputs=invalid;
   } else problems.push('No se pudo consultar el registro de consumos.');
   if(vouchers&&!invalidOutsideExplosive)totals.EXPLOSIVO=(totals.EXPLOSIVO??0)+vouchers.kg;
+  if(supplemental?.diesel&&!invalidOutsideInputs.has('DIESEL'))totals.DIESEL=(totals.DIESEL??0)+supplemental.diesel.liters;
+  if(supplemental?.steel)for(const [key,value] of [['BROCA',supplemental.steel.brocas],['BARRA',supplemental.steel.barras]])if(!invalidOutsideInputs.has(key))totals[key]=(totals[key]??0)+value;
+  const laterInput=(key,end)=>live.some(row=>String(row.insumo).trim().toUpperCase()===key&&row.fecha>end);
+  const dieselLimited=!!supplemental?.diesel&&period.cutoff>supplemental.diesel.to&&!laterInput('DIESEL',supplemental.diesel.to);
+  const steelLimited=!!supplemental?.steel&&period.cutoff>supplemental.steel.fechaCorte&&['BROCA','BARRA'].some(key=>!laterInput(key,supplemental.steel.fechaCorte));
+  if(dieselLimited)problems.push(`Diésel: control disponible hasta ${supplemental.diesel.to}; faltan consumos posteriores. KPI provisional.`);
+  if(steelLimited)problems.push(`Acero: acumulado disponible hasta ${supplemental.steel.fechaCorte}; faltan consumos posteriores. KPI provisional.`);
+  if(supplemental?.pendingSteel)problems.push(`Acero: ${supplemental.pendingSteel.brocas} brocas y ${supplemental.pendingSteel.barras} barras reportadas al ${supplemental.pendingSteel.fechaCorte}; selecciona ese corte o posterior para usar el acumulado. No hay desglose diario para aplicarlo a cortes anteriores.`);
   const laterExplosive=vouchers&&live.some(row=>String(row.insumo).trim().toUpperCase()==='EXPLOSIVO'&&row.fecha>vouchers.to);
   const vouchersLimited=!!vouchers&&period.cutoff>vouchers.to&&!laterExplosive;
   if(vouchersLimited)problems.push(`Explosivo: vales disponibles hasta ${vouchers.to}; faltan consumos posteriores al corte de los vales. KPI provisional.`);
@@ -95,10 +109,10 @@ export function calculateMonthly({mine, period, inputs = [], shipments = [], dri
   if (useWeekly && weekly.coveredDays < period.days) problems.push(`Consumos con cobertura parcial: ${weekly.coveredDays} de ${period.days} días. Los KPI son provisionales.`);
   if (!period.ended) problems.push('Mes en curso; el reporte mensual requiere terminar y validar el mes.');
   else if (period.cutoff !== period.end) problems.push('Selecciona el último día del mes para el reporte mensual.');
-  const canClose = period.ended && period.cutoff === period.end && !missing.length && tons > 0 && meters !== null && (!useWeekly || weekly.coveredDays === period.days)&&!vouchersLimited;
-  return {mine, period, source: useWeekly ? 'weekly' : 'live', totals, tons, holes, meters, rates, problems, canClose,vouchers,
+  const canClose = period.ended && period.cutoff === period.end && !missing.length && tons > 0 && meters !== null && (!useWeekly || weekly.coveredDays === period.days)&&!vouchersLimited&&!dieselLimited&&!steelLimited;
+  return {mine, period, source: useWeekly ? 'weekly' : 'live', totals, tons, holes, meters, rates, problems, canClose,vouchers,supplemental,
     coveredDays: useWeekly ? weekly.coveredDays : null, detail: useWeekly ? weekly.detail : [],
-    sourceLabel: useWeekly ? archive?.fuente || 'Archivo semanal' : vouchers?'Vales de Santa María para explosivo; registro MineCAD para otros insumos y fechas fuera de su cobertura.':'Registro MineCAD',
+    sourceLabel: useWeekly ? archive?.fuente || 'Archivo semanal' : [vouchers?'Vales de Santa María para explosivo':null,supplemental?.diesel?'Control de diésel de Santa María':null,supplemental?.steel?'Acumulado de acero informado por el usuario':null,'Registro MineCAD fuera de las coberturas importadas'].filter(Boolean).join('; '),
     methodology: 'Consumos desde inicio de mes; embarques reales a planta; metros = barrenos dados × 1.70 m. Acero sin ajuste por vida remanente. '+(vouchers?'Explosivo con kilos reportados en vales, sin recalcular piezas ni duplicar registros de su cobertura.':'Archivo semanal prorrateado por días.')};
 }
 

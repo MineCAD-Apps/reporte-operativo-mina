@@ -1,4 +1,4 @@
-const CACHE_NAME = "minecad-control-shell-v55-explosivos-sm";
+const CACHE_NAME = "minecad-control-shell-v56-diesel-acero-sm";
 
 const APP_SHELL = [
   "./voladuras/index.html",
@@ -43,12 +43,14 @@ const APP_SHELL = [
   "./app.js",
   "./catalogos-loader.js",
   "./dashboard.js",
-  "./insumos-kpi.mjs?v=55",
-  "./insumos-panel.mjs?v=55",
+  "./insumos-kpi.mjs?v=56",
+  "./insumos-panel.mjs?v=56",
+  "./santa-maria-inputs.mjs?v=56",
+  "./consumos-santa-maria-diciembre-2026.json?v=56",
   "./explosive-vouchers.mjs?v=55",
   "./consumo-explosivos-santa-maria.json?v=55",
   "./consumos-unificacion.json?v=51",
-  "./dashboard.js?v=explosivos-sm-55",
+  "./dashboard.js?v=consumos-sm-56",
   "./dashboard.css?v=insumos-51",
   "./dashboard-data.mjs?v=51",
   "./operation-dashboard.mjs?v=54",
