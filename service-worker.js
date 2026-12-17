@@ -1,6 +1,12 @@
-const CACHE_NAME = "minecad-control-shell-v51-insumos";
+const CACHE_NAME = "minecad-control-shell-v52-prueba-bl";
 
 const APP_SHELL = [
+  "./voladuras/index.html",
+  "./voladuras/logo-minecad.png",
+  "./voladuras/assets/index-lnKikjxk.js",
+  "./voladuras/assets/react-CxOty8V2.js",
+  "./voladuras/assets/three-DZzHE5HM.js",
+  "./voladuras/assets/index-6aYE6Ulf.css",
   "./",
   "./index.html",
   "./administracion-datos.html",
