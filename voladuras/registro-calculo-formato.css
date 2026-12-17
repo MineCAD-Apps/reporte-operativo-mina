@@ -1,0 +1,8 @@
+#spacing-capture-dialog select{box-sizing:border-box;width:100%;min-width:0;border:1px solid #50677a;border-radius:4px;background:#172a3b;color:#ffe0a0;padding:6px 7px;font:inherit}
+#spacing-capture-dialog select[aria-invalid=true]{border-color:#e99292;background:#56292950}
+#spacing-capture-dialog .sc-table{min-width:760px}
+#spacing-capture-dialog .sc-primary dd{font-size:16px;color:#ffd166;font-weight:600}
+#spacing-capture-dialog .sc-diag{color:#8fa5b5;font-size:10px;margin:6px 0 0}
+#spacing-capture-dialog .sc-incomplete{color:#d9b064;font-size:10px;margin:0}
+#spacing-capture-dialog .sc-alert{margin:8px 0 0;padding:6px 8px 6px 20px;background:#71353530;border:1px solid #b96666;border-radius:4px;color:#ffc7c7;font-size:10px}
+#spacing-capture-dialog .sc-alert li{margin:2px 0}

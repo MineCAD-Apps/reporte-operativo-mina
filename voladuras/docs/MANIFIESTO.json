@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-17",
+  "source": "MineCAD-Apps/Voladuras 25c7c0b; integración de geometría real BL",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "ANIMACION.md",
+      "bytes": 8176,
+      "sha256": "0152067f8140959f590e27349a30b1fe7447bc0d09c05656fa6fdfc9dc25cdd9"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 3460,
+      "sha256": "b987a365f3d2729e75854821b8f600c43819c208344a4ab17c8283bdc679161a"
+    },
+    {
+      "path": "LEEME-PRIMERO.txt",
+      "bytes": 2307,
+      "sha256": "ef53c64a00b60e174f00d478f1cb22d67c50d603217690301e8bcd524861135b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6268,
+      "sha256": "6724596aa31b1059d56f651d8ad901268105b30a2da40b99346853b6c02a1154"
+    },
+    {
+      "path": "analisis-disparo-panel.css",
+      "bytes": 838,
+      "sha256": "a1d5827bb63fc9a05e349ac8574591e0cd8dd1f6a046566295bc11a0bbb1bb98"
+    },
+    {
+      "path": "analisis-disparo-ui.js",
+      "bytes": 17135,
+      "sha256": "96cb2d80cf6746eca2633cf401dd6aafed1c8f69ac764de9fe27a7476224bdf1"
+    },
+    {
+      "path": "analisis-disparo.css",
+      "bytes": 1794,
+      "sha256": "589efb1a47d5865e6efa5f5f6bd56a5b49aa8fab49147d720744a2b0c699f5e1"
+    },
+    {
+      "path": "analisis-disparo.js",
+      "bytes": 16265,
+      "sha256": "8e26d7918de7b0b25856968e86f96b1641eb9fd8c1b4a043d036e86bd9ab0348"
+    },
+    {
+      "path": "animacion-visual.js",
+      "bytes": 53307,
+      "sha256": "b9154dd92cebe22db06a436a4cc1ce1ed8b10a00fcde9df1cf7c3f09e42d0a86"
+    },
+    {
+      "path": "docs/ARCHIVOS.md",
+      "bytes": 2273,
+      "sha256": "9e17db88ce258ec95419e0eace6fe5a73d014a8e19bf2bd6a3a0e17c279c24db"
+    },
+    {
+      "path": "docs/DEPENDENCIAS.md",
+      "bytes": 880,
+      "sha256": "f93823a00e30292d20982381e1d56145c730f2ba9a21cb8c27938d6528c60b25"
+    },
+    {
+      "path": "docs/ORIGEN_EDITOR.md",
+      "bytes": 718,
+      "sha256": "fcb7de0155f5267dd7b071f9b3f35be1f46fa70004414b8ce8f24b8cc382fc87"
+    },
+    {
+      "path": "docs/WEB.md",
+      "bytes": 2287,
+      "sha256": "2ff57f43259d10f77f54a23b4b42870f504cfd04384a3d659f86b511f121f3f1"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1340,
+      "sha256": "7d274a44f850f672a08cd2765c57927436fb26a79838fd021a6847bda35bafed"
+    },
+    {
+      "path": "integraciones/minecad-tema.user.js",
+      "bytes": 4448,
+      "sha256": "0e29fccac716265015935d87e7dbef0b946380550a452cc2e4525d09e7d8e2fb"
+    },
+    {
+      "path": "integraciones/panel-externo.html",
+      "bytes": 5226,
+      "sha256": "8f9f06ba987bd6f8bea3e6f7752ac1dbecd16f074656348aa8d3d12615c92666"
+    },
+    {
+      "path": "logo-minecad.png",
+      "bytes": 62651,
+      "sha256": "77849b8f864259b099151f570483741e4f00173f69cd1e9763531f39865c1e47"
+    },
+    {
+      "path": "registro-3d.js",
+      "bytes": 13954,
+      "sha256": "159db51517cb2e831d2b39b2f9369518db96b0d7b647b67cc2286980cee2ff7d"
+    },
+    {
+      "path": "registro-app.js",
+      "bytes": 89850,
+      "sha256": "8c5515037393025dbc7e30802d86878bdea80eb36c724a888cc6fecfedfc3add"
+    },
+    {
+      "path": "registro-aspecto.js",
+      "bytes": 17469,
+      "sha256": "c8cfb94f5ab47d733121506b8c67155503292aad61c08b403afbb7048bfe79de"
+    },
+    {
+      "path": "registro-calculo-formato.css",
+      "bytes": 792,
+      "sha256": "480312b6a6c6abb9834572b086f4e4b53b6e8b18fb8c29d53170b682eff3659f"
+    },
+    {
+      "path": "registro-calculo-formato.js",
+      "bytes": 28816,
+      "sha256": "218ec48c4ade7a7c1bb5bc008d1415eb8b6810c77fabd50fd890bf6487aea6df"
+    },
+    {
+      "path": "registro-calculo-teoria.css",
+      "bytes": 4021,
+      "sha256": "9b0447dad42046511a6605c63d4b1df5cacfd5cd35d704c9299d6dd1f0c6019a"
+    },
+    {
+      "path": "registro-calculo-teoria.js",
+      "bytes": 15674,
+      "sha256": "13c40582ad1c77088ba216c2d0cbe0bae543e2107368164c9d1beb1d2fd5669d"
+    },
+    {
+      "path": "registro-controles.js",
+      "bytes": 21120,
+      "sha256": "274b320848f64b129827e955437a48634a54ced12c3fcd773f3101fdf28d1176"
+    },
+    {
+      "path": "registro-mina-core.js",
+      "bytes": 7477,
+      "sha256": "560ba27a3afa213abf0055a055c8d4e23d4a52302e2464da187baea25a1d5025"
+    },
+    {
+      "path": "registro-mina-real.css",
+      "bytes": 1159,
+      "sha256": "3a2d02425a13e1b6fd8a2d0954533f75ccb3300d2a9b2dde2e991a160b966a46"
+    },
+    {
+      "path": "registro-mina-real.js",
+      "bytes": 26414,
+      "sha256": "ee498f48eb2945b4fb3e0a52f4b844070557743a5b8c47319a343797a913c1a1"
+    },
+    {
+      "path": "registro.css",
+      "bytes": 11511,
+      "sha256": "17cc74d42377928205fe4a1f0549777ba8cf3e2b2a1f7843238953d15319597e"
+    },
+    {
+      "path": "tools/test-real-geometry.cjs",
+      "bytes": 7574,
+      "sha256": "823276b499c74d90d2530b5a2b6c1a5523b7079911774449e748f30cbb4d9ef7"
+    },
+    {
+      "path": "tools/verify.mjs",
+      "bytes": 1665,
+      "sha256": "0218a124bc06e85bdb9fa31097fe1aeb90f6ab2f006689e2dd909b73dabbfeec"
+    },
+    {
+      "path": "vendor/THREE-LICENSE.txt",
+      "bytes": 1102,
+      "sha256": "df2a91696186fe58c92518a25d48bc59c8ee2edc7cac9ca6d19a5a0d599a2a05"
+    },
+    {
+      "path": "vendor/three-vendor.js",
+      "bytes": 560123,
+      "sha256": "9b8d9ee4a00ca7c351693c5775ae2106f251f5501b22fa7ea4f750ef37eae425"
+    },
+    {
+      "path": "verify.mjs",
+      "bytes": 89,
+      "sha256": "dc8c8a573654d6a57a8460d32713ff93ca32ef45b82fb19c9541f6d27cf1946f"
+    }
+  ]
+}

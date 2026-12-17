@@ -1,99 +1,109 @@
-# MINECAD · Barrenación y voladuras
+# MineCAD Voladuras
 
-Primera versión para uso personal. Interfaz React + TypeScript, editor SVG y visor Three.js. Se integra al sitio existente bajo `voladuras/`, sin servidor nuevo ni cambios de Apps Script.
+Aplicación web estática de MineCAD, organizada para ejecutarse directamente en el navegador. Consolidación del trabajo vigente al 25 de noviembre de 2026.
 
-## Secciones reales desde el visor BL
+## Integración con el visor BL
 
-1. En el editor BL, confirma las geometrías seleccionadas y genera las secciones.
-   **Exportar a Voladuras** produce una base JSON con las mallas recortadas,
-   funciones, planos y contornos de diseño. No contiene barrenos predefinidos.
-2. En este módulo, usa **Importar JSON** para abrir esa base. Cada anillo corresponde
-   a una sección. El modo Desarrollo conserva su comportamiento independiente.
-3. El panel **Plano de corte** permite cambiar estación y azimuth normal del plano.
-   La vista 2D muestra las intersecciones exactas con las superficies; la 3D muestra
-   el plano, los contornos resaltados y el recorte opcional de las referencias.
-4. **Medir echado en veta** requiere dos clics sobre la misma pared o traza de veta.
-   Los puntos se ajustan al contorno del modelo seleccionado. Se guarda el echado
-   aparente en ese plano, no un echado geológico verdadero deducido automáticamente.
-   El resultado conserva modelo, dos puntos, estación y orientación del corte.
-5. Cambiar un plano vacío elimina su medición y su contorno anterior. Si el anillo
-   ya tiene barrenos, su plano queda bloqueado; utiliza otra sección o retira esos
-   barrenos antes de cambiarlo.
-6. En la sección real, **Añadir barreno** permite elegir collar y después fondo.
-   Puedes arrastrar el fondo o editar T y Z CAD en sus propiedades. La estación
-   queda determinada por el plano. Reasignar un barreno a otro anillo lo mueve al
-   plano de ese anillo conservando sus coordenadas transversales y elevación.
-7. **PDF de esta sección** o **PDF de todas las secciones** abre la impresión del
-   navegador. Cada sección incluye contornos, barrenos, medición, escala gráfica
-   y coordenadas CAD de collar/fondo. El CSV también utiliza coordenadas CAD para
-   diseños conectados al visor.
-8. **Devolver barrenos al visor BL** exporta su geometría y los planos/mediciones.
-   En el editor BL, usa **Importar barrenos de Voladuras** y guarda el rebaje para
-   mostrarlos en el visor general. El retorno se bloquea si la zona o sus referencias
-   cambiaron respecto a la base exportada.
+Esta copia conserva el editor completo del repositorio `MineCAD-Apps/Voladuras` e
+incorpora geometría real del visor BL. Los módulos de perforación, cargas, tiempos,
+teoría y análisis del editor original permanecen disponibles en modo paramétrico.
 
-Las mallas de la base BL se conservan en el borrador, las versiones y el JSON.
-El marco local se usa para editar sin trabajar con coordenadas grandes; se conserva
-una transformación reversible a CAD. La base admite hasta 200 secciones, 200,000
-triángulos y 1,000 m por dimensión. La vista no informa volumen o tonelaje a partir
-del marco rectangular cuando se trabaja con una base real.
+1. En el visor BL, genera las secciones y utiliza **Exportar a Voladuras**.
+2. En este editor, pulsa **Base del visor BL** o **Abrir JSON** y abre ese archivo.
+   Las capturas de explosivos, tiempos y materiales del diseño abierto se conservan.
+3. Selecciona una sección en la tira inferior. Se muestran las intersecciones reales
+   en 2D, los collares en planta y el plano/contornos resaltados en 3D.
+4. Ajusta estación y normal del corte cuando no tenga barrenos. El cambio elimina
+   la medición y el contorno anteriores de ese plano.
+5. **Medir echado** permite elegir dos puntos de una misma traza de veta. Se guarda
+   el echado aparente del corte y los puntos CAD; no se infiere el echado geológico
+   verdadero ni se reemplazan los parámetros teóricos de la veta.
+6. **Collar y fondo** registra un barreno con dos clics. Puedes seleccionar y arrastrar
+   un fondo, editar T/Z CAD y eliminar barrenos. Un corte con barrenos queda bloqueado.
+7. **PDF sección / PDF todas** genera las láminas con referencias, medición y coordenadas
+   de collar/fondo. **Devolver barrenos BL** produce el archivo para importarlo en el
+   visor BL y guardarlo como una capa del visor general.
 
-La sección real admite rueda para acercar y Mayús + arrastrar para desplazar.
-Los puntos de medición y los barrenos no asignan automáticamente cargas o tiempos.
+La geometría real se guarda en IndexedDB, separada del diseño paramétrico guardado
+previamente. **Recuperar BL** abre el último proyecto real guardado; **Referencia
+paramétrica** regresa a la geometría teórica y conserva las capturas avanzadas.
+El JSON completo contiene la base, las mediciones y los barrenos para respaldarlos.
 
-## Uso
+Las referencias paramétricas de veta/obras y el generador de plantillas se mantienen
+separados de los barrenos levantados en cortes reales. En modo real no se deducen HR,
+N′, volumen de roca ni resultados de disparo de una malla sin caras y volumen evaluados.
+Los formularios y métodos del editor original siguen disponibles al volver a su modo
+paramétrico; no se modificaron sus fórmulas.
 
-1. Abre **Barrenación y voladuras** desde el menú de MINECAD.
-2. Selecciona Desarrollo o Barrenación larga. Cada modalidad conserva su geometría y registro real.
-3. Selecciona un barreno en la sección, el visor o el listado. Edita collar y fondo en metros, tipo y anillo. Arrastra el fondo en 2D o añade barrenos con la herramienta correspondiente.
-4. Captura las piezas de Tovex por barreno y, si corresponde, el tiempo de tu diseño. No se asignan cantidades ni tiempos de forma automática.
-5. En **Explosivos y costos**, captura el peso neto real en kg/pieza, el precio por pieza, la moneda y la referencia del proveedor. El catálogo inicial contiene únicamente Tovex 100 de 1″ × 8″ (25.4 × 203.2 mm). El peso no se deduce a partir de las dimensiones ni de una densidad genérica.
-6. **Guardar versión** crea una copia independiente en la biblioteca local. El borrador se guarda automáticamente tras una pausa de 650 ms. Exporta JSON antes de cambiar de equipo o borrar los datos del navegador.
-7. JSON respalda ambas modalidades y el catálogo. CSV contiene los barrenos de la modalidad abierta y puede abrirse en Excel. **Reporte / PDF** abre la impresión del navegador; selecciona Guardar como PDF para obtener un archivo.
+El núcleo CAD está en `registro-mina-core.js` y la conexión con el editor en
+`registro-mina-real.js`. No requieren npm ni dependencias adicionales en el navegador.
+`node tools/test-real-geometry.cjs` ejecuta la prueba de integración con Playwright.
+Admite `MINECAD_PLAYWRIGHT_MODULE`, `MINECAD_CHROMIUM_EXECUTABLE` y `MINECAD_TEST_OUTPUT`.
 
-Los datos se guardan mediante IndexedDB en el origen del sitio. No se sincronizan entre equipos. Una ventana privada, otro navegador, otro dominio o eliminar datos de navegación puede impedir recuperar esa biblioteca. El propio programa no envía diseños ni mallas a servidores. El enlace documental externo se abre solo al pulsarlo.
+## Estructura
 
-## Geometría y mallas
-
-- Coordenadas: X = ancho, Y = rumbo/profundidad, Z = elevación. Se conservan en metros; el visor transforma los ejes únicamente para dibujar.
-- Cambiar las dimensiones del marco, el número de anillos o su separación no redistribuye automáticamente los barrenos existentes. **Recrear plantilla geométrica** reemplaza los barrenos de la modalidad actual con una plantilla ilustrativa, sin explosivo ni tiempos; admite deshacer.
-- Las plantillas no representan una recomendación de malla o carga. No hay generador de diseños de voladura optimizados.
-- El volumen mostrado es el de un marco rectangular. No descuenta galerías o vacíos ni identifica mineral. El tonelaje de referencia requiere una densidad capturada y no representa toneladas realmente voladas.
-- Importación STL y OBJ: hasta 40 MB y 400,000 triángulos. La malla se interpreta en metros y se muestra en sus coordenadas originales. **Ajuste visual** recentra y escala la representación para inspeccionarla; no modifica las coordenadas del diseño y no es una alineación topográfica.
-- Las mallas STL/OBJ cargadas manualmente son referencias de visualización y no se guardan dentro del JSON o IndexedDB: vuelve a cargarlas al abrir un diseño. Para obtener cortes y conservar las referencias usa una base exportada desde el visor BL, como se describe arriba.
-
-## Alcance de la reproducción y revisiones
-
-La línea de tiempo ilumina los barrenos con tiempos capturados, a un quinto de velocidad. No simula propagación física, movimiento de roca, fragmentación, vibración, daño, sobreexcavación ni flujo de rezaga. Las revisiones detectan inconsistencias de captura (por ejemplo, longitud nula o piezas en un alivio); no aprueban el diseño de voladura.
-
-Fuente documental consultada: https://www.semmsa.com/pdf/ficha_tovex100.pdf. No se importaron propiedades técnicas de esa ficha ni se confirmó el peso de la presentación utilizada. Las dimensiones nominales proceden de la indicación del usuario.
-
-## Desarrollo y publicación
-
-Requiere Node.js 22.12+ o una versión compatible con Vite 7 y pnpm. Dependencias fijadas en `pnpm-lock.yaml`.
-
-```sh
-pnpm install --frozen-lockfile
-pnpm test
-pnpm build
-pnpm dev
+```text
+index.html                  Entrada de la aplicación
+registro-app.js             Aplicación, formularios y representación 2D
+registro-3d.js              Visor 3D propio de MineCAD
+registro-controles.js       Controles visuales de reproducción
+registro.css                Estilos
+logo-minecad.png            Logo
+vendor/                     Three.js r181 y su licencia
+integraciones/              Iframe y tema de la herramienta externa
+docs/                     Documentación y capturas
+tools/                      Comprobación de archivos
 ```
 
-El script de construcción ejecuta TypeScript y Vite. Publica el contenido de `dist/` en la carpeta `voladuras/` de la raíz del sitio. La ruta base es relativa y funciona en GitHub Pages sin reescrituras de rutas. No publiques `node_modules/` ni necesitas modificar el flujo de construcción del sitio actual. El código fuente se conserva en `tools/voladuras/` dentro del repositorio MINECAD.
+## Publicar en GitHub Pages
 
-El módulo se abre desde el menú existente. La conexión con el visor BL utiliza archivos JSON y conserva las coordenadas de mina; no requiere cambios en Apps Script ni un servidor nuevo. El service worker existente conserva su comportamiento de red primero. Para recibir una actualización publicada, abre el sitio conectado a Internet y recarga. Esta versión no promete funcionamiento sin conexión en una instalación nueva.
+1. Sube los archivos y carpetas a la raíz de este repositorio, conservando la estructura.
+2. En Settings → Pages, selecciona Deploy from a branch, rama main y carpeta / (root).
+3. GitHub mostrará la dirección al completar el despliegue. Con el nombre actual, la dirección prevista es https://minecad-apps.github.io/Voladuras/.
 
-## Validación realizada
+No requiere npm, compilación, servidor propio, AutoCAD, LISP ni DLL. Todos los recursos de la aplicación propia se cargan mediante rutas relativas. La biblioteca Three.js es local, sin CDN.
 
-- Diez pruebas automatizadas: conversiones nominales, cantidades por modalidad, masa/costo, longitud 3D, persistencia JSON, validación de importaciones, CSV y comprobaciones de captura.
-- TypeScript sin errores y construcción de producción.
-- Pruebas de navegador: selección y creación de barrenos, deshacer, piezas/masa/costo con valores sintéticos, guardado de una versión, recarga del borrador y exportación/reimportación JSON; revisión de escritorio y ancho móvil de 390 px.
+## Abrir durante el desarrollo
 
-Las credenciales, diseños personales y archivos de mina no forman parte del paquete.
+Usa un servidor estático local y abre index.html. Por ejemplo, con Python disponible:
 
-La integración de secciones agrega pruebas de intersección, orientación de cortes,
-echado aparente, transformación CAD, persistencia y comunicación con el visor.
-`node tests/real-section.cjs` prueba el módulo compilado: medición de 45° y 40.89°
-al girar un corte de control, collar/fondo manuales, deshacer/rehacer, recuperación,
-retorno CAD, PDF de dos secciones y ancho móvil. Admite las variables
-`MINECAD_PLAYWRIGHT_MODULE` y `MINECAD_CHROMIUM_EXECUTABLE`.
+```sh
+python -m http.server 8080
+```
+
+Para verificar sintaxis, rutas e integridad, con Node.js:
+
+```sh
+node tools/verify.mjs
+```
+
+## Qué incluye la versión actual
+
+- Geometría de veta y niveles, registro, visualización 2D/3D, planta compacta de collares y selección compartida de secciones.
+- Formularios locales existentes de carga y tiempos.
+- Controles de simulación visual: el avance añadido es una vista previa de interfaz; no se presenta como un motor físico validado.
+- Reportes descriptivos de la herramienta de referencia.
+
+Se conserva la lógica previa del módulo, con cambios de rutas y presentación para la web. Esta reorganización no añade ni valida cálculos operativos.
+
+La aplicación propia es la entrada principal. [El panel externo](integraciones/panel-externo.html) es una integración alternativa, con alojamiento y datos independientes. No importa sus cálculos a la aplicación propia.
+
+## Datos
+
+Los diseños se guardan en el navegador y origen donde se abre la aplicación. No se sincronizan automáticamente con GitHub ni con otras instalaciones. Usa Guardar JSON para exportar respaldos y Abrir JSON para importarlos. El cambio de dirección web no traslada automáticamente el almacenamiento de una dirección anterior.
+
+## Documentación
+
+- [Mapa de archivos](docs/ARCHIVOS.md)
+- [Uso y publicación web](docs/WEB.md)
+- [Dependencias y atribución](docs/DEPENDENCIAS.md)
+- [Inventario funcional de referencia](docs/referencia/Inventario-funcional.txt)
+- [Historial de cambios](CHANGELOG.md)
+
+La [herramienta externa de JR Cognitive Projects](https://extraordinary-jelly-d2ae56.netlify.app/) conserva su autoría; su código no se copia aquí. Se mantiene la licencia MIT de Three.js junto a la dependencia. No se asigna por ello una licencia general al resto del proyecto.
+
+No se incluyen credenciales, datos personales de diseños, node_modules ni versiones antiguas reemplazadas. Algunas referencias históricas mencionan el módulo de AutoCAD del que procede esta interfaz; no son instrucciones de instalación de esta versión web.
+
+## Vista web revisada
+
+![Aplicación web directa con visor 3D](docs/capturas/vista-web.jpg)

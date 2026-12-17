@@ -1,0 +1,6 @@
+Base main 01f7a68. Sustituir registro.css y docs/MANIFIESTO.json.
+La misma ventana 2D se divide en dos columnas iguales: transversal a la izquierda y planta a la derecha, ambas con todo el alto disponible.
+La planta existente se reubica; no se duplica. Se eliminan las reglas antiguas que limitaban su alto a 44/52 px o a una franja inferior.
+El aviso de animación 2D queda dentro de la mitad izquierda, sin tapar el panel de planta. La distribución izquierda/derecha también se conserva en pantallas pequeñas.
+No cambian HTML, coordenadas, escala geométrica, orientación de planta, barrenos ni animaciones. Solo cambia la disposición CSS.
+No publicado automáticamente.

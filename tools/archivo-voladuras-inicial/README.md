@@ -1,3 +1,10 @@
+# Archivo del prototipo inicial
+
+El editor activo está en `voladuras/` y procede de MineCAD-Apps/Voladuras.
+Este prototipo se conserva como referencia histórica y no se utiliza para generar el editor publicado.
+
+---
+
 # MINECAD · Barrenación y voladuras
 
 Primera versión para uso personal. Interfaz React + TypeScript, editor SVG y visor Three.js. Se integra al sitio existente bajo `voladuras/`, sin servidor nuevo ni cambios de Apps Script.
