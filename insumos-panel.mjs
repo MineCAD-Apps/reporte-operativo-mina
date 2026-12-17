@@ -1,4 +1,4 @@
-import {calculateMonthly, monthlyReportHtml} from './insumos-kpi.mjs?v=57';
+import {calculateMonthly, monthlyReportHtml} from './insumos-kpi.mjs?v=58';
 const archivePromise = fetch('./consumos-unificacion.json?v=51').then(response => {
   if (!response.ok) throw Error('No se pudo leer el archivo semanal.');
   return response.json();
@@ -8,7 +8,7 @@ const consumptionPromise=fetch('./consumos-santa-maria-diciembre-2026.json?v=57'
 export const loadWeeklyArchive = async () => {const [archive,vouchers,consumption]=await Promise.all([archivePromise,vouchersPromise,consumptionPromise]);return {...archive,explosiveLedger:vouchers.data,vouchersError:vouchers.error,consumptionLedger:consumption.data,consumptionError:consumption.error};};
 export function createInputsPanel(root) {
   const $ = id => root.querySelector('[data-field="' + id + '"]');
-  const formatted = (value, decimals=1) => Number(value).toLocaleString('es-MX',{maximumFractionDigits:decimals,minimumFractionDigits:decimals});
+  const formatted = value => Number(value).toLocaleString('es-MX',{maximumFractionDigits:1,minimumFractionDigits:1});
   const monthLabel = month => new Date(month+'-02T12:00:00').toLocaleDateString('es-MX',{month:'long',year:'numeric'});
   const shortDate = date => new Date(date+'T12:00:00').toLocaleDateString('es-MX',{day:'2-digit',month:'short'});
   let context = null, current = null;
@@ -51,18 +51,18 @@ function renderMonthlyInputs() {
   const result = current, period = result.period;
   if(archiveResult.vouchersError&&data.mine==='Santa Maria'&&selection==='auto'&&period.month==='2026-12'){result.totals.EXPLOSIVO=null;result.rates.explosive=null;result.canClose=false;result.problems.push(archiveResult.vouchersError);}
   if(archiveResult.consumptionError&&data.mine==='Santa Maria'&&selection==='auto'&&period.month==='2026-12'){for(const key of ['DIESEL','BROCA','BARRA'])result.totals[key]=null;for(const key of ['diesel','brocas','barras'])result.rates[key]=null;result.canClose=false;result.problems.push(archiveResult.consumptionError);}
-  const show = (id, value, unit, decimals = 3) => $(id).textContent = value === null ? '—' : `${formatted(value, decimals)}${unit ? ' ' + unit : ''}`;
+  const show = (id, value, unit) => $(id).textContent = value === null ? '—' : `${formatted(value)}${unit ? ' ' + unit : ''}`;
   show('kpiDieselRate', result.rates.diesel, 'L/t');
   show('kpiExplosiveRate', result.rates.explosive, 'kg/t');
-  show('kpiBrocaRate', result.rates.brocas, 'm/broca', 1);
-  show('kpiBarraRate', result.rates.barras, 'm/barra', 1);
-  show('kpiBrocas', result.totals.BROCA, 'pzas', 3);
-  show('kpiBarras', result.totals.BARRA, 'pzas', 3);
+  show('kpiBrocaRate', result.rates.brocas, 'm/broca');
+  show('kpiBarraRate', result.rates.barras, 'm/barra');
+  show('kpiBrocas', result.totals.BROCA, 'pzas');
+  show('kpiBarras', result.totals.BARRA, 'pzas');
   show('kpiDieselTotal', result.totals.DIESEL, 'L');
   show('kpiExplosiveTotal', result.totals.EXPLOSIVO, 'kg');
-  show('kpiShipmentForInputs', result.tons, 't', 1);
-  show('kpiDrilledMeters', result.meters, 'm', 1);
-  show('kpiDrilledHoles', result.holes, '', 0);
+  show('kpiShipmentForInputs', result.tons, 't');
+  show('kpiDrilledMeters', result.meters, 'm');
+  show('kpiDrilledHoles', result.holes, '');
   $('inputsMonth').textContent = `${result.mine} · ${monthLabel(period.month)} · ${shortDate(period.start)} a ${shortDate(period.cutoff)}`;
   $('inputsStatus').textContent = period.days === 0 ? 'Mes futuro · sin acumulado' : !period.ended ? 'Acumulado provisional' : result.canClose ? 'Mes terminado · validar cierre' : 'Mes terminado · datos pendientes';
   $('inputsCoverage').textContent = result.source === 'weekly'
@@ -71,12 +71,12 @@ function renderMonthlyInputs() {
   if(result.vouchers)$('inputsCoverage').textContent=`Explosivo: ${result.vouchers.rows.length} vales de Santa María · kilos reportados · ${shortDate(result.vouchers.from)} a ${shortDate(result.vouchers.to)}. Otros insumos: registro MineCAD.`;
   if(result.supplemental){const parts=[];if(result.vouchers)parts.push(`Explosivo: ${result.vouchers.rows.length} vales hasta ${shortDate(result.vouchers.to)}`);if(result.supplemental.diesel)parts.push(`Diésel: salidas del control hasta ${shortDate(result.supplemental.diesel.to)}`);if(result.supplemental.steel)parts.push(`Acero: salidas semanales prorrateadas al ${shortDate(result.supplemental.steel.fechaCorte)}`);$('inputsCoverage').textContent=parts.join(' · ');}
   consumptionDetail.hidden=!result.supplemental;
-  if(result.supplemental){const st=result.supplemental.steel;consumptionDetail.querySelector('p').textContent='Diésel: suma de Salidas en litros, con detalle por fecha; las Entradas no son consumo. '+(st?`${st.brocas} brocas y ${st.barras} barras acumuladas al ${shortDate(st.fechaCorte)}. Consumo semanal distribuido por días del rango seleccionado.`:'');consumptionDetail.querySelector('tbody').innerHTML=(result.supplemental.diesel?.daily||[]).map(row=>`<tr><td>${escape(row.fecha)}</td><td>${formatted(row.litros,3)}</td></tr>`).join('');}
+  if(result.supplemental){const st=result.supplemental.steel;consumptionDetail.querySelector('p').textContent='Diésel: suma de Salidas en litros, con detalle por fecha; las Entradas no son consumo. '+(st?`${formatted(st.brocas)} brocas y ${formatted(st.barras)} barras acumuladas al ${shortDate(st.fechaCorte)}. Consumo semanal distribuido por días del rango seleccionado.`:'');consumptionDetail.querySelector('tbody').innerHTML=(result.supplemental.diesel?.daily||[]).map(row=>`<tr><td>${escape(row.fecha)}</td><td>${formatted(row.litros)}</td></tr>`).join('');}
   steelDetail.hidden=!result.supplemental?.steel;
-  if(result.supplemental?.steel)steelDetail.querySelector('tbody').innerHTML=result.supplemental.steel.details.map(row=>`<tr><td>${escape(row.from)} a ${escape(row.to)}</td><td>${row.days} / ${row.totalDays}</td><td>${row.sourceBrocas}</td><td>${row.sourceBarras}</td><td>${formatted(row.brocas,3)}</td><td>${formatted(row.barras,3)}</td></tr>`).join('');
+  if(result.supplemental?.steel)steelDetail.querySelector('tbody').innerHTML=result.supplemental.steel.details.map(row=>`<tr><td>${escape(row.from)} a ${escape(row.to)}</td><td>${formatted(row.days)} / ${formatted(row.totalDays)}</td><td>${formatted(row.sourceBrocas)}</td><td>${formatted(row.sourceBarras)}</td><td>${formatted(row.brocas)}</td><td>${formatted(row.barras)}</td></tr>`).join('');
   voucherDetail.hidden=!result.vouchers;
   if(result.vouchers){voucherDetail.querySelector('p').textContent='Se usan los kilos del vale. Folio 480: fecha normalizada a 07/12/2026. Folio 476: se conservan 8 kg de C1 aunque registre cero piezas. Folio 482: sin obra, incluido en el total de la mina.';
-    voucherDetail.querySelector('tbody').innerHTML=result.vouchers.rows.map(row=>`<tr><td>${escape(row.folio)}</td><td>${escape(row.fecha)}</td><td>${row.turno}</td><td>${escape(row.obra||'Sin obra')}</td>${['mexamonKg','emulex1x8Kg','emulex1x39Kg','emulexC1x39Kg','kg'].map(key=>`<td>${formatted(row[key],3)}</td>`).join('')}</tr>`).join('');}
+    voucherDetail.querySelector('tbody').innerHTML=result.vouchers.rows.map(row=>`<tr><td>${escape(row.folio)}</td><td>${escape(row.fecha)}</td><td>${row.turno}</td><td>${escape(row.obra||'Sin obra')}</td>${['mexamonKg','emulex1x8Kg','emulex1x39Kg','emulexC1x39Kg','kg'].map(key=>`<td>${formatted(row[key])}</td>`).join('')}</tr>`).join('');}
   const notes = [...result.problems];
   if (archiveResult.error && selection === 'auto') notes.push('Archivo semanal no disponible; se utiliza únicamente el registro MineCAD.');
   notes.push('Metros barrenados = barrenos dados × 1.70 m. Acero: consumos del rango seleccionado, sin ajuste por piezas a medio usar.');
@@ -85,7 +85,7 @@ function renderMonthlyInputs() {
   $('inputsCloseConfirm').disabled = !result.canClose;
   $('inputsMonthlyReport').disabled = true;
   $('inputsWeeklyDetail').hidden = result.source !== 'weekly';
-  $('inputsWeekBody').innerHTML = result.detail.map(row => `<tr><td>${shortDate(row.from)} a ${shortDate(row.to)}</td><td>${row.days}</td><td>${formatted(row.diesel,3)}</td><td>${formatted(row.explosive,3)}</td><td>${formatted(row.brocas,3)}</td><td>${formatted(row.barras,3)}</td></tr>`).join('');
+  $('inputsWeekBody').innerHTML = result.detail.map(row => `<tr><td>${shortDate(row.from)} a ${shortDate(row.to)}</td><td>${formatted(row.days)}</td><td>${formatted(row.diesel)}</td><td>${formatted(row.explosive)}</td><td>${formatted(row.brocas)}</td><td>${formatted(row.barras)}</td></tr>`).join('');
 }
 function exportMonthlyInputs() {
   if (!current?.canClose || !$('inputsCloseConfirm').checked) return;

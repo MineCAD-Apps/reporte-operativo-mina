@@ -46,3 +46,7 @@ No hay cambios a Apps Script ni escrituras a Google Sheets en esta entrega. Inte
 
 - `node --test tests/insumos-kpi.test.mjs`: conversión de kg, prorrateo, conservación de totales, alcance mensual, acero, fuentes, datos faltantes/cero, unidades y condiciones de cierre.
 - `node tests/insumos-dashboard.browser.cjs`: integración con respuestas simuladas, acumulado mensual, cobertura parcial, vistas de 1440 y 390 px, descarga del reporte, invalidación de filtros y aislamiento de errores de perforación. El script utiliza las rutas del runtime y navegador de este equipo.
+
+## Presentación de cantidades
+
+Por indicación del usuario, los cuatro KPI de insumos, todas sus cantidades de respaldo, desgloses y el reporte mensual se muestran con exactamente un decimal. Los cálculos, datos originales y prorrateos conservan toda su precisión. Fechas, folios y turnos mantienen su formato de identificador.

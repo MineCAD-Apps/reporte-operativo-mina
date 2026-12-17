@@ -1,5 +1,5 @@
-import {monthPeriod} from './insumos-kpi.mjs?v=57';
-import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=57';
+import {monthPeriod} from './insumos-kpi.mjs?v=58';
+import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=58';
 import {PlanningClient} from './reportes-client.mjs';
 import {DASHBOARD_MINES,dashboardPeriod,dashboardQueries,dashboardResults} from './dashboard-data.mjs?v=51';
 "use strict";

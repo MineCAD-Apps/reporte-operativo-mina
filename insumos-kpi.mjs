@@ -119,7 +119,7 @@ export function calculateMonthly({mine, period, inputs = [], shipments = [], dri
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function monthlyReportHtml(snapshot) {
   if (!snapshot.canClose || !snapshot.validatedAt) throw Error('El mes debe estar completo y validado antes de generar el reporte.');
-  const fmt = (n, digits = 3) => n === null ? 'No disponible' : Number(n).toLocaleString('es-MX', {maximumFractionDigits: digits});
+  const fmt = n => n === null ? 'No disponible' : Number(n).toLocaleString('es-MX', {maximumFractionDigits:1,minimumFractionDigits:1});
   const rows = [
     ['Diésel por tonelada enviada a planta', snapshot.rates.diesel, 'L/t'],
     ['Explosivo por tonelada enviada a planta', snapshot.rates.explosive, 'kg/t'],
