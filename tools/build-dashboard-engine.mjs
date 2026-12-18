@@ -1,0 +1,21 @@
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+
+const input=process.argv[2];
+if(!input)throw Error('Indica el Code.gs vigente como argumento.');
+const source=await fs.readFile(input,'utf8');
+const start=source.indexOf('const OPERATIONAL_REPORTS_API = (function(){');
+const end=source.indexOf('function doPost(e)',start);
+const dates=source.indexOf('function fechaDesdeTexto(texto)',end);
+const afterDates=source.indexOf('function agregarFilas(hoja, filas)',dates);
+const numbers=source.indexOf('function numeroONulo(valor)',afterDates);
+const finish=source.indexOf('return {query:doGet};',numbers);
+if([start,end,dates,afterDates,numbers,finish].some(x=>x<0))throw Error('No se reconoce la estructura del servicio; no se genera un motor parcial.');
+const reads=source.slice(start+'const OPERATIONAL_REPORTS_API = (function(){'.length,end);
+const utilities=source.slice(dates,afterDates)+source.slice(numbers,finish);
+const output=`// Generated from the authorized read logic in Code.gs. Do not edit by hand.\n// Source SHA256: ${createHash('sha256').update(source).digest('hex')}\nimport {snapshotRuntime} from './dashboard-snapshot-runtime.mjs';\nexport function createDashboardEngine(snapshot){\nconst {operationalSpreadsheet_,Session,Utilities,ContentService,PropertiesService}=snapshotRuntime(snapshot);\n${reads}\n${utilities}\nreturn {query(action,params={}){return JSON.parse(doGet({parameter:{accion:action,...params}}).getContent())}};\n}\n`;
+const destination=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../dashboard-snapshot-engine.mjs');
+await fs.writeFile(destination,output);
+console.log('Motor de lectura generado: '+path.basename(destination));

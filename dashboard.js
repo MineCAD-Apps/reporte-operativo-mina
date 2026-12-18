@@ -1,6 +1,6 @@
 import {monthPeriod} from './insumos-kpi.mjs?v=58';
 import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=58';
-import {PlanningClient} from './reportes-client.mjs';
+import {DashboardSnapshotClient as PlanningClient} from './dashboard-snapshot-client.mjs';
 import {DASHBOARD_MINES,dashboardPeriod,dashboardQueries,dashboardResults} from './dashboard-data.mjs?v=51';
 "use strict";
 const API_URL = "https://script.google.com/macros/s/AKfycbzstqms0HqJ5wWqt8oECspm9VkqRy5i5cYrMQ3kY3rhYADVnttDVu2He9tZuCu44w7p/exec";
@@ -101,6 +101,7 @@ async function load() {
   const stale=(root,message)=>{root.classList.add('is-stale');root.querySelector('[data-field="mineStatus"]').textContent=message;};
   try{
     const response=await dashboardClient.call('loadOperationalQueries',queries);
+    document.getElementById('snapshotInfo').textContent='Base publicada: '+new Date(dashboardClient.snapshot.generatedAt).toLocaleString('es-MX',{timeZone:'America/Mexico_City'})+' · Últimos partes: '+Object.entries(dashboardClient.snapshot.dataThrough).map(([mine,date])=>mine+': '+(date||'sin fecha')).join(' · ');
     const {results,errors}=dashboardResults(queries,response),messages=[];
     const archiveResult=await loadWeeklyArchive();
     for(const [id,render] of [['safety',renderSafety],['people',renderPersonal]]){
@@ -304,9 +305,7 @@ function renderPlanRow(id,label,planned,actual,unit){
 }
 function chart(id,type,labels,datasets,percent=false,extras={}) { const canvas=$(id),key=canvas.id; if(charts[key])charts[key].destroy(); charts[key]=new Chart(canvas,{type,data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"}},scales:{y:{beginAtZero:true,max:percent?100:undefined,ticks:{callback:percent?v=>`${v}%`:undefined}}},...extras}}); }
 document.querySelectorAll(".area-detail").forEach(detail=>detail.addEventListener("toggle",()=>{if(detail.open){detail.closest(".mine-panel").querySelectorAll(".area-detail").forEach(other=>{if(other!==detail)other.open=false;});requestAnimationFrame(()=>Object.values(charts).forEach(instance=>instance.resize()));}else{detail.querySelectorAll(".records-detail").forEach(records=>records.open=false);}}));
-$('dashboardAuthorize').addEventListener('click', () => {
-  window.open(dashboardClient.authorizationUrl(), '_blank', 'noopener,noreferrer');
-});
+
 $('dashboardReconnect').addEventListener('click', () => {
   if ($('applyFilters').disabled) return;
   dashboardClient.dispose();

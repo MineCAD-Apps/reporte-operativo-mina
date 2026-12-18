@@ -37,7 +37,7 @@ function installFixtures(){
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true,executablePath:process.env.MINECAD_CHROMIUM_EXECUTABLE});
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900},serviceWorkers:'block'}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(installFixtures);
-  await page.route('**/reportes-client.mjs',r=>r.fulfill({contentType:'text/javascript',body:"export class PlanningClient{async call(method,queries){return window.__fakeReply(queries)}dispose(){}authorizationUrl(){return 'about:blank'}}"}));
+  await page.route('**/dashboard-snapshot-client.mjs',r=>r.fulfill({contentType:'text/javascript',body:"export class DashboardSnapshotClient{snapshot={generatedAt:'2026-12-16T18:00:00Z',dataThrough:{'Santa Maria':'2026-12-15','Unificación/Hallazgo':'2026-12-15'}};async call(method,queries){return window.__fakeReply(queries)}dispose(){}authorizationUrl(){return 'about:blank'}}"}));
   if(process.env.MINECAD_CHART_JS)await page.route('https://cdn.jsdelivr.net/npm/chart.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(process.env.MINECAD_CHART_JS)}));
   const base='http://127.0.0.1:'+server.address().port;
   await page.goto(base+'/dashboard.html');await page.waitForFunction(()=>document.getElementById('statusText').textContent==='Ambas minas actualizadas');

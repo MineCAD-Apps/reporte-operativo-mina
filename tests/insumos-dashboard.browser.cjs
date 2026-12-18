@@ -37,7 +37,7 @@ const server = http.createServer((req,res) => {
       });
     };
   });
-  await page.route('**/reportes-client.mjs',route=>route.fulfill({contentType:'text/javascript',body:'export class PlanningClient {async call(method, queries){return window.__reply(queries)} dispose(){} authorizationUrl(){return "about:blank"}}'}));
+  await page.route('**/dashboard-snapshot-client.mjs',route=>route.fulfill({contentType:'text/javascript',body:'export class PlanningClient {async call(method, queries){return window.__reply(queries)} dispose(){} authorizationUrl(){return "about:blank"}}'}));
   await page.route('https://cdn.jsdelivr.net/npm/chart.js',route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(workspace,'.browser-tests/dashboard-review/chart.min.js'),'utf8')}));
   try {
     await page.goto(`http://127.0.0.1:${server.address().port}/dashboard.html`);

@@ -1,4 +1,4 @@
-const CACHE_NAME = "minecad-control-shell-v58-insumos-decimal";
+const CACHE_NAME = "minecad-control-shell-v60-dashboard-snapshot";
 
 const APP_SHELL = [
   "./voladuras/index.html",
@@ -50,7 +50,10 @@ const APP_SHELL = [
   "./explosive-vouchers.mjs?v=55",
   "./consumo-explosivos-santa-maria.json?v=55",
   "./consumos-unificacion.json?v=51",
-  "./dashboard.js?v=insumos-decimal-58",
+  "./dashboard.js?v=snapshot-60",
+  "./dashboard-snapshot-client.mjs",
+  "./dashboard-snapshot-engine.mjs",
+  "./dashboard-snapshot-runtime.mjs",
   "./dashboard.css?v=insumos-51",
   "./dashboard-data.mjs?v=51",
   "./operation-dashboard.mjs?v=54",
@@ -99,6 +102,12 @@ self.addEventListener("fetch", event => {
   }
 
   const url = new URL(request.url);
+
+  if (url.origin === self.location.origin && url.pathname.includes('/data/dashboard/')) {
+    if (url.pathname.endsWith('/latest.json')) event.respondWith(fetch(request, {cache:'no-store'}));
+    else event.respondWith(caches.open(CACHE_NAME).then(async cache => {const saved=await cache.match(request);if(saved)return saved;const response=await fetch(request);if(response.ok)await cache.put(request,response.clone());return response}));
+    return;
+  }
 
   /*
     No cachear consultas a Google Apps Script.
