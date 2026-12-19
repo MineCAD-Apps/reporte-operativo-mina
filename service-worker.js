@@ -1,6 +1,9 @@
-const CACHE_NAME = "minecad-control-shell-v61-mantenimiento";
+const CACHE_NAME = "minecad-control-shell-v62-operacion-mina";
 
 const APP_SHELL = [
+  "./iconos/operacion-mina.svg",
+  "./dashboard.html?vista=operacion",
+  "./dashboard.js?v=operacion-62",
   "./inicio.mjs",
   "./area.html",
   "./areas.mjs",
