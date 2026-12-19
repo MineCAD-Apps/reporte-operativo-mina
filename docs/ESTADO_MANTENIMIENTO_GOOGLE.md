@@ -20,11 +20,13 @@ Se verificaron los dos disparadores instalados: `mantCatalogEdited_` al editar e
 
 La [aplicación web privada](https://script.google.com/macros/s/AKfycbzj2r68DayOGWIwAtbuS31Yzs-3_agIMgn7OQeN97YAkz-qPRBafdppBVakruUNSv5b/exec) está desplegada en versión 1, ejecuta como el usuario que accede y permite acceso «Solo yo». Respondió «Mantenimiento autorizado» con la cuenta propietaria.
 
-## Sitio local y publicación pendiente
+## Sitio publicado y conexión verificada
 
-`mantenimiento-conexion.mjs` contiene la URL real del despliegue. El cliente admite el marco HTML anidado de Apps Script y verifica su pertenencia al iframe de conexión, origen Google, nonce y ventana de respuesta. La caché del sitio se actualizó a v45.
+`mantenimiento-conexion.mjs` contiene la URL real del despliegue. El cliente admite el marco HTML anidado de Apps Script y verifica su pertenencia al iframe de conexión, origen Google, nonce y ventana de respuesta. La caché publicada se actualizó a v61, conservando las mejoras recientes del dashboard y sus JSON.
 
-Falta publicar estos archivos del sitio y verificar la lectura y captura integral desde el origen HTTPS de MineCAD. No se publicó el repositorio ni se incluyeron sus cambios ajenos en un commit.
+El [sitio de MineCAD](https://minecad-apps.github.io/reporte-operativo-mina/) está publicado. Se integró desde `origin/main` vigente en un checkout separado y se publicaron únicamente archivos de esta tarea. GitHub Pages completó el despliegue. El menú circular contiene las nueve opciones; Dashboard Gerencia conserva el dashboard actual con vista ejecutiva. Planeación conserva su enlace vigente.
+
+En [Mantenimiento](https://minecad-apps.github.io/reporte-operativo-mina/area.html?area=mantenimiento) se comprobó la lectura real de los 19 equipos (10 Santa María y 9 Unificación), la revisión r0, las tres ubicaciones, la ficha con historial y preventivos y el formulario habilitado para guardar. La consulta de costos respondió con su versión publicada y cero registros. No se realizó una escritura operativa ficticia para probar el botón: la confirmación integral de una captura requiere un estado o servicio real proporcionado por la operación.
 
 ## Verificación realizada
 
@@ -32,4 +34,4 @@ Falta publicar estos archivos del sitio y verificar la lectura y captura integra
 - Pruebas locales de navegador del tablero: tres ubicaciones, iconos, estados, motivos, historial, calendario, preventivos, teclado y pantalla móvil: aprobadas.
 - Pruebas locales de captura con respuestas simuladas: reintentos sin duplicación, horómetro cero, programación y realización, corrección de errores y conservación del estado al completar un servicio: aprobadas.
 
-OAuth, instalación y apertura del despliegue sí se verificaron en Google. Las pruebas locales no certifican cuotas ni la ejecución programada posterior. La consulta y escritura desde MineCAD continúan pendientes de una prueba integral con el sitio actualizado.
+OAuth, instalación, apertura del despliegue y lectura desde el sitio público se verificaron en Google. Las pruebas locales no certifican cuotas ni la ejecución programada posterior. El guardado y sus reintentos se verificaron con implementaciones controladas; la primera captura operativa real queda pendiente de datos confirmados.
