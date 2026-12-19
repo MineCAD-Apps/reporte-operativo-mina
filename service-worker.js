@@ -1,6 +1,11 @@
-const CACHE_NAME = "minecad-control-shell-v68-icono-gantt";
+const CACHE_NAME = "minecad-control-shell-v69-tiempos-mantenimiento";
 
 const APP_SHELL = [
+  "./areas.mjs?v=mantenimiento-69",
+  "./mantenimiento.mjs?v=69",
+  "./mantenimiento.css?v=69",
+  "./mantenimiento-tiempos.mjs",
+  "./mantenimiento-tiempos-model.mjs",
   "./iconos/planeacion-gantt.svg",
   "./data/inventario-unificacion-2026-12-16-v3.json",
   "./operation-inventory.mjs?v=sacos-67",

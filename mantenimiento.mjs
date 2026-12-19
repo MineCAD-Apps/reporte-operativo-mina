@@ -1,6 +1,7 @@
 import {loadSnapshot} from './datos-area.mjs';
 import {buildFleet, localEquipment, equipmentIcon, equipmentState, dailyHistory, serviceStatus, todayLocal} from './mantenimiento-model.mjs';
 import {maintenanceActions} from './mantenimiento-form.mjs';
+import {mountEquipmentTimes} from './mantenimiento-tiempos.mjs';
 
 const names = {available:'Disponible', unavailable:'Fuera de servicio', unknown:'Sin estado registrado', mixed:'Día con ambos estados'};
 const places = [['santa-maria','Mina Santa María'], ['unificacion','Mina Unificación'], ['taller-central','Taller Central']];
@@ -27,7 +28,7 @@ export function mountMaintenance({onUpdate} = {}) {
   const columns = el('div', '', 'fleet-columns'); const unresolved = el('div');
   const saveNotice=el('p','','maintenance-save-notice');saveNotice.setAttribute('role','status');
   board.append(heading, legend, note, saveNotice, columns, unresolved);
-  document.querySelector('.source-status').before(board);
+  const times=mountEquipmentTimes(board);
   document.querySelector('.area-intro .badge').textContent = 'Equipos y servicios';
 
   const dialog = document.createElement('dialog'); dialog.className = 'equipment-dialog';
@@ -118,6 +119,7 @@ export function mountMaintenance({onUpdate} = {}) {
       equipment=await localCatalogPromise;isLocal=true;
     }
     fleet=buildFleet(equipment,maintenance.data?.records||[]);
+    void times.refresh(fleet);
     const unmatched=(maintenance.data?.records||[]).filter(row=>!equipment.some(e=>e.equipoId===row.equipoId)).length;
     sourceText=[isLocal?'Equipos del catálogo local de referencia. La columna indica la asignación de mina; falta confirmar la ubicación física.':catalog.data?`Catálogo de equipos: versión ${catalog.data.version}.`:'El catálogo compartido de equipos no está disponible.',
       catalog.state==='stale'?'El catálogo no pudo actualizarse. Se conserva la última consulta válida.':'',maintenance.data?`Mantenimiento: versión ${maintenance.data.version}.`:'Disponibilidad, historial y servicios pendientes de conexión.',maintenance.state==='stale'?'Los datos de mantenimiento no pudieron actualizarse.':'',unmatched?`${unmatched} ficha(s) sin correspondencia en el catálogo de equipos.`:''].filter(Boolean).join(' ');
