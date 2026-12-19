@@ -1,6 +1,7 @@
-const CACHE_NAME = "minecad-control-shell-v67-sacos-kg";
+const CACHE_NAME = "minecad-control-shell-v68-icono-gantt";
 
 const APP_SHELL = [
+  "./iconos/planeacion-gantt.svg",
   "./data/inventario-unificacion-2026-12-16-v3.json",
   "./operation-inventory.mjs?v=sacos-67",
   "./operation-resources.mjs?v=sacos-67",
