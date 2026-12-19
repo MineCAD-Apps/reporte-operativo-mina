@@ -10,12 +10,18 @@ La entrada abre `dashboard.html?vista=operacion`. Comparte el cálculo y la lect
 - Visor limitado con controles de planta, longitudinal, isométrico y encuadre; enlace al visor completo.
 - Tabla semanal con plan, real, cumplimiento y apego.
 - Gráfica de cumplimiento de envíos a planta.
-- Gantt y reproducción del plan, fecha de corte y controles de distribución.
+- Cuatro recuadros de recursos: Stope-mate (estado, metros y horas), mineral en patio, explosivos en polvorín y asistencia de personal en mina.
+
+Se retiraron el Gantt y sus controles de reproducción. El plan sigue disponible en Planeación de producción y escenarios. El visor conserva las referencias del plan y los avances topográficos para ubicar y seleccionar obras, usando el corte general del tablero.
+
+Los metros de Stope-mate se acumulan dentro del rango seleccionado, sin sumar dos veces los alias `metrosTurno` y `metrosDia`. Su estado requiere un registro explícito de equipo: no se deduce de los metros barrenados. La publicación actual no aporta horas trabajadas de Stope-mate. El stock de mineral usa la última medición de Geología con su fecha visible, incluyendo cero cuando fue registrado.
+
+El inventario de explosivos y la asistencia por mina quedan pendientes de conexión. No se sustituyen por consumo de explosivos ni por cifras globales de plantilla. Los campos sin datos se muestran con un guion. Los datos se limpian al cambiar de mina para evitar que un recuadro conserve cifras de otra ubicación.
 
 El visor sigue usando la implementación existente de Underground y su protocolo de comunicación. La apertura desde el menú activa directamente el modo operativo; no requiere pasar por un selector dentro de Gerencia.
 
 ## Verificación
 
-`tests/operacion-mina.browser.cjs` verifica el menú a 1440, 900, 390 y 320 píxeles, la entrada operativa, el parámetro de visor limitado, los paneles, el cambio de mina y Gerencia sin iframe. Usa los JSON reales ya presentes en el repositorio, Chart.js local y un marco de prueba para el protocolo del visor. No vuelve a certificar la geometría ni las interacciones internas del visor existente.
+`tests/operacion-mina.browser.cjs` verifica el menú a 1440, 900, 390 y 320 píxeles, el visor limitado, la ausencia del Gantt, los cuatro recuadros, el cambio de mina sin mezclar cifras y Gerencia sin iframe. Usa los JSON reales ya presentes en el repositorio, Chart.js local y un marco de prueba para el protocolo del visor. `tests/operation-resources.test.mjs` comprueba rangos, ceros, estados explícitos, fechas de stock y acumulados parciales.
 
-La entrada está publicada en el menú principal de MineCAD. Se verificaron también en el sitio el visor limitado de Santa María, la tabla semanal con plan/real/cumplimiento y el Gantt del plan vigente.
+La entrada está publicada en el menú principal de MineCAD. El visor, la tabla semanal y la gráfica de cumplimiento se conservan al incorporar los recuadros de recursos.

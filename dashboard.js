@@ -34,7 +34,7 @@ async function openOperation(){
   document.querySelector('.dashboard-grid').hidden=true;
   document.querySelector('.filter-heading h2').textContent='Consulta operativa · una mina';
   try{
-    const {createOperationDashboard}=await import('./operation-dashboard.mjs?v=54');
+    const {createOperationDashboard}=await import('./operation-dashboard.mjs?v=recursos-64');
     operation=createOperationDashboard({root:document.getElementById('operationWorkspace'),getData:key=>operationSnapshots.get(key),query:specs=>dashboardClient.call('loadOperationalQueries',specs)});
     operation.show();
   }catch(error){showError('No se pudo abrir Operación mina: '+error.message);}
@@ -125,7 +125,7 @@ async function load() {
         renderExecutiveMonth({...period,mine:mine.value,plan:raw('plan')?.datos??null,stock:raw('stock')?.datos??null,days:data('days'),shipments:data('monthShipments'),drilling:data('monthProduction'),drillingMeta:raw('monthProduction')||{},catalogs:results.get('catalogs')?.datos||[],daysOk:hasMonth,shipmentsOk:hasMonth,drillingOk:hasMonth,catalogsOk:true});
         renderReportedWorks(data('reported'));
         inputsPanels.get(mine.key).update({mine:mine.value,period:monthPeriod(period.month,to,iso(new Date()),from),inputs:data('inputs'),shipments:data('monthShipments'),drilling:data('monthDrilling'),inputsOk:!errors.has(mine.key+':inputs'),shipmentsOk:hasMonth,drillingOk:!errors.has(mine.key+':monthDrilling'),archiveResult});
-        operationSnapshots.set(mine.key,{period,equipment:data('equipment'),movements:data('movements'),catalogs:results.get('catalogs')?.datos||[],chart:structuredClone(charts[$('shipmentChart').id].data),values:Object.fromEntries(['monthPlantActual','monthPlantPlanned','kpiAvailability','kpiProductivity'].map(id=>[id,$(id).textContent]).concat([['linearPlanned',$('linearPlanChart').cells[1].textContent],['linearReal',$('linearPlanChart').cells[2].textContent],['tumblePlanned',$('tumblePlanChart').cells[1].textContent],['tumbleReal',$('tumblePlanChart').cells[2].textContent]]))});
+        operationSnapshots.set(mine.key,{period,stope:data('stope'),stock:raw('stock')?.datos??null,equipment:data('equipment'),movements:data('movements'),catalogs:results.get('catalogs')?.datos||[],chart:structuredClone(charts[$('shipmentChart').id].data),values:Object.fromEntries(['monthPlantActual','monthPlantPlanned','kpiAvailability','kpiProductivity'].map(id=>[id,$(id).textContent]).concat([['linearPlanned',$('linearPlanChart').cells[1].textContent],['linearReal',$('linearPlanChart').cells[2].textContent],['tumblePlanned',$('tumblePlanChart').cells[1].textContent],['tumbleReal',$('tumblePlanChart').cells[2].textContent]]))});
         $('rangeSourceNote').textContent='Insumos de '+mine.name+': rango Desde/Hasta dentro del mes seleccionado.';
         $('mineStatus').textContent=from+' a '+to;root.classList.remove('is-stale');updated++;
       }finally{renderRoot=null;}

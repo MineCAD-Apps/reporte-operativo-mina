@@ -1,6 +1,10 @@
-const CACHE_NAME = "minecad-control-shell-v63-seguridad";
+const CACHE_NAME = "minecad-control-shell-v64-recursos-mina";
 
 const APP_SHELL = [
+  "./operation-resources.mjs",
+  "./operation-dashboard.mjs?v=recursos-64",
+  "./operation-dashboard.css?v=recursos-64",
+  "./dashboard.js?v=recursos-64",
   "./seguridad-area.mjs",
   "./seguridad-view.mjs",
   "./seguridad.css",

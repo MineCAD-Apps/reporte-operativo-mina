@@ -45,19 +45,35 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('iframe[title="Visor operativo de mina"]').count(),1);
   assert.match(await page.locator('iframe').getAttribute('src'),/dashboard=1/);
   assert.match(await page.locator('.op-weekly thead').innerText(),/PLAN[\s\S]*REAL[\s\S]*CUMPL\.[\s\S]*APEGO/);
-  assert(await page.locator('.op-chart').isVisible());assert(await page.locator('.op-gantt').isVisible());
+  assert(await page.locator('.op-chart').isVisible());assert.equal(await page.locator('.op-gantt').count(),0);
+  assert.equal(await page.getByRole('button',{name:'Reproducir',exact:true}).count(),0);
+  assert.equal(await page.locator('.op-resource-card').count(),4);
+  assert.equal(await page.locator('[data-resource="stope-hours"]').textContent(),'—');
+  assert.match(await page.locator('.op-resources').textContent(),/Inventario pendiente de conexión/);
+  assert.match(await page.locator('.op-resources').textContent(),/Asistencia por mina pendiente de conexión/);
+  const santaMetres=await page.locator('[data-resource="stope-metres"]').textContent();
+  assert.match(santaMetres,/\d/);
+  const resourceBox=await page.locator('.op-resources').boundingBox(),layoutBox=await page.locator('.op-layout').boundingBox();
+  assert(resourceBox.y+resourceBox.height<=layoutBox.y+layoutBox.height+2,'Los recuadros caben dentro del área visible');
+  if(process.env.MINECAD_TEST_OUTPUT){fs.mkdirSync(process.env.MINECAD_TEST_OUTPUT,{recursive:true});await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'operacion-recursos-escritorio.png'),fullPage:true});}
   await page.getByRole('button',{name:'Unificación / Hallazgo',exact:true}).click();
   assert.match(await page.locator('iframe').getAttribute('src'),/zone=Unificacion/);
+  assert.match(await page.locator('[data-resource="stock"]').textContent(),/392/);
+  assert.match(await page.locator('[data-resource="stock-note"]').textContent(),/2026-10-14/);
+  assert.equal(await page.locator('[data-resource="stope-metres"]').textContent(),'—','No conserva los metros de Santa María al cambiar de mina');
   await page.getByRole('button',{name:'Santa María',exact:true}).click();
   assert.match(await page.locator('iframe').getAttribute('src'),/zone=Santa/);
+  assert.equal(await page.locator('[data-resource="stope-metres"]').textContent(),santaMetres);
   await page.getByRole('button',{name:'Longitudinal',exact:true}).click();
   await page.setViewportSize({width:390,height:900});
-  assert(await page.locator('.op-weekly').isVisible());assert(await page.locator('.op-gantt').isVisible());
+  assert(await page.locator('.op-weekly').isVisible());assert.equal(await page.locator('.op-resource-card').count(),4);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  if(process.env.MINECAD_TEST_OUTPUT)await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'operacion-recursos-movil.png'),fullPage:true});
   await page.goto(base+'dashboard.html');
   await page.waitForFunction(()=>document.getElementById('statusText').textContent==='Ambas minas actualizadas');
   assert.equal(await page.getByRole('heading',{name:'Dashboard Gerencia',exact:true}).count(),1);
   assert(await page.locator('.dashboard-grid').isVisible());assert.equal(await page.locator('iframe').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('PASS: diez módulos circulares, entrada Operación mina, visor limitado, tabla semanal, cumplimiento, Gantt, cambio de mina, móvil y Gerencia sin visor.');
+  console.log('PASS: visor y tabla conservados, sin Gantt/reproducción, cuatro recuadros, fuentes reales, campos pendientes, cambio de mina sin mezcla, escritorio/móvil y Gerencia.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
