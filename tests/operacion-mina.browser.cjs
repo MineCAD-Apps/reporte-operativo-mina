@@ -62,11 +62,17 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('.op-resource-card:visible').count(),3);
   await page.getByRole('button',{name:'Ver detalle del inventario',exact:true}).waitFor();
   assert.match(await page.locator('.op-inventory-summary').textContent(),/14 cajas cerradas · 58 piezas sueltas/);
+  assert.match(await page.locator('.op-inventory-summary').textContent(),/10 cajas cerradas · 35 piezas sueltas/);
+  assert.match(await page.locator('.op-inventory-summary').textContent(),/17 cajas cerradas · 23 piezas sueltas/);
+  assert.match(await page.locator('.op-inventory-summary').textContent(),/68 sacos · 1,700 kg/);
   await page.getByRole('button',{name:'Ver detalle del inventario',exact:true}).click();
   assert(await page.getByRole('dialog',{name:'Existencias del almacén de mina Unificación',exact:true}).isVisible());
   assert.equal(await page.getByRole('cell',{name:'2-367 · Unidad por confirmar',exact:true}).count(),1);
   const emulex=page.locator('.op-inventory-dialog table').first().locator('tbody tr').first();
   assert.deepEqual(await emulex.locator('td').allTextContents(),['Emulex 1 (1 × 8)','14','58','14-58']);
+  assert.deepEqual(await page.locator('.op-inventory-dialog table').first().locator('tbody tr').nth(1).locator('td').allTextContents(),['Emulex 1 (1 × 39) Alto','10','35','10-35']);
+  assert.deepEqual(await page.locator('.op-inventory-dialog table').first().locator('tbody tr').nth(2).locator('td').allTextContents(),['Emulex C (1 × 39)','17','23','17-23']);
+  assert.deepEqual(await page.locator('.op-inventory-dialog table').nth(1).locator('tbody tr').first().locator('td').allTextContents(),['Mexamón','68','25','1,700']);
   assert.equal(await page.getByRole('cell',{name:'210',exact:true}).count(),1);
   if(process.env.MINECAD_TEST_OUTPUT)await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'inventario-unificacion-detalle.png'),fullPage:true});
   await page.getByRole('button',{name:'Cerrar inventario',exact:true}).click();

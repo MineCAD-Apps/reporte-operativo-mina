@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "cuts": [
+    {
+      "mine": "unificacion",
+      "asOf": "2026-12-16",
+      "shift": 3,
+      "source": "Fotografías de los pizarrones proporcionadas por el usuario",
+      "status": "Transcripción del tercer turno; desgloses de Emulex y sacos de Mexamón confirmados por el usuario. Las unidades de artificios continúan pendientes de confirmar.",
+      "items": [
+        {
+          "name": "Emulex 1 (1 × 8)",
+          "group": "Explosivos",
+          "notation": "14-58",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 14,
+          "loosePieces": 58,
+          "quantitySource": "Desglose confirmado por el usuario: 14-58 significa 14 cajas cerradas y 58 piezas sueltas"
+        },
+        {
+          "name": "Emulex 1 (1 × 39) Alto",
+          "group": "Explosivos",
+          "notation": "10-35",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 10,
+          "loosePieces": 35,
+          "quantitySource": "Desglose confirmado por el usuario: 10 cajas cerradas y 35 piezas sueltas"
+        },
+        {
+          "name": "Emulex C (1 × 39)",
+          "group": "Explosivos",
+          "notation": "17-23",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 17,
+          "loosePieces": 23,
+          "quantitySource": "Desglose confirmado por el usuario: 17 cajas cerradas y 23 piezas sueltas"
+        },
+        {
+          "name": "Mexamón",
+          "group": "Explosivos",
+          "notation": "68",
+          "unit": "Sacos de 25 kg",
+          "sacks": 68,
+          "kgPerSack": 25,
+          "quantitySource": "Confirmado por el usuario: 68 sacos de 25 kg cada uno"
+        },
+        {
+          "name": "LP #01",
+          "group": "Artificios",
+          "notation": "425",
+          "unit": null
+        },
+        {
+          "name": "LP #02",
+          "group": "Artificios",
+          "notation": "437",
+          "unit": null
+        },
+        {
+          "name": "LP #03",
+          "group": "Artificios",
+          "notation": "502",
+          "unit": null
+        },
+        {
+          "name": "LP #04",
+          "group": "Artificios",
+          "notation": "348",
+          "unit": null
+        },
+        {
+          "name": "LP #05",
+          "group": "Artificios",
+          "notation": "405",
+          "unit": null
+        },
+        {
+          "name": "LP #06",
+          "group": "Artificios",
+          "notation": "594",
+          "unit": null
+        },
+        {
+          "name": "LP #07",
+          "group": "Artificios",
+          "notation": "105",
+          "unit": null
+        },
+        {
+          "name": "LP #08",
+          "group": "Artificios",
+          "notation": "330",
+          "unit": null
+        },
+        {
+          "name": "LP #09",
+          "group": "Artificios",
+          "notation": "437",
+          "unit": null
+        },
+        {
+          "name": "LP #10",
+          "group": "Artificios",
+          "notation": "703",
+          "unit": null
+        },
+        {
+          "name": "LP #11",
+          "group": "Artificios",
+          "notation": "825",
+          "unit": null
+        },
+        {
+          "name": "LP #12",
+          "group": "Artificios",
+          "notation": "623",
+          "unit": null
+        },
+        {
+          "name": "LP #13",
+          "group": "Artificios",
+          "notation": "716",
+          "unit": null
+        },
+        {
+          "name": "LP #14",
+          "group": "Artificios",
+          "notation": "663",
+          "unit": null
+        },
+        {
+          "name": "LP #15",
+          "group": "Artificios",
+          "notation": "661",
+          "unit": null
+        },
+        {
+          "name": "MS #01",
+          "group": "Artificios",
+          "notation": "115",
+          "unit": null
+        },
+        {
+          "name": "MS #02",
+          "group": "Artificios",
+          "notation": "116",
+          "unit": null
+        },
+        {
+          "name": "MS #03",
+          "group": "Artificios",
+          "notation": "118",
+          "unit": null
+        },
+        {
+          "name": "MS #04",
+          "group": "Artificios",
+          "notation": "121",
+          "unit": null
+        },
+        {
+          "name": "MS #05",
+          "group": "Artificios",
+          "notation": "150",
+          "unit": null
+        },
+        {
+          "name": "Cañuela",
+          "group": "Artificios",
+          "notation": "335",
+          "unit": null
+        },
+        {
+          "name": "Cordón",
+          "group": "Artificios",
+          "notation": "2-367",
+          "unit": null
+        },
+        {
+          "name": "Termolita",
+          "group": "Artificios",
+          "notation": "19",
+          "unit": null
+        }
+      ],
+      "openBoxes": [
+        {
+          "name": "Emulex 1 (1 × 8)",
+          "lot": "005169418",
+          "pieces": 210
+        },
+        {
+          "name": "Emulex 1 (1 × 39)",
+          "lot": "005386396",
+          "pieces": 25
+        },
+        {
+          "name": "Emulex C (1 × 39)",
+          "lot": "005336205",
+          "pieces": 56
+        }
+      ],
+      "notes": [
+        "Los desgloses confirmados se muestran en columnas separadas de cajas cerradas y piezas sueltas. Las demás anotaciones se conservan sin convertir hasta confirmar sus unidades.",
+        "Cordón aparece en ambos pizarrones y se registra una sola vez.",
+        "Las piezas de cajas abiertas se muestran por separado; no se suman a las otras anotaciones.",
+        "Es un corte histórico fotografiado, no un inventario actualizado automáticamente.",
+        "Mexamón se presenta en número de sacos y kilogramos: sacos multiplicados por 25 kg por saco. No se combina con otros tipos de explosivo."
+      ]
+    }
+  ],
+  "revision": 3
+}

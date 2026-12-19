@@ -18,7 +18,9 @@ Los metros de Stope-mate se acumulan dentro del rango seleccionado, sin sumar do
 
 Stope-mate es exclusivo de Santa María: se oculta al seleccionar Unificación y los tres recuadros restantes ocupan la fila. Los datos se limpian al cambiar de mina para evitar conservar cifras de otra ubicación.
 
-Unificación muestra el corte de inventario fotografiado del 16 de diciembre de 2026, columna del tercer turno. La revisión `data/inventario-unificacion-2026-12-16-v2.json` incorpora la confirmación del usuario: `14-58` en Emulex 1 (1 × 8) equivale a **14 cajas cerradas y 58 piezas sueltas**. Ambos valores se muestran por separado, sin calcular un total de piezas ni asumir cuántas contiene una caja. Se conserva la anotación original para trazabilidad.
+Unificación muestra el corte de inventario fotografiado del 16 de diciembre de 2026, columna del tercer turno. La revisión `data/inventario-unificacion-2026-12-16-v3.json` incorpora los desgloses confirmados por el usuario: Emulex 1 (1 × 8), 14 cajas cerradas y 58 piezas sueltas; Emulex 1 (1 × 39) Alto, 10 cajas y 35 piezas; Emulex C (1 × 39), 17 cajas y 23 piezas. Se muestran en columnas separadas, sin calcular un total de piezas ni asumir cuántas contiene una caja. Se conservan las anotaciones originales para trazabilidad.
+
+Mexamón: 68 sacos de 25 kg cada uno. El resumen muestra 68 sacos y 1,700 kg; el detalle presenta número de sacos, kg por saco y kg totales en un apartado propio. Los kg se calculan a partir del peso por saco confirmado, sin combinar productos diferentes.
 
 El detalle contiene explosivos, artificios y las piezas anotadas en cajas abiertas. Las demás anotaciones, como `2-367`, mantienen su unidad pendiente de confirmar. Cordón, visible en ambos pizarrones, se registra una sola vez. Las piezas de cajas abiertas se presentan separadas. El corte se ofrece únicamente desde su fecha, sin presentarlo como inventario actual automático. La primera transcripción se conserva en el archivo original sin modificar.
 

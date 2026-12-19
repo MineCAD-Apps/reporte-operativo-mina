@@ -6,7 +6,14 @@ export function inventoryQuantities(item){
   const valid=value=>Number.isSafeInteger(value)&&value>=0;
   return {closedBoxes:valid(item.closedBoxes)?item.closedBoxes:null,loosePieces:valid(item.loosePieces)?item.loosePieces:null};
 }
+export function inventorySacks(item){
+  if(!Number.isSafeInteger(item.sacks)||item.sacks<0||typeof item.kgPerSack!=='number'||!Number.isFinite(item.kgPerSack)||item.kgPerSack<=0)return null;
+  const kilograms=item.sacks*item.kgPerSack;
+  return Number.isFinite(kilograms)?{sacks:item.sacks,kgPerSack:item.kgPerSack,kilograms}:null;
+}
 export function inventoryQuantityLabel(item){
+  const bags=inventorySacks(item);
+  if(bags)return bags.sacks.toLocaleString('es-MX')+' sacos · '+bags.kilograms.toLocaleString('es-MX',{maximumFractionDigits:2})+' kg';
   const quantity=inventoryQuantities(item);
   return quantity.closedBoxes!==null&&quantity.loosePieces!==null?quantity.closedBoxes+' cajas cerradas · '+quantity.loosePieces+' piezas sueltas':item.notation;
 }
@@ -27,12 +34,14 @@ export function mountInventory(card){
     if(!cut){note.textContent=mine.key==='unificacion'?(failed?'No se pudo consultar el corte fotografiado.':!cutoff?'Esperando la fecha de corte.':cuts.length?'Sin inventario fotografiado anterior al corte seleccionado.':'Consultando corte fotografiado…'):'Inventario pendiente de conexión.';return;}
     note.textContent='Corte fotografiado: '+cut.asOf+' · '+cut.shift+'.er turno';
     for(const item of cut.items.filter(row=>row.group==='Explosivos')){const group=element('div');group.append(element('dt',item.name),element('dd',inventoryQuantityLabel(item)));summary.append(group);}
-    summary.append(element('small','Cajas y piezas separadas donde está confirmado el desglose. Otras unidades por confirmar.'));
+    summary.append(element('small','Mexamón: 25 kg por saco. Unidades de artificios por confirmar.'));
     content.append(element('p',note.textContent),element('p',cut.status));
-    content.append(table('Explosivos y artificios',['Producto','Cajas cerradas','Piezas sueltas','Registro original'],cut.items.map(row=>{const q=inventoryQuantities(row);return [row.name,q.closedBoxes===null?'—':String(q.closedBoxes),q.loosePieces===null?'—':String(q.loosePieces),row.notation+(row.unit?'':' · Unidad por confirmar')];})));
+    content.append(table('Explosivos y artificios',['Producto','Cajas cerradas','Piezas sueltas','Registro original'],cut.items.filter(row=>!inventorySacks(row)).map(row=>{const q=inventoryQuantities(row);return [row.name,q.closedBoxes===null?'—':String(q.closedBoxes),q.loosePieces===null?'—':String(q.loosePieces),row.notation+(row.unit?'':' · Unidad por confirmar')];})));
+    const sacks=cut.items.filter(row=>inventorySacks(row));
+    if(sacks.length)content.append(table('Existencias en sacos',['Producto','# de sacos','Kg por saco','Kg'],sacks.map(row=>{const q=inventorySacks(row);return [row.name,q.sacks.toLocaleString('es-MX'),q.kgPerSack.toLocaleString('es-MX'),q.kilograms.toLocaleString('es-MX',{maximumFractionDigits:2})];})));
     content.append(table('Cajas abiertas',['Producto','Lote','Piezas anotadas'],cut.openBoxes.map(row=>[row.name,row.lot,String(row.pieces)])));
     for(const text of cut.notes)content.append(element('p',text));button.hidden=false;
   }
-  fetch(new URL('./data/inventario-unificacion-2026-12-16-v2.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
+  fetch(new URL('./data/inventario-unificacion-2026-12-16-v3.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
   return {update};
 }
