@@ -54,216 +54,70 @@
     .intro { text-align: center; margin-bottom: 8px; }
     .intro h2 { margin: 0 0 5px; font-size: 22px; }
     .intro p { margin: 0; color: var(--muted); font-size: 14px; }
-    .hub-menu {
-      position: relative;
-      width: 100%;
-      height: 760px;
-      overflow: hidden;
-    }
-    .orbit-ring {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 250px;
-      height: 250px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: conic-gradient(from -25deg, var(--accent) 0 29%, var(--brand) 29% 67%, #173d62 67% 100%);
-      box-shadow: 0 18px 46px rgba(44, 62, 145, .2);
-      z-index: 2;
-    }
-    .brand-core {
-      position: absolute;
-      inset: 17px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: white;
-      box-shadow: inset 0 0 0 1px rgba(19, 35, 54, .05);
-    }
-    .brand-core img {
-      width: 105px;
-      height: 121px;
-      object-fit: contain;
-      display: block;
-    }
-    .brand-core strong {
-      margin-top: 2px;
-      font-size: 21px;
-      letter-spacing: .035em;
-      color: #18334e;
-    }
-    .spoke {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 34%;
-      border-top: 1px dashed #9ca6b2;
-      transform-origin: left center;
-      transform: rotate(var(--angle));
-      z-index: 0;
-    }
-    .module-node {
-      position: absolute;
-      left: var(--x);
-      top: var(--y);
-      width: 220px;
-      min-height: 112px;
-      transform: translate(-50%, -50%);
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      padding: 16px;
-      color: inherit;
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-      z-index: 3;
-    }
-    .module-node:hover,
-    .module-node:focus-visible {
-      transform: translate(-50%, calc(-50% - 4px));
-      border-color: #7da9cf;
-      box-shadow: 0 15px 34px rgba(43, 56, 117, .15);
-      outline: none;
-    }
-    .module-icon {
-      width: 56px;
-      height: 56px;
-      flex: 0 0 56px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: var(--accent-soft);
-    }
-    .module-icon img { width: 40px; height: 40px; display: block; }
-    .module-copy { min-width: 0; }
-    .module-copy h3 { margin: 0 0 5px; font-size: 16px; line-height: 1.2; }
-    @media (max-width: 899px) {
-      .intro { margin-bottom: 24px; }
-      .hub-menu {
-        height: auto;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-        overflow: visible;
-      }
-      .orbit-ring {
-        position: relative;
-        left: auto;
-        top: auto;
-        grid-column: 1 / -1;
-        width: 190px;
-        height: 190px;
-        margin: 0 auto 10px;
-        transform: none;
-      }
-      .brand-core { inset: 13px; }
-      .brand-core img { width: 75px; height: 86px; }
-      .brand-core strong { font-size: 17px; }
-      .spoke { display: none; }
-      .module-node {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: auto;
-        min-height: 104px;
-        transform: none;
-      }
-      .module-node:hover,
-      .module-node:focus-visible { transform: translateY(-3px); }
-    }
-    @media (max-width: 560px) {
-      main { margin-top: 22px; }
-      .hub-menu { grid-template-columns: 1fr; }
-      .orbit-ring { grid-column: 1; }
-      .module-node { min-height: 96px; }
-    }
 
-    .planning-entry {
-      display:flex; align-items:center; gap:16px;
-      width:min(560px,100%); margin:22px auto 4px; padding:18px 22px;
-      background:var(--surface); color:var(--text); text-decoration:none;
-      border:1px solid var(--line); border-left:4px solid var(--accent);
-      border-radius:var(--radius); box-shadow:var(--shadow);
+    .hub-menu { position:relative; width:100%; margin:0 auto; }
+    .orbit-stage { position:absolute; left:50%; top:0; transform-origin:top center; }
+    .orbit-ring { position:absolute; left:50%; top:50%; width:230px; height:230px; transform:translate(-50%,-50%); border-radius:50%; background:conic-gradient(from -25deg,var(--accent) 0 29%,var(--brand) 29% 67%,#173d62 67%); box-shadow:0 18px 46px #2c3e9133; z-index:2; }
+    .brand-core { position:absolute; inset:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:50%; background:white; }
+    .brand-core img { width:100px; height:115px; object-fit:contain; }
+    .brand-core strong { font-size:21px; letter-spacing:.035em; }
+    .orbit-track { position:absolute; border:1px dashed #aebfcf; border-radius:50%; pointer-events:none; }
+    .spoke { position:absolute; left:50%; top:50%; height:1px; border-top:1px dashed #aebfcf; transform-origin:left center; }
+    .module-node { position:absolute; width:196px; min-height:128px; transform:translate(-50%,-50%); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px; padding:12px; text-align:center; color:inherit; text-decoration:none; background:white; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); z-index:3; transition:box-shadow .18s,border-color .18s; }
+    .module-node:hover,.module-node:focus-visible { border-color:var(--accent); box-shadow:0 12px 28px #2b387526; outline:3px solid #3375c24d; outline-offset:3px; }
+    .module-icon { width:46px; height:46px; flex:0 0 46px; display:grid; place-items:center; border-radius:12px; background:var(--accent-soft); }
+    .module-icon img { width:36px; height:36px; display:block; }
+    .module-copy { min-width:0; }
+    .module-copy h3 { margin:0; font-size:14px; line-height:1.25; overflow-wrap:break-word; }
+    .module-copy small { display:block; margin-top:6px; font-size:10px; color:var(--muted); }
+    @media(max-width:699px) {
+      main { width:calc(100% - 16px); margin:24px auto; }
+      .intro h2 { font-size:20px; }
+      .module-node { width:94px; min-height:90px; padding:7px 4px; flex-direction:column; gap:4px; text-align:center; border-radius:12px; }
+      .module-icon { width:32px; height:32px; flex-basis:32px; border-radius:8px; }
+      .module-icon img { width:27px; height:27px; }
+      .module-copy h3 { font-size:10px; line-height:1.15; }
+      .module-copy small { font-size:8px; margin-top:3px; }
+      .orbit-ring { width:96px; height:96px; }
+      .brand-core { inset:7px; }
+      .brand-core img { width:42px; height:48px; }
+      .brand-core strong { font-size:11px; }
     }
-    .planning-entry:hover, .planning-entry:focus-visible {
-      border-color:var(--accent); outline:2px solid var(--accent-soft); outline-offset:3px;
-    }
-    .planning-entry strong { display:block; font-size:17px; }
-    .planning-entry small { display:block; margin-top:4px; color:var(--muted); font-size:12px; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <p class="eyebrow">MineCAD</p>
     <h1>Operación Mina</h1>
-    <p class="subtitle">Operación, visualización, planeación y seguimiento de proyectos mineros</p>
+    <p class="subtitle">Gestión por áreas, planeación y visión ejecutiva de la operación</p>
   </header>
   <main>
     <section class="intro">
       <h2>Control integral de mina</h2>
       <p>Selecciona un módulo para continuar.</p>
     </section>
-    <a class="planning-entry" href="https://minecad-apps.github.io/planeador-produccion-mina/">
-      <span class="module-icon"><img src="iconos/gestion-proyectos.svg?v=3" alt="" /></span>
-      <span><strong>Planeación de producción y escenarios</strong><small>Programa semanal, planes mensuales y comparación de alternativas</small></span>
-    </a>
-    <a class="planning-entry" href="voladuras/index.html">
-      <span class="module-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 30V17a12 12 0 0 1 24 0v13Z"/><path d="m14 26 6-11 6 11M12 33h16"/><circle cx="20" cy="15" r="2"/></svg></span>
-      <span><strong>Barrenación y voladuras</strong><small>Editor completo · veta, obras, cortes reales y barrenación</small></span>
-    </a>
-    <nav class="hub-menu" aria-label="Módulos de Operación Mina">
-      <span class="spoke" style="--angle: -90deg" aria-hidden="true"></span>
-      <span class="spoke" style="--angle: -32deg" aria-hidden="true"></span>
-      <span class="spoke" style="--angle: 32deg" aria-hidden="true"></span>
-      <span class="spoke" style="--angle: 90deg" aria-hidden="true"></span>
-      <span class="spoke" style="--angle: 148deg" aria-hidden="true"></span>
-      <span class="spoke" style="--angle: 212deg" aria-hidden="true"></span>
-      <div class="orbit-ring" aria-label="MineCAD">
-        <div class="brand-core">
-          <img src="logo-minecad.png" alt="Logotipo MineCAD" />
-          <strong>MineCAD</strong>
-        </div>
-      </div>
-      <a class="module-node" style="--x:50%; --y:9%" href="administracion-datos.html">
-        <span class="module-icon"><img src="iconos/captura-reportes.svg?v=3" alt="" /></span>
-        <span class="module-copy"><h3>Administración de datos</h3></span>
-      </a>
-      <a class="module-node" style="--x:82%; --y:29%" href="dashboard.html">
-        <span class="module-icon"><img src="iconos/dashboard.svg?v=3" alt="" /></span>
-        <span class="module-copy"><h3>Dashboard</h3></span>
-      </a>
-      <a class="module-node" style="--x:82%; --y:71%" href="https://minecad-apps.github.io/Underground/">
-        <span class="module-icon"><img src="iconos/visualizador-3d.svg?v=3" alt="" /></span>
-        <span class="module-copy"><h3>Visualizador 3D</h3></span>
-      </a>
-      <a class="module-node" style="--x:50%; --y:91%" href="planos.html">
-        <span class="module-icon"><img src="iconos/planos-mina.svg?v=3" alt="" /></span>
-        <span class="module-copy"><h3>Planos de mina</h3></span>
-      </a>
-      <a class="module-node" style="--x:18%; --y:71%" href="gestion-proyectos.html">
-        <span class="module-icon"><img src="iconos/gestion-proyectos.svg?v=3" alt="" /></span>
-        <span class="module-copy"><h3>Planeación y Seguimiento de proyectos</h3></span>
-      </a>
-      <a class="module-node" style="--x:18%; --y:29%" href="reportes.html">
-        <span class="module-icon"><img src="iconos/reportes.svg?v=3" alt="" /></span>
-        <span class="module-copy"><h3>Reportes</h3></span>
-      </a>
-    </nav>
+    <nav class="hub-menu" aria-label="Módulos de Operación Mina"><div class="orbit-stage">
+      <div class="orbit-track" aria-hidden="true"></div>
+      <div class="orbit-ring"><div class="brand-core"><img src="logo-minecad.png" alt="Logotipo MineCAD" /><strong>MineCAD</strong></div></div>
+      <a class="module-node" href="dashboard.html"><span class="module-icon"><img src="iconos/dashboard.svg" alt="" /></span><span class="module-copy"><h3>Dashboard Gerencia</h3></span></a>
+<a class="module-node" href="planeacion.html"><span class="module-icon"><img src="iconos/gestion-proyectos.svg" alt="" /></span><span class="module-copy"><h3>Planeación de producción y escenarios</h3></span></a>
+<a class="module-node" href="https://minecad-apps.github.io/Underground/"><span class="module-icon"><img src="iconos/visualizador-3d.svg" alt="" /></span><span class="module-copy"><h3>Visualizador 3D</h3></span></a>
+<a class="module-node" href="area.html?area=mantenimiento"><span class="module-icon"><img src="iconos/mantenimiento.svg" alt="" /></span><span class="module-copy"><h3>Mantenimiento</h3><small>Equipos y servicios</small></span></a>
+<a class="module-node" href="area.html?area=laboratorio"><span class="module-icon"><img src="iconos/laboratorio.svg" alt="" /></span><span class="module-copy"><h3>Laboratorio</h3><small>Próximamente</small></span></a>
+<a class="module-node" href="area.html?area=planta"><span class="module-icon"><img src="iconos/planta.svg" alt="" /></span><span class="module-copy"><h3>Planta</h3><small>Próximamente</small></span></a>
+<a class="module-node" href="area.html?area=seguridad-medio-ambiente"><span class="module-icon"><img src="iconos/seguridad-medio-ambiente.svg" alt="" /></span><span class="module-copy"><h3>Seguridad y medio ambiente</h3><small>Próximamente</small></span></a>
+<a class="module-node" href="area.html?area=personal"><span class="module-icon"><img src="iconos/personal.svg" alt="" /></span><span class="module-copy"><h3>Personal</h3><small>Próximamente</small></span></a>
+<a class="module-node" href="area.html?area=almacen-compras"><span class="module-icon"><img src="iconos/almacen-compras.svg" alt="" /></span><span class="module-copy"><h3>Almacén/Compras</h3><small>Próximamente</small></span></a>
+    </div></nav>
   </main>
-  <script src="catalogos-loader.js?v=18"></script>
+  <script type="module" src="inicio.mjs"></script>
+  <script src="catalogos-loader.js?v=61"></script>
   <script>
     window.MinecadCatalogs.ready.catch(error => console.warn("Catálogos:", error));
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker
-          .register("service-worker.js?v=40")
+          .register("service-worker.js?v=61")
           .catch(error => console.error("Service Worker:", error));
       });
     }

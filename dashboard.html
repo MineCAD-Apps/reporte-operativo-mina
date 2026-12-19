@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b48"><title>Centro de control · MineCAD</title><link rel="stylesheet" href="dashboard.css?v=insumos-51"><link rel="stylesheet" href="operation-dashboard.css?v=50"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b48"><title>Dashboard Gerencia · MineCAD</title><link rel="stylesheet" href="dashboard.css?v=insumos-51"><link rel="stylesheet" href="operation-dashboard.css?v=50"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
 <body><svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="i-mine" viewBox="0 0 24 24"><path d="M3 21V10a9 9 0 0 1 18 0v11M7 21V10a5 5 0 0 1 10 0v11M1 21h22M8 13l8 6m0-6-8 6"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6ZM8 12l3 3 5-6"/></symbol>
@@ -9,7 +9,7 @@
 <symbol id="i-tools" viewBox="0 0 24 24"><path d="m3 3 18 18M14 3l7 7M3 21 18 6M11 3l10 10"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5v11l-10 5-10-5Zm0 0 10 5 10-5M12 12v11M7 4l10 5"/></symbol>
 </defs></svg>
-<header class="topbar"><div class="brand"><span class="brand-mark"><img src="logo-minecad.png" alt=""></span><div><p class="eyebrow">MineCAD · Operación de ambas minas</p><h1>Centro de control</h1></div></div><nav class="dashboard-modes" aria-label="Modo del tablero"><button type="button" data-mode="executive" aria-pressed="true">Ejecutivo</button><button type="button" data-mode="operation" aria-pressed="false">Operativo</button></nav><a class="back-link" href="index.html">Menú principal</a></header>
+<header class="topbar"><div class="brand"><span class="brand-mark"><img src="logo-minecad.png" alt=""></span><div><p class="eyebrow">MineCAD · Operación de ambas minas</p><h1>Dashboard Gerencia</h1></div></div><a class="back-link" href="index.html">Menú principal</a></header>
 <main class="container">
 <section class="card filters-card" aria-label="Periodo del tablero"><div class="filter-heading"><h2>Santa María + Unificación / Hallazgo</h2><span id="statusText" class="status-text" role="status">Consultando…</span></div><div class="filters-grid"><label>Desde<input id="filterFrom" type="date"></label><label>Hasta<input id="filterTo" type="date"></label><button id="applyFilters" class="primary" type="button">Actualizar</button></div><p class="filter-note">Metas: mes de «Hasta». Insumos: rango «Desde / Hasta» dentro de ese mes.</p></section>
 <p id="snapshotInfo" class="filter-note" aria-live="polite"></p><div id="errorBox" class="error-box" hidden role="alert"></div><section id="dashboardConnection" class="card connection-card" hidden aria-label="Conexión del tablero"><span>No se pudo comprobar la última base publicada. Reintenta para consultar los datos.</span><button id="dashboardReconnect" class="primary" type="button">Volver a intentar</button></section>

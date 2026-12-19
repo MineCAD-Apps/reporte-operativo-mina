@@ -41,5 +41,5 @@
     }
   }
   const matching = (rows, type, mine, group) => rows.filter(r => r.tipoCatalogo === String(type || "").toUpperCase() && (!mine || r.mina === mine || r.mina.toLowerCase() === "todas") && (!group || r.grupo === String(group).toUpperCase()));
-  window.MinecadCatalogs = { API_URL, ready: load(), matching };
+  window.MinecadCatalogs = { API_URL, ready: load().then(async result => { const {withSharedEquipment} = await import('./catalogos-equipos-shared.mjs'); return withSharedEquipment(result); }), matching };
 })();
