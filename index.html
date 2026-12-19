@@ -106,7 +106,7 @@
 <a class="module-node" href="area.html?area=mantenimiento"><span class="module-icon"><img src="iconos/mantenimiento.svg" alt="" /></span><span class="module-copy"><h3>Mantenimiento</h3><small>Equipos y servicios</small></span></a>
 <a class="module-node" href="area.html?area=laboratorio"><span class="module-icon"><img src="iconos/laboratorio.svg" alt="" /></span><span class="module-copy"><h3>Laboratorio</h3><small>Próximamente</small></span></a>
 <a class="module-node" href="area.html?area=planta"><span class="module-icon"><img src="iconos/planta.svg" alt="" /></span><span class="module-copy"><h3>Planta</h3><small>Próximamente</small></span></a>
-<a class="module-node" href="area.html?area=seguridad-medio-ambiente"><span class="module-icon"><img src="iconos/seguridad-medio-ambiente.svg" alt="" /></span><span class="module-copy"><h3>Seguridad y medio ambiente</h3><small>Próximamente</small></span></a>
+<a class="module-node" href="area.html?area=seguridad-medio-ambiente&v=63"><span class="module-icon"><img src="iconos/seguridad-medio-ambiente.svg" alt="" /></span><span class="module-copy"><h3>Seguridad y medio ambiente</h3><small>Calendario e indicadores</small></span></a>
 <a class="module-node" href="area.html?area=personal"><span class="module-icon"><img src="iconos/personal.svg" alt="" /></span><span class="module-copy"><h3>Personal</h3><small>Próximamente</small></span></a>
 <a class="module-node" href="area.html?area=almacen-compras"><span class="module-icon"><img src="iconos/almacen-compras.svg" alt="" /></span><span class="module-copy"><h3>Almacén/Compras</h3><small>Próximamente</small></span></a>
     </div></nav>
@@ -118,7 +118,7 @@
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker
-          .register("service-worker.js?v=62")
+          .register("service-worker.js?v=63")
           .catch(error => console.error("Service Worker:", error));
       });
     }

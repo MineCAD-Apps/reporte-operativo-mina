@@ -1,3 +1,4 @@
+import {renderSafety as renderSafetyPanel} from './seguridad-view.mjs';
 import {monthPeriod} from './insumos-kpi.mjs?v=58';
 import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=58';
 import {DashboardSnapshotClient as PlanningClient} from './dashboard-snapshot-client.mjs';
@@ -135,41 +136,7 @@ async function load() {
   finally{renderRoot=null;button.disabled=false;button.textContent='Actualizar';for(const [key,snapshot] of operationSnapshots)snapshot.stale=mineRoots.get(key).classList.contains('is-stale');operation?.update();}
 }
 
-function dateSet(list, last) { const set = new Set(Array.isArray(list) ? list : []); if (last) set.add(last); return set; }
-function renderSafety(data = {}) {
-  ["A","B","C","D","T"].forEach(type => { $(`kpiSafety${type}`).textContent = data[`diasSinAccidente${type}`] == null ? "—" : String(n(data[`diasSinAccidente${type}`])); });
-  $('kpiSafetyIF').textContent = n(data.indiceFrecuencia).toFixed(3); $('kpiSafetyIG').textContent = n(data.indiceGravedad).toFixed(3); $('kpiSafetyIA').textContent = n(data.indiceAccidentabilidad).toFixed(3); $('safetyStatus').textContent = "Datos globales de ambas minas";
-  const year = n(data.anioActual) || new Date().getFullYear(), month = n(data.mesActual) || new Date().getMonth()+1, today = data.fechaActual || iso(new Date());
-  const sets = {};
-  const detailsByDate = new Map();
-  ["A","B","C","D","T"].forEach(t => {
-    const last = data[`fechaUltimoAccidente${t}`] || "";
-    sets[t] = dateSet(data[`accidentesMes${t}`], last);
-    if (!last) return;
-    const description = String(data[`descripcionUltimoAccidente${t}`] || "").trim();
-    const detail = description ? `Tipo ${t}: ${description}` : `Accidente Tipo ${t}`;
-    if (!detailsByDate.has(last)) detailsByDate.set(last, []);
-    detailsByDate.get(last).push(detail);
-  });
-  $('safetyCalendarTitle').textContent = new Date(year,month-1,1).toLocaleDateString("es-MX",{month:"long",year:"numeric"});
-  const grid = $('safetyCalendarGrid'); grid.innerHTML = ""; for(let i=0;i<new Date(year,month-1,1).getDay();i++) grid.insertAdjacentHTML("beforeend",'<div class="calendar-cell empty"></div>');
-  for(let day=1; day<=new Date(year,month,0).getDate();day++) {
-    const d=`${year}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
-    let state=d>today?"future":"safe";
-    const accidentTypes=[];
-    if(sets.A.has(d)){state="warning";accidentTypes.push("A");}
-    if(sets.B.has(d)){state="warning";accidentTypes.push("B");}
-    if(sets.C.has(d)){state="danger";accidentTypes.push("C");}
-    if(sets.T.has(d)){state="transit";accidentTypes.push("T");}
-    if(sets.D.has(d)){state="fatal";accidentTypes.push("D");}
-    const details = detailsByDate.get(d) || [];
-    const tooltipParts = [displayDate(d)];
-    if (details.length) tooltipParts.push(...details);
-    else if (accidentTypes.length) tooltipParts.push(`Accidente Tipo ${accidentTypes.join(", ")}`);
-    const tooltip = tooltipParts.join(" · ");
-    grid.insertAdjacentHTML("beforeend",`<div class="calendar-cell ${state}" title="${esc(tooltip)}"><span class="day-number">${day}</span></div>`);
-  }
-}
+function renderSafety(data = {}) { renderSafetyPanel(document.querySelector('.security-panel'),data); }
 
 function renderPersonal(data = {}) { $('kpiPlantillaRequerida').textContent=n(data.plantillaRequerida); $('kpiPlantillaActual').textContent=n(data.plantillaActual); $('kpiCumplimientoPlantilla').textContent=`${n(data.cumplimientoPlantilla).toFixed(1)}%`; $('kpiAusentismo').textContent=`${n(data.indiceAusentismo).toFixed(1)}%`; $('kpiRotacion').textContent=`${n(data.indiceRotacion).toFixed(1)}%`; }
 

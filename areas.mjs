@@ -18,6 +18,7 @@ if (!area) {
   $('areaIcon').src = 'iconos/' + key + '.svg';
   document.title = area.name + ' · MineCAD';
   const maintenance = key === 'mantenimiento' ? (await import('./mantenimiento.mjs')).mountMaintenance({onUpdate:refresh}) : null;
+  const safety = key === 'seguridad-medio-ambiente' ? (await import('./seguridad-area.mjs')).mountSafetyArea() : null;
   for (const item of area.metrics) {
     const card = element('article', '', 'metric-card');
     const value = element('strong', '—'); value.id = 'metric-' + item.id;
@@ -37,7 +38,7 @@ if (!area) {
     $('refreshData').disabled = true;
     $('sourceState').textContent = 'Consultando fuente…';
     try {
-      const result = await loadSnapshot(key);
+      const result = safety ? await safety.refresh() : await loadSnapshot(key);
       renderSourceState(result);
       if (maintenance) await maintenance.refresh(result);
       $('metricsNote').textContent = result.data ? 'Según el corte publicado de la fuente' : 'Se mostrarán al conectar la fuente';
