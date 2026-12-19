@@ -1,5 +1,5 @@
 import {DashboardSnapshotClient} from './dashboard-snapshot-client.mjs';
-import {todayLocal} from './mantenimiento-model.mjs';
+import {todayLocal,locationKey} from './mantenimiento-model.mjs';
 import {monthlyEquipmentTimes,timeCategories} from './mantenimiento-tiempos-model.mjs';
 const el=(tag,text='',className='')=>{const n=document.createElement(tag);n.textContent=text;n.className=className;return n;};
 const fmt=n=>n.toLocaleString('es-MX',{maximumFractionDigits:1});
@@ -33,24 +33,27 @@ export function mountEquipmentTimes(board){
     const result=monthlyEquipmentTimes(fleet,snapshot,input.value,todayLocal());
     const cuts=[...new Set(result.rows.filter(r=>r.base).map(r=>r.cutoff))].sort();
     note.textContent=`Porcentajes sobre tiempo calendario: 24 h por día, desde el inicio del mes hasta el corte${cuts.length?` (${cuts.join(' / ')})`:''}. El gris indica horas sin clasificar; los datos pendientes no se consideran cero.${result.unmatched?` ${result.unmatched} registro(s) sin equipo correspondiente en el catálogo actual.`:''}`;
+    const groups=new Map();
+    for(const [key,name] of [['santa-maria','Santa María'],['unificacion','Unificación/Hallazgo']]){
+      const group=el('section','','equipment-time-group');group.dataset.mine=key;
+      const heading=el('h3',name);heading.id=`equipmentTimes-${key}`;group.setAttribute('aria-labelledby',heading.id);
+      const rows=el('div','','equipment-time-rows');group.append(heading,rows);groups.set(key,rows);chart.append(group);
+    }
     for(const row of result.rows){
+      const group=groups.get(locationKey(row.mina));if(!group)continue;
       const item=el('article','','equipment-time-row');item.dataset.equipmentId=row.equipoId;
-      const heading=el('div','','equipment-time-heading');heading.append(el('strong',row.nombre),el('span',row.hours[0]===null?'Sin horas registradas':`${fmt(row.hours[0])} h trabajadas`));
-      item.append(heading,el('small',row.mina||'Mina sin registrar'));
+      const heading=el('strong',row.nombre,'equipment-time-heading');heading.title=row.nombre;item.append(heading);
       const bar=el('div','','equipment-time-bar');bar.setAttribute('role','img');const labels=[];
       row.hours.forEach((n,i)=>{const [,label,key]=timeCategories[i],pct=row.percentages[i];labels.push(`${label}: ${n===null?'sin registro':`${fmt(n)} h${pct===null?'':` (${fmt(pct)} %)`}`}`);
-        if(pct>0){const segment=el('span',pct>=12?`${fmt(pct)} %`:'',key);segment.style.width=`${pct}%`;segment.title=labels.at(-1);bar.append(segment);}
+        if(pct>0){const segment=el('span','',key);segment.style.width=`${pct}%`;segment.title=labels.at(-1);bar.append(segment);}
       });
-      if(row.conflict){bar.classList.add('time-conflict');bar.textContent='Revisar horas registradas';}
-      else if(!row.records||!row.base)bar.textContent='Sin registros del mes';
+      if(row.conflict){bar.classList.add('time-conflict');bar.title='Revisar horas registradas';}
+      else if(!row.records||!row.base){bar.classList.add('unclassified');bar.title='Sin registros del mes';}
       else if(row.unclassified){const gap=el('span','','unclassified');gap.style.width=`${row.unclassified/row.base*100}%`;gap.title=`Sin clasificar: ${fmt(row.unclassified)} h`;bar.append(gap);}
       bar.setAttribute('aria-label',`${row.nombre}. ${labels.join('. ')}.${row.conflict?' Inconsistencia: revisar los registros.':` Sin clasificar: ${fmt(row.unclassified??0)} h.`}`);
-      item.append(bar);
-      const details=el('details'),summary=el('summary','Ver horas y porcentajes');details.append(summary);
-      for(const text of labels)details.append(el('p',text));
-      if(row.conflict)details.append(el('p','Las horas exceden el periodo o hay registros duplicados con valores distintos. No se calculan porcentajes.'));
-      item.append(details);chart.append(item);
+      item.append(bar);group.append(item);
     }
+    for(const group of groups.values())if(!group.children.length)group.append(el('p','No hay equipos en el catálogo para esta mina.','fleet-source-note'));
   }
   input.addEventListener('change',render);
   return {async refresh(nextFleet){fleet=nextFleet;const current=++generation;try{await client.load();if(current!==generation)return;snapshot=client.snapshot;render();}catch{if(current!==generation)return;snapshot=null;chart.replaceChildren();note.textContent='No se pudieron actualizar las horas. Vuelve a pulsar Actualizar para consultar el acumulado mensual.';}}};

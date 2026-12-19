@@ -17,7 +17,7 @@ if (!area) {
   $('areaDescription').textContent = area.description;
   $('areaIcon').src = 'iconos/' + key + '.svg';
   document.title = area.name + ' · MineCAD';
-  const maintenance = key === 'mantenimiento' ? (await import('./mantenimiento.mjs?v=69')).mountMaintenance({onUpdate:refresh}) : null;
+  const maintenance = key === 'mantenimiento' ? (await import('./mantenimiento.mjs?v=70')).mountMaintenance({onUpdate:refresh}) : null;
   const safety = key === 'seguridad-medio-ambiente' ? (await import('./seguridad-area.mjs')).mountSafetyArea() : null;
   for (const item of area.metrics) {
     const card = element('article', '', 'metric-card');

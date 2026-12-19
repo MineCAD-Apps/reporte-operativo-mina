@@ -17,7 +17,12 @@ const server=http.createServer((req,res)=>{
   await page.goto(base+'/area.html?area=mantenimiento');await page.waitForFunction(()=>document.querySelectorAll('.equipment-time-row').length===16);
   const work=page.locator('.maintenance-workspace'),divider=page.getByRole('separator');
   const size=await work.boundingBox(),left=await page.locator('.maintenance-board').boundingBox();assert(Math.abs(left.width/size.width-2/3)<.01);
-  const names=await page.locator('.equipment-time-heading>span').allTextContents();assert(names.some(n=>/\d.*h trabajadas/.test(n)),'real operational data loaded');
+  assert.equal(await page.locator('.equipment-time-group').count(),2);
+  assert.deepEqual(await page.locator('.equipment-time-group h3').allTextContents(),['Santa María','Unificación/Hallazgo']);
+  assert.equal(await page.locator('.equipment-time-row details,.equipment-time-row summary,.equipment-time-row small').count(),0);
+  assert(await page.locator('.equipment-time-bar>.worked').count()>0,'real operational data loaded');
+  assert(await page.locator('.equipment-times-chart').evaluate(e=>e.scrollHeight===e.clientHeight&&getComputedStyle(e).overflowY==='visible'),'all rows visible without an inner scrollbar');
+  assert(await page.locator('.equipment-time-row').evaluateAll(rows=>rows.every(row=>{const name=row.querySelector('.equipment-time-heading').getBoundingClientRect(),bar=row.querySelector('.equipment-time-bar').getBoundingClientRect();return Math.abs((name.top+name.height/2)-(bar.top+bar.height/2))<2&&row.getBoundingClientRect().height<=24;})),'one compact horizontal line per equipment');
   await divider.focus();await page.keyboard.press('ArrowLeft');assert.equal(await divider.getAttribute('aria-valuenow'),'64');
   const handle=await divider.boundingBox();await page.mouse.move(handle.x+6,handle.y+50);await page.mouse.down();await page.mouse.move(size.x+size.width*.55,handle.y+50);await page.mouse.up();assert(Number(await divider.getAttribute('aria-valuenow'))<57);
   await page.reload();await page.waitForFunction(()=>document.querySelectorAll('.equipment-time-row').length===16);assert(Number(await divider.getAttribute('aria-valuenow'))<57,'persisted splitter');
@@ -31,8 +36,9 @@ const server=http.createServer((req,res)=>{
   await page.route('**/data/dashboard/latest.json?*',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({...manifest,sha256:hash,file:`snapshot-${hash}.json`})}));
   await page.route(`**/snapshot-${hash}.json`,r=>r.fulfill({contentType:'application/json',body:json}));
   await page.getByRole('button',{name:'Actualizar',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.equipment-time-row .preventive'));
-  const first=page.locator('.equipment-time-row').first();assert.match(await first.textContent(),/Scooptram 06/);assert.equal(await first.locator('.equipment-time-bar>span').count(),5);assert.match(await first.locator('[role=img]').getAttribute('aria-label'),/Horas trabajadas: 16 h/);
-  await page.getByLabel('Mes del acumulado de equipos').fill('2027-01');await page.getByLabel('Mes del acumulado de equipos').dispatchEvent('change');assert.equal(await page.locator('.equipment-time-bar>.worked').count(),0);assert.match(await first.textContent(),/Sin registros del mes/);
+  const first=page.locator('.equipment-time-group[data-mine="santa-maria"] .equipment-time-row').first();assert.match(await first.textContent(),/Scooptram 06/);assert.equal(await first.locator('.equipment-time-bar>span').count(),5);assert.match(await first.locator('[role=img]').getAttribute('aria-label'),/Horas trabajadas: 16 h/);
+  assert.equal(await page.locator('.equipment-time-group[data-mine="unificacion"] .equipment-time-row').count(),8,'other mine stays separate');
+  await page.getByLabel('Mes del acumulado de equipos').fill('2027-01');await page.getByLabel('Mes del acumulado de equipos').dispatchEvent('change');assert.equal(await page.locator('.equipment-time-bar>.worked').count(),0);assert.equal(await first.locator('.equipment-time-bar').getAttribute('title'),'Sin registros del mes');
   await page.route('**/data/dashboard/latest.json?*',r=>r.fulfill({status:503,body:'unavailable'}));await page.getByRole('button',{name:'Actualizar',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.equipment-times [role=status]').textContent.includes('No se pudieron actualizar'));
   assert.equal(await page.locator('.equipment-time-row').count(),0);assert.deepEqual(errors,[]);
   console.log('PASS: real monthly source, four categories, percentages, sorting, missing data, month changes, pointer/keyboard splitter persistence, mobile and source failures.');

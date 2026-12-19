@@ -1,7 +1,7 @@
 import {loadSnapshot} from './datos-area.mjs';
 import {buildFleet, localEquipment, equipmentIcon, equipmentState, dailyHistory, serviceStatus, todayLocal} from './mantenimiento-model.mjs';
 import {maintenanceActions} from './mantenimiento-form.mjs';
-import {mountEquipmentTimes} from './mantenimiento-tiempos.mjs';
+import {mountEquipmentTimes} from './mantenimiento-tiempos.mjs?v=70';
 
 const names = {available:'Disponible', unavailable:'Fuera de servicio', unknown:'Sin estado registrado', mixed:'Día con ambos estados'};
 const places = [['santa-maria','Mina Santa María'], ['unificacion','Mina Unificación'], ['taller-central','Taller Central']];
