@@ -1,5 +1,5 @@
 import {operationKey} from './operation-data.mjs?v=42';
-import {mountInventory} from './operation-inventory.mjs';
+import {mountInventory} from './operation-inventory.mjs?v=cajas-66';
 const numeric=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0?value:null;
 const stopeName=value=>operationKey(value).replace(/[^a-z0-9]/g,'').startsWith('stopemate');
 

@@ -61,10 +61,12 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.getByRole('heading',{name:'Stope-mate',exact:true}).isVisible(),false);
   assert.equal(await page.locator('.op-resource-card:visible').count(),3);
   await page.getByRole('button',{name:'Ver detalle del inventario',exact:true}).waitFor();
-  assert.match(await page.locator('.op-inventory-summary').textContent(),/14-58/);
+  assert.match(await page.locator('.op-inventory-summary').textContent(),/14 cajas cerradas · 58 piezas sueltas/);
   await page.getByRole('button',{name:'Ver detalle del inventario',exact:true}).click();
   assert(await page.getByRole('dialog',{name:'Existencias del almacén de mina Unificación',exact:true}).isVisible());
-  assert.equal(await page.getByRole('cell',{name:'2-367',exact:true}).count(),1);
+  assert.equal(await page.getByRole('cell',{name:'2-367 · Unidad por confirmar',exact:true}).count(),1);
+  const emulex=page.locator('.op-inventory-dialog table').first().locator('tbody tr').first();
+  assert.deepEqual(await emulex.locator('td').allTextContents(),['Emulex 1 (1 × 8)','14','58','14-58']);
   assert.equal(await page.getByRole('cell',{name:'210',exact:true}).count(),1);
   if(process.env.MINECAD_TEST_OUTPUT)await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'inventario-unificacion-detalle.png'),fullPage:true});
   await page.getByRole('button',{name:'Cerrar inventario',exact:true}).click();

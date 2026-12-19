@@ -2,6 +2,14 @@ export function selectInventory(cuts,mine,cutoff){
   return (cuts||[]).filter(cut=>cut.mine===mine&&/^\d{4}-\d{2}-\d{2}$/.test(cut.asOf)&&cut.asOf<=cutoff).sort((a,b)=>b.asOf.localeCompare(a.asOf)||b.shift-a.shift)[0]||null;
 }
 const element=(tag,text)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;return node;};
+export function inventoryQuantities(item){
+  const valid=value=>Number.isSafeInteger(value)&&value>=0;
+  return {closedBoxes:valid(item.closedBoxes)?item.closedBoxes:null,loosePieces:valid(item.loosePieces)?item.loosePieces:null};
+}
+export function inventoryQuantityLabel(item){
+  const quantity=inventoryQuantities(item);
+  return quantity.closedBoxes!==null&&quantity.loosePieces!==null?quantity.closedBoxes+' cajas cerradas · '+quantity.loosePieces+' piezas sueltas':item.notation;
+}
 export function mountInventory(card){
   card.querySelector('.op-resource-value').remove();card.querySelector('small').remove();
   const note=card.querySelector('p'),summary=element('dl');summary.className='op-inventory-summary';note.after(summary);
@@ -18,13 +26,13 @@ export function mountInventory(card){
     const cutoff=snapshot?.period?.cutoff||'',cut=selectInventory(cuts,mine.key,cutoff);
     if(!cut){note.textContent=mine.key==='unificacion'?(failed?'No se pudo consultar el corte fotografiado.':!cutoff?'Esperando la fecha de corte.':cuts.length?'Sin inventario fotografiado anterior al corte seleccionado.':'Consultando corte fotografiado…'):'Inventario pendiente de conexión.';return;}
     note.textContent='Corte fotografiado: '+cut.asOf+' · '+cut.shift+'.er turno';
-    for(const item of cut.items.filter(row=>row.group==='Explosivos')){const group=element('div');group.append(element('dt',item.name),element('dd',item.notation));summary.append(group);}
-    summary.append(element('small','Anotaciones originales · unidades por confirmar'));
+    for(const item of cut.items.filter(row=>row.group==='Explosivos')){const group=element('div');group.append(element('dt',item.name),element('dd',inventoryQuantityLabel(item)));summary.append(group);}
+    summary.append(element('small','Cajas y piezas separadas donde está confirmado el desglose. Otras unidades por confirmar.'));
     content.append(element('p',note.textContent),element('p',cut.status));
-    content.append(table('Explosivos y artificios',['Producto','Anotación del pizarrón','Unidad'],cut.items.map(row=>[row.name,row.notation,row.unit||'Por confirmar'])));
+    content.append(table('Explosivos y artificios',['Producto','Cajas cerradas','Piezas sueltas','Registro original'],cut.items.map(row=>{const q=inventoryQuantities(row);return [row.name,q.closedBoxes===null?'—':String(q.closedBoxes),q.loosePieces===null?'—':String(q.loosePieces),row.notation+(row.unit?'':' · Unidad por confirmar')];})));
     content.append(table('Cajas abiertas',['Producto','Lote','Piezas anotadas'],cut.openBoxes.map(row=>[row.name,row.lot,String(row.pieces)])));
     for(const text of cut.notes)content.append(element('p',text));button.hidden=false;
   }
-  fetch(new URL('./data/inventario-unificacion-2026-12-16.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
+  fetch(new URL('./data/inventario-unificacion-2026-12-16-v2.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
   return {update};
 }

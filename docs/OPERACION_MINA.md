@@ -18,7 +18,9 @@ Los metros de Stope-mate se acumulan dentro del rango seleccionado, sin sumar do
 
 Stope-mate es exclusivo de Santa María: se oculta al seleccionar Unificación y los tres recuadros restantes ocupan la fila. Los datos se limpian al cambiar de mina para evitar conservar cifras de otra ubicación.
 
-Unificación muestra el corte de inventario fotografiado del 16 de diciembre de 2026, columna del tercer turno, en `data/inventario-unificacion-2026-12-16.json`. El detalle contiene explosivos, artificios y las piezas anotadas en cajas abiertas. Las anotaciones `14-58`, `2-367` y similares se conservan como texto, con unidad por confirmar; no se convierten ni se suman. Cordón, visible en ambos pizarrones, se registra una sola vez. Las piezas de cajas abiertas se presentan separadas. El corte se ofrece únicamente desde su fecha, sin presentarlo como inventario actual automático.
+Unificación muestra el corte de inventario fotografiado del 16 de diciembre de 2026, columna del tercer turno. La revisión `data/inventario-unificacion-2026-12-16-v2.json` incorpora la confirmación del usuario: `14-58` en Emulex 1 (1 × 8) equivale a **14 cajas cerradas y 58 piezas sueltas**. Ambos valores se muestran por separado, sin calcular un total de piezas ni asumir cuántas contiene una caja. Se conserva la anotación original para trazabilidad.
+
+El detalle contiene explosivos, artificios y las piezas anotadas en cajas abiertas. Las demás anotaciones, como `2-367`, mantienen su unidad pendiente de confirmar. Cordón, visible en ambos pizarrones, se registra una sola vez. Las piezas de cajas abiertas se presentan separadas. El corte se ofrece únicamente desde su fecha, sin presentarlo como inventario actual automático. La primera transcripción se conserva en el archivo original sin modificar.
 
 El inventario de Santa María y la asistencia por mina continúan pendientes de conexión. Los campos sin datos se muestran con un guion.
 
