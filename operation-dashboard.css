@@ -46,7 +46,7 @@
 /* Resources replace the production Gantt below the viewer and weekly table. */
 .operation-workspace{min-height:640px}
 .op-layout{grid-template-rows:minmax(300px,1fr) auto;gap:8px;min-height:0}
-.op-resources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;min-width:0}
+.op-resources{display:grid;grid-template-columns:repeat(var(--resource-columns,4),minmax(0,1fr));gap:9px;min-width:0}
 .op-resource-card{min-width:0;min-height:165px;padding:12px;background:#fff;border:1px solid #cedce6;border-radius:7px;overflow-wrap:anywhere}
 .op-resource-card h3{font-size:12px;color:#244d6e;line-height:1.35;margin:0 0 12px}
 .op-resource-card p,.op-resource-card small{font-size:9px;color:#62768a;line-height:1.5;margin-top:8px}
@@ -61,3 +61,4 @@
 .op-layout[data-max=view]>.op-resources,.op-layout[data-max=weekly]>.op-resources{visibility:hidden}
 @media(min-width:601px) and (max-width:1100px){.operation-workspace{height:auto!important;min-height:1000px}.op-layout{min-height:950px;grid-template-rows:minmax(420px,1fr) auto}.op-resources{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.operation-workspace{height:auto!important;min-height:0}.op-layout{display:flex;flex-direction:column;min-height:0;overflow:visible}.op-upper{flex:none;grid-template-columns:1fr;grid-template-rows:350px 340px 250px;gap:8px}.op-resources{grid-template-columns:1fr}.op-resource-card{min-height:145px}}
+.op-inventory-summary{margin:8px 0;font-size:9px}.op-inventory-summary>div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.op-inventory-summary dd{font-weight:700;margin:0;font-variant-numeric:tabular-nums}.op-inventory-summary small{font-size:8px}.op-resource-card>button{font:10px system-ui;padding:5px 8px;border:1px solid #a8bfd0;border-radius:4px;background:white;color:#244d6e}.op-inventory-dialog{width:min(780px,calc(100% - 24px));max-height:85vh;padding:20px;border:1px solid #b9cddd;border-radius:10px;color:#193750;overflow:auto}.op-inventory-dialog::backdrop{background:#102b4890}.op-inventory-dialog>button{float:right;margin-top:-28px}.op-inventory-dialog h2{font-size:18px;margin:0 120px 18px 0}.op-inventory-dialog p{font-size:12px;line-height:1.5;margin:12px 0}.op-inventory-dialog table{border-collapse:collapse;width:100%;margin:18px 0;font-size:12px}.op-inventory-dialog caption{text-align:left;font-weight:700;padding:8px 0}.op-inventory-dialog th,.op-inventory-dialog td{padding:8px;border-bottom:1px solid #dbe4ec;text-align:left;overflow-wrap:anywhere}.op-inventory-dialog th{background:#edf3f8}@media(max-width:500px){.op-inventory-dialog{padding:12px}.op-inventory-dialog h2{font-size:15px}.op-inventory-dialog th,.op-inventory-dialog td{padding:6px 3px;font-size:10px}}

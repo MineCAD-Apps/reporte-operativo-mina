@@ -1,6 +1,12 @@
-const CACHE_NAME = "minecad-control-shell-v64-recursos-mina";
+const CACHE_NAME = "minecad-control-shell-v65-inventario-unificacion";
 
 const APP_SHELL = [
+  "./operation-inventory.mjs",
+  "./operation-resources.mjs?v=inventario-65",
+  "./data/inventario-unificacion-2026-12-16.json",
+  "./dashboard.js?v=inventario-65",
+  "./operation-dashboard.mjs?v=inventario-65",
+  "./operation-dashboard.css?v=inventario-65",
   "./operation-resources.mjs",
   "./operation-dashboard.mjs?v=recursos-64",
   "./operation-dashboard.css?v=recursos-64",

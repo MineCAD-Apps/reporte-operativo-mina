@@ -1,4 +1,5 @@
 import {operationKey} from './operation-data.mjs?v=42';
+import {mountInventory} from './operation-inventory.mjs';
 const numeric=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0?value:null;
 const stopeName=value=>operationKey(value).replace(/[^a-z0-9]/g,'').startsWith('stopemate');
 
@@ -23,10 +24,14 @@ export function mountOperationResources(root){
   <article class="op-resource-card" aria-labelledby="resourceStock"><h3 id="resourceStock">Inventario de mineral en patio</h3><strong class="op-resource-value" data-resource="stock">—</strong><p data-resource="stock-note">Sin medición registrada.</p></article>
   <article class="op-resource-card" aria-labelledby="resourceExplosives"><h3 id="resourceExplosives">Existencia de explosivos en polvorín</h3><strong class="op-resource-value">—</strong><p>Inventario pendiente de conexión.</p><small>Existencias por tipo de explosivo y unidad.</small></article>
   <article class="op-resource-card" aria-labelledby="resourceAttendance"><h3 id="resourceAttendance">Asistencia de personal en mina</h3><strong class="op-resource-value">—</strong><p>Asistencia por mina pendiente de conexión.</p><small>Personal presente y programado al corte.</small></article>`;
+  const inventory=mountInventory(root.querySelector('[aria-labelledby="resourceExplosives"]'));
   const write=(name,value)=>{root.querySelector('[data-resource="'+name+'"]').textContent=value;};
   return {update(snapshot,mine){
     const data=operationResources(snapshot);
     root.setAttribute('aria-label','Recursos de '+mine.name);root.dataset.stale=String(data.stale);
+    root.querySelector('[aria-labelledby="resourceStope"]').hidden=mine.key!=='santa-maria';
+    root.style.setProperty('--resource-columns',mine.key==='santa-maria'?'4':'3');
+    inventory.update(snapshot,mine);
     write('stope-state',data.state);write('stope-metres',formatted(data.metres.value,'m'));write('stope-hours',formatted(data.hours.value,'h'));
     write('stope-period',data.from?'Del '+data.from+' al '+data.cutoff:'Esperando datos de '+mine.name+'.');
     const notes=[];

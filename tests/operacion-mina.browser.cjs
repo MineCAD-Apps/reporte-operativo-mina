@@ -58,11 +58,30 @@ const server=http.createServer((req,res)=>{
   if(process.env.MINECAD_TEST_OUTPUT){fs.mkdirSync(process.env.MINECAD_TEST_OUTPUT,{recursive:true});await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'operacion-recursos-escritorio.png'),fullPage:true});}
   await page.getByRole('button',{name:'Unificación / Hallazgo',exact:true}).click();
   assert.match(await page.locator('iframe').getAttribute('src'),/zone=Unificacion/);
+  assert.equal(await page.getByRole('heading',{name:'Stope-mate',exact:true}).isVisible(),false);
+  assert.equal(await page.locator('.op-resource-card:visible').count(),3);
+  await page.getByRole('button',{name:'Ver detalle del inventario',exact:true}).waitFor();
+  assert.match(await page.locator('.op-inventory-summary').textContent(),/14-58/);
+  await page.getByRole('button',{name:'Ver detalle del inventario',exact:true}).click();
+  assert(await page.getByRole('dialog',{name:'Existencias del almacén de mina Unificación',exact:true}).isVisible());
+  assert.equal(await page.getByRole('cell',{name:'2-367',exact:true}).count(),1);
+  assert.equal(await page.getByRole('cell',{name:'210',exact:true}).count(),1);
+  if(process.env.MINECAD_TEST_OUTPUT)await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'inventario-unificacion-detalle.png'),fullPage:true});
+  await page.getByRole('button',{name:'Cerrar inventario',exact:true}).click();
   assert.match(await page.locator('[data-resource="stock"]').textContent(),/392/);
   assert.match(await page.locator('[data-resource="stock-note"]').textContent(),/2026-10-14/);
   assert.equal(await page.locator('[data-resource="stope-metres"]').textContent(),'—','No conserva los metros de Santa María al cambiar de mina');
+  const unificationCards=await page.locator('.op-resources').boundingBox(),unificationLayout=await page.locator('.op-layout').boundingBox();assert(unificationCards.y+unificationCards.height<=unificationLayout.y+unificationLayout.height+2);
+  if(process.env.MINECAD_TEST_OUTPUT)await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'unificacion-sin-stopemate.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:900});
+  await page.getByRole('button',{name:'Ver detalle del inventario',exact:true}).click();
+  assert.equal(await page.locator('.op-inventory-dialog').evaluate(dialog=>dialog.scrollWidth>dialog.clientWidth),false);
+  await page.keyboard.press('Escape');assert.equal(await page.locator('.op-inventory-dialog').isVisible(),false);
+  await page.setViewportSize({width:1440,height:1050});
   await page.getByRole('button',{name:'Santa María',exact:true}).click();
   assert.match(await page.locator('iframe').getAttribute('src'),/zone=Santa/);
+  assert(await page.getByRole('heading',{name:'Stope-mate',exact:true}).isVisible());
+  assert.equal(await page.getByRole('button',{name:'Ver detalle del inventario',exact:true}).isVisible(),false);
   assert.equal(await page.locator('[data-resource="stope-metres"]').textContent(),santaMetres);
   await page.getByRole('button',{name:'Longitudinal',exact:true}).click();
   await page.setViewportSize({width:390,height:900});
@@ -74,6 +93,6 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.getByRole('heading',{name:'Dashboard Gerencia',exact:true}).count(),1);
   assert(await page.locator('.dashboard-grid').isVisible());assert.equal(await page.locator('iframe').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('PASS: visor y tabla conservados, sin Gantt/reproducción, cuatro recuadros, fuentes reales, campos pendientes, cambio de mina sin mezcla, escritorio/móvil y Gerencia.');
+  console.log('PASS: sin Stope-mate ni hueco en Unificación, inventario fechado y detalle de artificios/cajas abiertas, Stope-mate de Santa María, visor/tabla y móvil.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

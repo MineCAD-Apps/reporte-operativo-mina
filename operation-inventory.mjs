@@ -1,0 +1,30 @@
+export function selectInventory(cuts,mine,cutoff){
+  return (cuts||[]).filter(cut=>cut.mine===mine&&/^\d{4}-\d{2}-\d{2}$/.test(cut.asOf)&&cut.asOf<=cutoff).sort((a,b)=>b.asOf.localeCompare(a.asOf)||b.shift-a.shift)[0]||null;
+}
+const element=(tag,text)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;return node;};
+export function mountInventory(card){
+  card.querySelector('.op-resource-value').remove();card.querySelector('small').remove();
+  const note=card.querySelector('p'),summary=element('dl');summary.className='op-inventory-summary';note.after(summary);
+  const button=element('button','Ver detalle del inventario');button.type='button';button.hidden=true;card.append(button);
+  const dialog=element('dialog');dialog.className='op-inventory-dialog';dialog.setAttribute('aria-label','Existencias del almacén de mina Unificación');
+  const heading=element('h2','Existencias de mina Unificación'),close=element('button','Cerrar inventario');close.type='button';const content=element('div');
+  dialog.append(heading,close,content);document.body.append(dialog);
+  button.onclick=()=>dialog.showModal();close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>button.focus());
+  let cuts=[],failed=false,context=null;
+  const table=(caption,headers,rows)=>{const t=element('table');t.append(element('caption',caption));const head=element('thead'),tr=element('tr');for(const text of headers){const th=element('th',text);th.scope='col';tr.append(th);}head.append(tr);t.append(head);const body=element('tbody');for(const row of rows){const tr=element('tr');for(const text of row)tr.append(element('td',text));body.append(tr);}t.append(body);return t;};
+  function update(snapshot,mine){
+    context={snapshot,mine};summary.replaceChildren();content.replaceChildren();button.hidden=true;
+    if(dialog.open)dialog.close();
+    const cutoff=snapshot?.period?.cutoff||'',cut=selectInventory(cuts,mine.key,cutoff);
+    if(!cut){note.textContent=mine.key==='unificacion'?(failed?'No se pudo consultar el corte fotografiado.':!cutoff?'Esperando la fecha de corte.':cuts.length?'Sin inventario fotografiado anterior al corte seleccionado.':'Consultando corte fotografiado…'):'Inventario pendiente de conexión.';return;}
+    note.textContent='Corte fotografiado: '+cut.asOf+' · '+cut.shift+'.er turno';
+    for(const item of cut.items.filter(row=>row.group==='Explosivos')){const group=element('div');group.append(element('dt',item.name),element('dd',item.notation));summary.append(group);}
+    summary.append(element('small','Anotaciones originales · unidades por confirmar'));
+    content.append(element('p',note.textContent),element('p',cut.status));
+    content.append(table('Explosivos y artificios',['Producto','Anotación del pizarrón','Unidad'],cut.items.map(row=>[row.name,row.notation,row.unit||'Por confirmar'])));
+    content.append(table('Cajas abiertas',['Producto','Lote','Piezas anotadas'],cut.openBoxes.map(row=>[row.name,row.lot,String(row.pieces)])));
+    for(const text of cut.notes)content.append(element('p',text));button.hidden=false;
+  }
+  fetch(new URL('./data/inventario-unificacion-2026-12-16.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
+  return {update};
+}

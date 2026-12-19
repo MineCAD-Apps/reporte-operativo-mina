@@ -16,7 +16,11 @@ Se retiraron el Gantt y sus controles de reproducción. El plan sigue disponible
 
 Los metros de Stope-mate se acumulan dentro del rango seleccionado, sin sumar dos veces los alias `metrosTurno` y `metrosDia`. Su estado requiere un registro explícito de equipo: no se deduce de los metros barrenados. La publicación actual no aporta horas trabajadas de Stope-mate. El stock de mineral usa la última medición de Geología con su fecha visible, incluyendo cero cuando fue registrado.
 
-El inventario de explosivos y la asistencia por mina quedan pendientes de conexión. No se sustituyen por consumo de explosivos ni por cifras globales de plantilla. Los campos sin datos se muestran con un guion. Los datos se limpian al cambiar de mina para evitar que un recuadro conserve cifras de otra ubicación.
+Stope-mate es exclusivo de Santa María: se oculta al seleccionar Unificación y los tres recuadros restantes ocupan la fila. Los datos se limpian al cambiar de mina para evitar conservar cifras de otra ubicación.
+
+Unificación muestra el corte de inventario fotografiado del 16 de diciembre de 2026, columna del tercer turno, en `data/inventario-unificacion-2026-12-16.json`. El detalle contiene explosivos, artificios y las piezas anotadas en cajas abiertas. Las anotaciones `14-58`, `2-367` y similares se conservan como texto, con unidad por confirmar; no se convierten ni se suman. Cordón, visible en ambos pizarrones, se registra una sola vez. Las piezas de cajas abiertas se presentan separadas. El corte se ofrece únicamente desde su fecha, sin presentarlo como inventario actual automático.
+
+El inventario de Santa María y la asistencia por mina continúan pendientes de conexión. Los campos sin datos se muestran con un guion.
 
 El visor sigue usando la implementación existente de Underground y su protocolo de comunicación. La apertura desde el menú activa directamente el modo operativo; no requiere pasar por un selector dentro de Gerencia.
 
