@@ -16,8 +16,8 @@ function drawCube(svg,progress){
   }
 }
 
-export async function animateHomeIcons(){
-  await Promise.allSettled([...document.querySelectorAll('.module-node')].map(async node=>{
+export async function animateHomeIcons(selector='.module-node'){
+  await Promise.allSettled([...document.querySelectorAll(selector)].map(async node=>{
     const image=node.querySelector('.module-icon img');if(!image)return;
     const url=new URL(image.src),key=url.pathname.split('/').at(-1).replace(/\.svg$/,'');
     if(url.origin!==location.origin||!allowed.has(key))return;

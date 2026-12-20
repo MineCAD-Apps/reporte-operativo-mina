@@ -28,7 +28,7 @@ const server=http.createServer((req,res)=>{
   await page.route('https://script.google.com/**',r=>r.abort());
   const base='http://127.0.0.1:'+server.address().port+'/reporte-operativo-mina/';
   for(const width of [1440,900,390,320]){
-   await page.setViewportSize({width,height:1050});await page.goto(base+'index.html');
+   await page.setViewportSize({width,height:1050});await page.goto(base+'mapa-areas.html');
    await page.waitForFunction(()=>document.querySelectorAll('.spoke').length===10);
    assert.equal(await page.locator('.module-node').count(),10);
    const layout=await page.evaluate(()=>{const center=document.querySelector('.orbit-ring').getBoundingClientRect(),items=[...document.querySelectorAll('.module-node')].map(e=>e.getBoundingClientRect());const radii=items.map(b=>Math.hypot(b.x+b.width/2-center.x-center.width/2,b.y+b.height/2-center.y-center.height/2));return {overflow:document.documentElement.scrollWidth>innerWidth,overlap:items.some((a,i)=>items.slice(i+1).some(b=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)),radiusDelta:Math.max(...radii)-Math.min(...radii)};});

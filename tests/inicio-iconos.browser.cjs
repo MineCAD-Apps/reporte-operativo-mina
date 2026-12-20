@@ -7,11 +7,11 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,decodeUR
  try{
   const page=await browser.newPage({serviceWorkers:'block',viewport:{width:1440,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/mantenimiento-conexion.mjs',r=>r.fulfill({contentType:'text/javascript',body:'export const maintenanceConnection={apiUrl:null};'}));
-  const base=`http://127.0.0.1:${server.address().port}`;await page.goto(base+'/index.html');
-  await page.waitForFunction(()=>document.querySelectorAll('.home-animated-icon').length===10);
+  const base=`http://127.0.0.1:${server.address().port}`;await page.goto(base+'/mapa-areas.html');
+  await page.waitForFunction(()=>document.querySelectorAll('.module-node .home-animated-icon').length===10);
   const links=await page.locator('.module-node').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
-  assert.equal(new Set(links).size,10);assert.equal(await page.locator('.module-icon img').count(),0);
-  assert.equal(await page.locator('[data-motion="drop-box"]').evaluate(e=>getComputedStyle(e).opacity),'0');
+  assert.equal(new Set(links).size,10);assert.equal(await page.locator('.module-node .module-icon img').count(),0);
+  assert.equal(await page.locator('.module-node [data-motion="drop-box"]').evaluate(e=>getComputedStyle(e).opacity),'0');
   for(const node of await page.locator('.module-node').all()){
    await page.mouse.move(0,0);const icon=node.locator('svg'),cube=await icon.getAttribute('data-icon')==='visualizador-3d';
    const before=cube?await icon.locator('line').first().getAttribute('x1'):null;

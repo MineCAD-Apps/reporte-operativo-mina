@@ -1,6 +1,16 @@
-const CACHE_NAME = "minecad-control-shell-v72-encabezado-inicio";
+const CACHE_NAME = "minecad-control-shell-v73-navegacion-lateral";
 
 const APP_SHELL = [
+  "./dashboard.js?v=navegacion-73",
+  "./operation-dashboard.mjs?v=navegacion-73",
+  "./navegacion-config.mjs?v=73",
+  "./navegacion.mjs?v=73",
+  "./navegacion.css?v=73",
+  "./modulo.html",
+  "./modulo.mjs?v=73",
+  "./mapa-areas.html",
+  "./inicio.mjs?v=73",
+  "./inicio-iconos.mjs?v=73",
   "./inicio.mjs?v=71",
   "./inicio-iconos.mjs?v=71",
   "./inicio-iconos.css?v=71",

@@ -1,4 +1,4 @@
-import {animateHomeIcons} from './inicio-iconos.mjs?v=71';
+import {animateHomeIcons} from './inicio-iconos.mjs?v=73';
 const hub = document.querySelector('.hub-menu');
 const stage = hub.querySelector('.orbit-stage');
 

@@ -1,0 +1,42 @@
+body.minecad-app { --minecad-nav-width:232px; padding-left:var(--minecad-nav-width); }
+body.minecad-nav-collapsed { --minecad-nav-width:72px; }
+.minecad-sidebar { position:fixed; inset:0 auto 0 0; z-index:80; width:var(--minecad-nav-width); display:flex; flex-direction:column; background:#fff; border-right:1px solid #d8e5ef; color:#18334e; font:13px/1.35 Inter,system-ui,sans-serif; box-sizing:border-box; }
+.minecad-nav-brand { display:flex; align-items:center; gap:12px; min-height:76px; padding:14px 18px; color:#174e80; text-decoration:none; border-bottom:1px solid #e5edf4; flex-shrink:0; }
+.minecad-nav-brand img { width:32px; height:40px; object-fit:contain; }.minecad-nav-brand strong { font-size:21px; letter-spacing:.025em; }
+.minecad-nav { display:flex; flex-direction:column; gap:4px; padding:14px 10px; overflow-y:auto; min-height:0; flex:1; }
+.minecad-nav-link { display:flex; align-items:center; gap:10px; min-height:45px; padding:6px 8px; border:1px solid transparent; border-radius:9px; text-decoration:none; color:#38536b; box-sizing:border-box; flex-shrink:0; font-weight:600; }
+.minecad-nav-link:hover,.minecad-nav-link:focus-visible { background:#edf5fc; color:#174e80; border-color:#b9d4ed; }
+.minecad-nav-link[aria-current=page] { background:#e3effb; color:#174e80; border-color:#b6d1ed; box-shadow:inset 3px 0 #3375c2; }
+.minecad-nav-link .module-icon { display:grid; place-items:center; width:32px; height:32px; flex:0 0 32px; background:transparent; border-radius:6px; }
+.minecad-nav-link .module-icon img,.minecad-nav-link .module-icon .home-animated-icon { width:29px; height:29px; }
+.minecad-nav-label { min-width:0; }
+.minecad-nav-bottom { padding:10px; border-top:1px solid #e5edf4; flex-shrink:0; }
+.minecad-nav-overview { display:block; padding:8px; color:#62768a; text-decoration:none; font-size:11px; text-align:center; }
+.minecad-nav-collapse { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:34px; padding:4px; border:1px solid #d8e5ef; border-radius:8px; background:#f5f8fb; color:#38536b; font:600 11px system-ui,sans-serif; cursor:pointer; }
+.minecad-nav-chevron { font-size:23px; line-height:1; }
+.minecad-sidebar a:focus-visible,.minecad-sidebar button:focus-visible,.minecad-mobile-menu:focus-visible { outline:3px solid #3375c280; outline-offset:1px; }
+.minecad-nav-collapsed .minecad-nav-label,.minecad-nav-collapsed .minecad-nav-brand strong,.minecad-nav-collapsed .minecad-nav-overview { display:none; }
+.minecad-nav-collapsed .minecad-nav-brand { padding:14px 19px; }.minecad-nav-collapsed .minecad-nav-link { padding:6px 8px; justify-content:center; }
+.minecad-mobile-menu,.minecad-nav-overlay { display:none; }
+.minecad-app .maintenance-workspace { grid-template-columns:minmax(0,var(--fleet-share,66.6667%)) 12px minmax(0,1fr); }
+.minecad-module-page { margin:0; background:#edf3f8; color:#18334e; font:13px system-ui,sans-serif; }
+.minecad-module-page .topbar { display:flex; align-items:center; min-height:52px; padding:8px 18px; box-sizing:border-box; background:#102b48; color:white; }
+.minecad-module-page h1 { font-size:17px; margin:0; }.minecad-module-page main { margin:0; width:100%; height:calc(100dvh - 52px); }
+.minecad-module-frame { display:block; width:100%; height:100%; border:0; background:#edf3f8; }
+.minecad-module-error { padding:28px; line-height:1.6; }
+@media(min-width:701px) and (max-width:1150px){.minecad-app:not(.minecad-nav-collapsed) .mine-panels{grid-template-columns:1fr}}
+@media(max-width:850px){.minecad-app .maintenance-workspace{grid-template-columns:1fr}}
+@media(max-width:700px){
+  body.minecad-app,body.minecad-nav-collapsed { --minecad-nav-width:232px; padding-left:0; }
+  .minecad-sidebar { transform:translateX(-100%); visibility:hidden; width:min(280px,calc(100vw - 58px)); z-index:101; box-shadow:10px 0 35px #102b4833; }
+  .minecad-nav-open .minecad-sidebar { transform:translateX(0); visibility:visible; }
+  .minecad-nav-collapsed .minecad-nav-label,.minecad-nav-collapsed .minecad-nav-brand strong,.minecad-nav-collapsed .minecad-nav-overview { display:block; }
+  .minecad-nav-collapsed .minecad-nav-brand { padding:14px 18px; }.minecad-nav-collapsed .minecad-nav-link { justify-content:flex-start; }
+  .minecad-nav-collapse { display:none; }.minecad-nav-bottom { padding:4px 10px; }
+  .minecad-mobile-menu { display:grid; place-items:center; position:fixed; left:10px; top:10px; z-index:102; width:34px; height:32px; padding:0; border:1px solid #b7d1e8; border-radius:6px; background:#fff; color:#174e80; font:23px/1 system-ui,sans-serif; cursor:pointer; }
+  .minecad-nav-open .minecad-mobile-menu { left:auto; right:12px; }
+  .minecad-app>.topbar { padding-left:56px!important; min-height:52px; }
+  .minecad-nav-overlay:not([hidden]) { display:block; position:fixed; inset:0; z-index:100; border:0; border-radius:0; background:#102b4870; padding:0; }
+  .minecad-nav-open { overflow:hidden; }
+}
+@media print{body.minecad-app{padding-left:0}.minecad-sidebar,.minecad-mobile-menu,.minecad-nav-overlay{display:none!important}}
