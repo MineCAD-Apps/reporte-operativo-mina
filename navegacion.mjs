@@ -6,7 +6,7 @@ function mountNavigation(){
   // If a module's own Home link loads MineCAD inside its frame, restore the outer navigation.
   try{if(window.top!==window&&window.top.document.querySelector('.minecad-sidebar')){window.top.location.replace(location.href);return;}}catch{}
   if(document.querySelector('.minecad-sidebar'))return;
-  document.body.classList.add('minecad-app');
+  document.body.classList.add('minecad-app','minecad-nav-collapsed');
   const sidebar=el('aside','','minecad-sidebar');sidebar.id='minecadSidebar';sidebar.setAttribute('aria-label','Navegación MineCAD');
   const brand=el('a','','minecad-nav-brand');brand.href='dashboard.html';brand.setAttribute('aria-label','MineCAD · Dashboard Gerencia');
   const logo=el('img');logo.src='logo-minecad.png';logo.alt='';brand.append(logo,el('strong','MineCAD'));
@@ -18,20 +18,26 @@ function mountNavigation(){
     const icon=el('span','','module-icon'),image=el('img');image.src=`iconos/${area.icon}.svg?v=71`;image.alt='';icon.append(image);
     link.append(icon,el('span',area.name,'minecad-nav-label'));nav.append(link);
   }
-  const bottom=el('div','','minecad-nav-bottom'),overview=el('a','Vista general','minecad-nav-overview');overview.href='mapa-areas.html';overview.title='Vista general de áreas';
-  const collapse=el('button','','minecad-nav-collapse');collapse.type='button';collapse.setAttribute('aria-controls',sidebar.id);
-  const glyph=el('span','‹','minecad-nav-chevron');glyph.setAttribute('aria-hidden','true');collapse.append(glyph,el('span','Contraer menú','minecad-nav-label'));
-  bottom.append(overview,collapse);sidebar.append(brand,nav,bottom);
+  const bottom=el('div','','minecad-nav-bottom'),overview=el('a','','minecad-nav-overview');overview.href='mapa-areas.html';overview.setAttribute('aria-label','Vista general');
+  const overviewIcon=el('span','▦','minecad-overview-icon');overviewIcon.setAttribute('aria-hidden','true');overview.append(overviewIcon,el('span','Vista general','minecad-nav-label'));
+  bottom.append(overview);sidebar.append(brand,nav,bottom);
   const toggle=el('button','☰','minecad-mobile-menu');toggle.type='button';toggle.setAttribute('aria-label','Abrir menú de áreas');toggle.setAttribute('aria-controls',sidebar.id);toggle.setAttribute('aria-expanded','false');
   const overlay=el('button','','minecad-nav-overlay');overlay.type='button';overlay.tabIndex=-1;overlay.setAttribute('aria-label','Cerrar menú de áreas');overlay.hidden=true;
   document.body.prepend(sidebar,toggle,overlay);
   const mobile=matchMedia('(max-width:700px)');let opened=false;const inertStates=new Map();
-  function setCollapsed(value,save=false){
-    document.body.classList.toggle('minecad-nav-collapsed',value);collapse.setAttribute('aria-expanded',String(!value));collapse.setAttribute('aria-label',value?'Expandir menú lateral':'Contraer menú lateral');collapse.title=value?'Expandir menú lateral':'Contraer menú lateral';glyph.textContent=value?'›':'‹';
-    if(save)try{localStorage.setItem('minecad.navigation.collapsed',String(value));}catch{}
-    requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+  const tooltip=el('span','','minecad-nav-tooltip');tooltip.id='minecadNavTooltip';tooltip.setAttribute('role','tooltip');tooltip.hidden=true;document.body.append(tooltip);
+  let tooltipTarget;
+  const hideTooltip=()=>{tooltip.hidden=true;tooltipTarget?.removeAttribute('aria-describedby');tooltipTarget=null;};
+  for(const link of [brand,...nav.querySelectorAll('a'),overview]){
+    link.removeAttribute('title');
+    const show=()=>{
+      if(mobile.matches)return;hideTooltip();tooltipTarget=link;tooltip.textContent=link.getAttribute('aria-label');tooltip.hidden=false;
+      const rect=link.getBoundingClientRect();tooltip.style.left=`${sidebar.getBoundingClientRect().right+8}px`;tooltip.style.top=`${Math.max(8,Math.min(innerHeight-tooltip.offsetHeight-8,rect.top+(rect.height-tooltip.offsetHeight)/2))}px`;link.setAttribute('aria-describedby',tooltip.id);
+    };
+    link.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')show();});link.addEventListener('pointerleave',hideTooltip);
+    link.addEventListener('focus',()=>{if(link.matches(':focus-visible'))show();});link.addEventListener('blur',hideTooltip);link.addEventListener('click',hideTooltip);
   }
-  let collapsed=false;try{collapsed=localStorage.getItem('minecad.navigation.collapsed')==='true';}catch{}setCollapsed(collapsed);
+  nav.addEventListener('scroll',hideTooltip);window.addEventListener('resize',hideTooltip);
   function setOpen(value,restoreFocus=false){
     opened=value&&mobile.matches;document.body.classList.toggle('minecad-nav-open',opened);overlay.hidden=!opened;toggle.setAttribute('aria-expanded',String(opened));toggle.setAttribute('aria-label',opened?'Cerrar menú de áreas':'Abrir menú de áreas');toggle.textContent=opened?'×':'☰';
     if(opened){
@@ -40,7 +46,6 @@ function mountNavigation(){
     }else{for(const [node,inert] of inertStates)node.inert=inert;inertStates.clear();if(restoreFocus)toggle.focus();}
     sidebar.inert=mobile.matches&&!opened;
   }
-  collapse.addEventListener('click',()=>setCollapsed(!document.body.classList.contains('minecad-nav-collapsed'),true));
   toggle.addEventListener('click',()=>setOpen(!opened,!opened?false:true));overlay.addEventListener('click',()=>setOpen(false,true));
   sidebar.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false);});
   document.addEventListener('keydown',event=>{
@@ -56,6 +61,6 @@ function mountNavigation(){
   // Keep the optional circular view within the same navigation, including the two tools.
   for(const area of navigationAreas.filter(a=>a.url))document.querySelectorAll(`.module-node[href="${area.url}"]`).forEach(link=>{link.href=area.href;});
   void animateHomeIcons('.minecad-nav-link');
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js?v=73').catch(error=>console.warn('Actualización de MineCAD:',error));
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js?v=74').catch(error=>console.warn('Actualización de MineCAD:',error));
 }
 mountNavigation();

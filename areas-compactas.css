@@ -1,0 +1,46 @@
+/* Shared density for working areas; the executive dashboard keeps its own scale. */
+.minecad-area-page { font-size:12px; line-height:1.45; }
+.minecad-area-page>.topbar { min-height:52px; padding:8px 18px; gap:12px; }
+.minecad-area-page>.topbar h1 { font-size:17px; line-height:1.2; }
+.minecad-area-page>.topbar .eyebrow { font-size:8px; letter-spacing:.08em; margin:0 0 3px; }
+.minecad-area-page main { width:calc(100% - 28px); max-width:none; margin:16px auto 28px; }
+.minecad-area-page .area-intro { gap:10px; margin-bottom:14px; }
+.minecad-area-page .area-intro>.module-icon { display:none; }
+.minecad-area-page .area-intro p { font-size:12px; line-height:1.45; }
+.minecad-area-page .badge { font-size:9px; padding:3px 7px; margin-bottom:5px; }
+.minecad-area-page .source-status { padding:12px; gap:12px; border-radius:9px; }
+.minecad-area-page .source-status p { font-size:11px; margin-top:3px; line-height:1.45; }
+.minecad-area-page .section-heading { gap:6px 12px; margin:20px 0 10px; }
+.minecad-area-page .section-heading h2,.minecad-area-page .equipment-times h2 { font-size:15px; }
+.minecad-area-page .section-heading span { font-size:10px; }
+.minecad-area-page .metrics-grid,.minecad-area-page .process-grid,.minecad-area-page .catalog-grid { gap:10px; }
+.minecad-area-page .metric-card,.minecad-area-page .process-card,.minecad-area-page .catalog-card { padding:13px; border-radius:9px; }
+.minecad-area-page .metric-card span { font-size:11px; }.minecad-area-page .metric-card strong { font-size:21px; margin-top:6px; }
+.minecad-area-page .process-card h3,.minecad-area-page .catalog-card h3 { font-size:13px; margin-bottom:6px; }
+.minecad-area-page .process-card p,.minecad-area-page .catalog-card p { font-size:12px; line-height:1.45; }
+.minecad-area-page .process-card small { margin-top:9px; font-size:10px; }.minecad-area-page .catalog-card span { margin-top:9px; font-size:11px; }
+.minecad-area-page main button,.minecad-area-page .equipment-dialog button { font-size:12px; padding:7px 11px; }
+.minecad-area-page .maintenance-board>.section-heading { margin-top:0; }
+.minecad-area-page .fleet-columns { gap:10px; }.minecad-area-page .fleet-column { border-radius:10px; padding:9px; min-height:110px; }
+.minecad-area-page .fleet-column-heading { margin:3px 3px 9px; }.minecad-area-page .fleet-column-heading h3 { font-size:13px; }
+.minecad-area-page .fleet-legend { margin:9px 0; gap:8px 14px; }.minecad-area-page .fleet-source-note { font-size:10px; margin:8px 0 12px; line-height:1.45; }
+.minecad-area-page .equipment-card { gap:8px; padding:10px; margin-top:8px; border-radius:9px; }
+.minecad-area-page .equipment-card>img { width:35px; height:35px; }.minecad-area-page .equipment-card-copy { gap:5px; }
+.minecad-area-page .equipment-card-copy>strong { font-size:12px; }.minecad-area-page .equipment-card-copy>small { font-size:10px; }
+.minecad-area-page .equipment-status,.minecad-area-page .equipment-reason,.minecad-area-page .fleet-empty { font-size:11px; }
+.minecad-area-page .equipment-times h2 { margin:4px 0 10px; }.minecad-area-page .equipment-times>.eyebrow { display:none; }
+.minecad-area-page .equipment-times-legend { margin:10px 0; gap:7px 10px; font-size:10px; }.minecad-area-page .equipment-times-order { margin:8px 0; font-size:10px; }
+.minecad-area-page .equipment-time-group h3 { font-size:13px; margin-bottom:8px; padding-bottom:5px; }.minecad-area-page .equipment-times-chart { gap:16px; }
+.minecad-area-page .equipment-dialog-header { padding:12px 16px; }.minecad-area-page .equipment-dialog-header h2 { font-size:17px; }
+.minecad-area-page .equipment-dialog-content { padding:16px; }.minecad-area-page .equipment-dialog-content section { margin-top:20px; }.minecad-area-page .equipment-dialog-content h3 { font-size:14px; }
+.minecad-area-page .equipment-overview>img { width:52px; height:52px; }.minecad-area-page .equipment-overview p { font-size:12px; }
+.minecad-area-page .hourmeter { padding:12px; }.minecad-area-page .hourmeter strong,.minecad-area-page .history-summary strong { font-size:18px; }
+.minecad-area-page .history-summary>div { padding:10px; }.minecad-area-page .calendar-day { font-size:12px; padding:10px 4px; }
+.minecad-area-page .calendar-controls h3 { font-size:13px; }.minecad-area-page .maintenance-form { padding:12px; gap:12px; }
+.minecad-area-page .maintenance-form input,.minecad-area-page .maintenance-form select,.minecad-area-page .maintenance-form textarea { padding:8px; }
+.minecad-area-page .security-area { margin:14px 0; }.minecad-area-page .security-area .security-panel { padding:16px; }
+.minecad-area-page .security-area .section-title h2 { font-size:15px; }.minecad-area-page .security-area .data-note,.minecad-area-page .security-area .scope-tag { font-size:11px; }
+.minecad-area-page .security-area .safety-days strong,.minecad-area-page .security-area .safety-indices strong { font-size:19px; }
+.minecad-area-page .catalog-nav { margin-bottom:14px; gap:8px; }.minecad-area-page .catalog-nav a { font-size:12px; padding:8px 12px; }
+.minecad-area-page .catalog-tools { margin:16px 0 10px; }.minecad-area-page .catalog-tools input { padding:8px; }.minecad-area-page th,.minecad-area-page td { padding:10px; font-size:12px; }
+@media(max-width:700px){.minecad-area-page>.topbar{align-items:flex-start;flex-direction:row}.minecad-area-page>.topbar h1{font-size:16px}.minecad-area-page main{margin-top:12px}}
