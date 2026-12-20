@@ -1,10 +1,10 @@
-const CACHE_NAME = "minecad-control-shell-v74-interfaz-compacta";
+const CACHE_NAME = "minecad-control-shell-v75-planeacion-sin-duplicados";
 
 const APP_SHELL = [
+  "./navegacion.mjs?v=75",
   "./navegacion.mjs?v=74",
   "./navegacion.css?v=74",
-  "./modulo.mjs?v=74",
-  "./modulo-integrado.css?v=74",
+  "./modulo.mjs?v=75",
   "./areas-compactas.css?v=74",
   "./dashboard.js?v=navegacion-73",
   "./operation-dashboard.mjs?v=navegacion-73",
