@@ -11,6 +11,7 @@
   <link rel="manifest" href="manifest.json?v=5" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <title>MineCAD | Operación Mina</title>
+  <link rel="stylesheet" href="inicio-iconos.css?v=71" />
   <style>
     :root {
       --bg: #edf3f8;
@@ -99,26 +100,26 @@
     <nav class="hub-menu" aria-label="Módulos de Operación Mina"><div class="orbit-stage">
       <div class="orbit-track" aria-hidden="true"></div>
       <div class="orbit-ring"><div class="brand-core"><img src="logo-minecad.png" alt="Logotipo MineCAD" /><strong>MineCAD</strong></div></div>
-      <a class="module-node" href="dashboard.html"><span class="module-icon"><img src="iconos/dashboard.svg" alt="" /></span><span class="module-copy"><h3>Dashboard Gerencia</h3></span></a>
-<a class="module-node" href="dashboard.html?vista=operacion"><span class="module-icon"><img src="iconos/operacion-mina.svg" alt="" /></span><span class="module-copy"><h3>Operación mina</h3><small>Visor y cumplimiento del plan</small></span></a>
-<a class="module-node" href="https://minecad-apps.github.io/planeador-produccion-mina/"><span class="module-icon"><img src="iconos/planeacion-gantt.svg" alt="" /></span><span class="module-copy"><h3>Planeación de producción y escenarios</h3></span></a>
-<a class="module-node" href="https://minecad-apps.github.io/Underground/"><span class="module-icon"><img src="iconos/visualizador-3d.svg" alt="" /></span><span class="module-copy"><h3>Visualizador 3D</h3></span></a>
-<a class="module-node" href="area.html?area=mantenimiento"><span class="module-icon"><img src="iconos/mantenimiento.svg" alt="" /></span><span class="module-copy"><h3>Mantenimiento</h3><small>Equipos y servicios</small></span></a>
-<a class="module-node" href="area.html?area=laboratorio"><span class="module-icon"><img src="iconos/laboratorio.svg" alt="" /></span><span class="module-copy"><h3>Laboratorio</h3><small>Próximamente</small></span></a>
-<a class="module-node" href="area.html?area=planta"><span class="module-icon"><img src="iconos/planta.svg" alt="" /></span><span class="module-copy"><h3>Planta</h3><small>Próximamente</small></span></a>
-<a class="module-node" href="area.html?area=seguridad-medio-ambiente&v=63"><span class="module-icon"><img src="iconos/seguridad-medio-ambiente.svg" alt="" /></span><span class="module-copy"><h3>Seguridad y medio ambiente</h3><small>Calendario e indicadores</small></span></a>
-<a class="module-node" href="area.html?area=personal"><span class="module-icon"><img src="iconos/personal.svg" alt="" /></span><span class="module-copy"><h3>Personal</h3><small>Próximamente</small></span></a>
-<a class="module-node" href="area.html?area=almacen-compras"><span class="module-icon"><img src="iconos/almacen-compras.svg" alt="" /></span><span class="module-copy"><h3>Almacén/Compras</h3><small>Próximamente</small></span></a>
+      <a class="module-node" href="dashboard.html"><span class="module-icon"><img src="iconos/dashboard.svg?v=71" alt="" /></span><span class="module-copy"><h3>Dashboard Gerencia</h3></span></a>
+<a class="module-node" href="dashboard.html?vista=operacion"><span class="module-icon"><img src="iconos/operacion-mina.svg?v=71" alt="" /></span><span class="module-copy"><h3>Operación mina</h3><small>Visor y cumplimiento del plan</small></span></a>
+<a class="module-node" href="https://minecad-apps.github.io/planeador-produccion-mina/"><span class="module-icon"><img src="iconos/planeacion-gantt.svg?v=71" alt="" /></span><span class="module-copy"><h3>Planeación de producción y escenarios</h3></span></a>
+<a class="module-node" href="https://minecad-apps.github.io/Underground/"><span class="module-icon"><img src="iconos/visualizador-3d.svg?v=71" alt="" /></span><span class="module-copy"><h3>Visualizador 3D</h3></span></a>
+<a class="module-node" href="area.html?area=mantenimiento"><span class="module-icon"><img src="iconos/mantenimiento.svg?v=71" alt="" /></span><span class="module-copy"><h3>Mantenimiento</h3><small>Equipos y servicios</small></span></a>
+<a class="module-node" href="area.html?area=laboratorio"><span class="module-icon"><img src="iconos/laboratorio.svg?v=71" alt="" /></span><span class="module-copy"><h3>Laboratorio</h3><small>Próximamente</small></span></a>
+<a class="module-node" href="area.html?area=planta"><span class="module-icon"><img src="iconos/planta.svg?v=71" alt="" /></span><span class="module-copy"><h3>Planta</h3><small>Próximamente</small></span></a>
+<a class="module-node" href="area.html?area=seguridad-medio-ambiente&v=63"><span class="module-icon"><img src="iconos/seguridad-medio-ambiente.svg?v=71" alt="" /></span><span class="module-copy"><h3>Seguridad y medio ambiente</h3><small>Calendario e indicadores</small></span></a>
+<a class="module-node" href="area.html?area=personal"><span class="module-icon"><img src="iconos/personal.svg?v=71" alt="" /></span><span class="module-copy"><h3>Personal</h3><small>Próximamente</small></span></a>
+<a class="module-node" href="area.html?area=almacen-compras"><span class="module-icon"><img src="iconos/almacen-compras.svg?v=71" alt="" /></span><span class="module-copy"><h3>Almacén/Compras</h3><small>Próximamente</small></span></a>
     </div></nav>
   </main>
-  <script type="module" src="inicio.mjs"></script>
+  <script type="module" src="inicio.mjs?v=71"></script>
   <script src="catalogos-loader.js?v=61"></script>
   <script>
     window.MinecadCatalogs.ready.catch(error => console.warn("Catálogos:", error));
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker
-          .register("service-worker.js?v=70")
+          .register("service-worker.js?v=71")
           .catch(error => console.error("Service Worker:", error));
       });
     }

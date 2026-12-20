@@ -1,3 +1,4 @@
+import {animateHomeIcons} from './inicio-iconos.mjs?v=71';
 const hub = document.querySelector('.hub-menu');
 const stage = hub.querySelector('.orbit-stage');
 
@@ -41,3 +42,4 @@ new MutationObserver(records => {
   if (records.some(r => [...r.addedNodes, ...r.removedNodes].some(n => n.nodeType === 1 && n.matches('.module-node')))) layoutOrbit();
 }).observe(stage, {childList:true});
 layoutOrbit();
+void animateHomeIcons();

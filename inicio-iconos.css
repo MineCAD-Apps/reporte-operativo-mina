@@ -1,0 +1,38 @@
+.module-icon .home-animated-icon { width:36px; height:36px; display:block; overflow:visible; }
+.home-animated-icon [data-motion] { transform-box:view-box; transform-origin:32px 32px; }
+.home-animated-icon [data-motion="drop-box"],.home-animated-icon [data-motion="lab-drop"] { opacity:0; }
+.home-animated-icon [data-motion="check"] { stroke-dasharray:30; stroke-dashoffset:0; }
+.icon-animating [data-motion="bar-one"] { transform-origin:17px 43px; animation:home-bar-one .72s ease-in-out 1; }
+.icon-animating [data-motion="bar-two"] { transform-origin:31px 43px; animation:home-bar-two .72s ease-in-out 1; }
+.icon-animating [data-motion="bar-three"] { transform-origin:45px 43px; animation:home-bar-one .72s ease-in-out 1 reverse; }
+.icon-animating [data-motion="gantt-one"] { animation:home-gantt .72s ease-in-out 1; }
+.icon-animating [data-motion="gantt-two"] { animation:home-gantt .72s .04s ease-in-out 1; }
+.icon-animating [data-motion="gantt-three"] { animation:home-gantt .72s .08s ease-in-out 1; }
+.icon-animating [data-motion="bucket"] { transform-origin:42px 37px; animation:home-bucket .72s ease-in-out 1; }
+.icon-animating [data-motion="perica"] { animation:home-tool .72s ease-in-out 1; }
+.icon-animating [data-motion="steelson"] { animation:home-tool-back .72s ease-in-out 1; }
+.icon-animating [data-motion="flask"] { transform-origin:38px 37px; animation:home-pour .72s ease-in-out 1; }
+.icon-animating [data-motion="lab-drop"] { animation:home-droplet .72s ease-in-out 1; }
+.icon-animating [data-motion="mill"] { transform-origin:13px 34px; animation:home-mill .72s ease-in-out 1; }
+.icon-animating [data-motion="bubbles"] { animation:home-bubbles .72s ease-out 1; }
+.icon-animating [data-motion="leaf"] { transform-origin:36px 37px; animation:home-tool .72s ease-in-out 1; }
+.icon-animating [data-motion="check"] { animation:home-check .72s ease-in-out 1; }
+.icon-animating [data-motion="person-left"] { animation:home-team .72s ease-in-out 1; }
+.icon-animating [data-motion="person-right"] { animation:home-team-back .72s ease-in-out 1; }
+.icon-animating [data-motion="drop-box"] { animation:home-box .78s cubic-bezier(.4,0,.6,1) 1; }
+@keyframes home-bar-one { 0%,100%{transform:scaleY(1)} 45%{transform:scaleY(.55)} }
+@keyframes home-bar-two { 0%,100%{transform:scaleY(1)} 45%{transform:scaleY(1.6)} }
+@keyframes home-gantt { 0%,100%{transform:translateX(0)} 45%,65%{transform:translateX(4px)} }
+@keyframes home-bucket { 0%,100%{transform:rotate(0)} 45%,65%{transform:rotate(-13deg)} }
+@keyframes home-tool { 0%,100%{transform:rotate(0)} 45%{transform:rotate(9deg)} }
+@keyframes home-tool-back { 0%,100%{transform:rotate(0)} 45%{transform:rotate(-9deg)} }
+@keyframes home-pour { 0%,100%{transform:rotate(0)} 35%,60%{transform:rotate(35deg)} }
+@keyframes home-droplet { 0%,35%{opacity:0;transform:translateY(-5px)} 50%,70%{opacity:1} 90%,100%{opacity:0;transform:translateY(10px)} }
+@keyframes home-mill { from{transform:rotate(0)} to{transform:rotate(180deg)} }
+@keyframes home-bubbles { 0%,100%{opacity:1;transform:translateY(0)} 55%{opacity:.35;transform:translateY(-6px)} }
+@keyframes home-check { 0%{stroke-dashoffset:30} 65%,100%{stroke-dashoffset:0} }
+@keyframes home-team { 0%,100%{transform:translateX(0)} 45%,65%{transform:translateX(3px)} }
+@keyframes home-team-back { 0%,100%{transform:translateX(0)} 45%,65%{transform:translateX(-3px)} }
+@keyframes home-box { 0%{opacity:0;transform:translateY(-20px)} 15%{opacity:1} 70%,88%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(0)} }
+@media(max-width:699px){.module-icon .home-animated-icon{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){.icon-animating [data-motion]{animation:none!important}}

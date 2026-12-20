@@ -1,7 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#3375C2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M32 6 52 17.5v23L32 52 12 40.5v-23L32 6Z"/>
-  <path d="m12 17.5 20 12 20-12M32 29.5V52"/>
-  <path d="M22 23.5 42 12M22 47V24" opacity=".55"/>
-  <path d="M7 47c4 7 13 11 25 11 10 0 19-3 24-9"/>
-  <path d="m51 49 5 .2-.5 5"/>
+<g data-motion="cube"><line x1="10.79" y1="15.00" x2="32.00" y2="24.90"/><line x1="10.79" y1="15.00" x2="10.79" y2="43.00"/><line x1="10.79" y1="15.00" x2="32.00" y2="5.10" stroke-opacity=".5"/><line x1="32.00" y1="24.90" x2="32.00" y2="52.90"/><line x1="32.00" y1="24.90" x2="53.21" y2="15.00" stroke-opacity=".5"/><line x1="10.79" y1="43.00" x2="32.00" y2="52.90"/><line x1="10.79" y1="43.00" x2="32.00" y2="33.10" stroke-opacity=".5"/><line x1="32.00" y1="52.90" x2="53.21" y2="43.00" stroke-opacity=".5"/><line x1="32.00" y1="5.10" x2="53.21" y2="15.00"/><line x1="32.00" y1="5.10" x2="32.00" y2="33.10"/><line x1="53.21" y1="15.00" x2="53.21" y2="43.00"/><line x1="32.00" y1="33.10" x2="53.21" y2="43.00"/></g><path d="M7 49c6 8 34 13 49-1m-5 0h5v5"/>
 </svg>

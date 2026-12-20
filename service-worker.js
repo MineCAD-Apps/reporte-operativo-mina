@@ -1,6 +1,9 @@
-const CACHE_NAME = "minecad-control-shell-v70-graficas-compactas";
+const CACHE_NAME = "minecad-control-shell-v71-iconos-animados";
 
 const APP_SHELL = [
+  "./inicio.mjs?v=71",
+  "./inicio-iconos.mjs?v=71",
+  "./inicio-iconos.css?v=71",
   "./areas.mjs?v=mantenimiento-70",
   "./mantenimiento.mjs?v=70",
   "./mantenimiento.css?v=70",
