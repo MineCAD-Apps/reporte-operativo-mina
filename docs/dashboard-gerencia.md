@@ -5,12 +5,12 @@ El tablero ejecutivo usa el ancho principal para comparar las dos minas. Se cons
 ## Presentación
 
 - Tipografía compacta: etiquetas y notas de 8–10 px; cifras de 14–17 px. La jerarquía depende de alineación, agrupación y contraste, sin encabezados grandes.
-- Resumen consolidado de embarques, metros, proyección de cierre y cumplimiento de embarques, con íconos y barras compactas de composición/comparación. Los embarques solo se consolidan cuando ambas minas comparten corte real; no se promedian porcentajes.
+- El tablero comienza con los resultados individuales de Santa María y Unificación / Hallazgo; se retiró el resumen combinado para evitar duplicar indicadores.
 - Brechas y cumplimiento junto a las metas. Se muestran el corte solicitado y el corte real; los pendientes de captura y las referencias se agrupan al final, después de resultados, insumos, seguridad y personal.
 - Gráficas de embarques con escala vertical común, nombres al final de las líneas y tendencia punteada hasta el último día del mes. Se añaden barras horizontales para meta mensual, real al corte y cierre proyectado; las tablas de producción comparan plan y real con barras en la misma escala por fila.
 - Comparación de insumos en cuatro filas, con fuente/prorrateo al lado de cada valor. Los respaldos, selección de fuentes y validación de cierres permanecen en un detalle por mina. Se conserva la confirmación explícita antes de generar un reporte mensual.
 - Seguridad y personal se presentan debajo del resultado de las minas. Gerencia conserva calendario y días por tipo; los índices de seguridad siguen en su propia área.
-- En móvil hay Resumen, Santa María y Unificación. El resumen compara ambas minas sin recorrer un panel completo para llegar al siguiente. El calendario inicia plegado y mantiene visibles los contadores.
+- En móvil se abre directamente Santa María, con un selector para cambiar a Unificación. El calendario inicia plegado y mantiene visibles los contadores.
 - Las gráficas de detalles se construyen al abrirlos. Chart.js 4.6.3 se sirve localmente con su licencia MIT para evitar depender del CDN al abrir el tablero.
 
 ## Criterios y límites de información

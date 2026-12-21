@@ -1,16 +1,16 @@
-const CACHE_NAME = "minecad-control-shell-v81-gerencia-tendencia";
+const CACHE_NAME = "minecad-control-shell-v82-gerencia-por-mina";
 
 const APP_SHELL = [
   "./gerencia-plans.mjs?v=79",
   "./data/gerencia-planes-r5.json",
-  "./dashboard.js?v=gerencia-81",
-  "./gerencia.css?v=81",
-  "./gerencia-view.mjs?v=81",
+  "./dashboard.js?v=gerencia-82",
+  "./gerencia.css?v=82",
+  "./gerencia-view.mjs?v=82",
   "./gerencia-model.mjs?v=81",
   "./gerencia-chart.mjs?v=81",
   "./insumos-panel.mjs?v=78",
   "./vendor/chart.umd.min.js?v=4.6.3",
-  "./navegacion.mjs?v=81",
+  "./navegacion.mjs?v=82",
   "./navegacion.mjs?v=75",
   "./navegacion.mjs?v=74",
   "./navegacion.css?v=74",

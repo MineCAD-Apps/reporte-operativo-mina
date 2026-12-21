@@ -99,7 +99,7 @@ const server=http.createServer((req,res)=>{
   await page.goto(base+'dashboard.html');
   await page.waitForFunction(()=>document.getElementById('statusText').dataset.loadState==='ready');
   assert.equal(await page.getByRole('heading',{name:'Dashboard Gerencia',exact:true}).count(),1);
-  assert(await page.locator('#executiveSummary').isVisible());assert.equal(await page.locator('iframe').count(),0);
+  assert(await page.locator('[data-mine="santa-maria"]').isVisible());assert.equal(await page.locator('#executiveSummary').count(),0);assert.equal(await page.locator('iframe').count(),0);
   assert.deepEqual(errors,[]);
   console.log('PASS: sin Stope-mate ni hueco en Unificación, inventario fechado y detalle de artificios/cajas abiertas, Stope-mate de Santa María, visor/tabla y móvil.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}
