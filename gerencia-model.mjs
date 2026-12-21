@@ -6,7 +6,7 @@ export function reportCoverage(days,start,cutoff){
  const valid=Array.from(new Set((days||[]).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=start&&d<=cutoff))).sort(),last=valid.at(-1)||null,expected=cutoff<start?0:distance(start,cutoff)+1;
  return {last,count:valid.length,expected,missing:Math.max(0,expected-valid.length),lag:last?Math.max(0,distance(last,cutoff)):expected,complete:expected>0&&valid.length===expected};
 }
-export function executiveMine({mine,period,plan,stock,days=[],shipments=[],production=[],productionMeta={},equipment=[],movements=[],catalogs=[],today}){
+export function executiveMine({mine,period,plan,stock,days=[],shipments=[],production=[],productionMeta={},equipment=[],movements=[],catalogs=[],today,gantt}){
  const {month,monthStart,monthEnd,cutoff}=period,coverage=reportCoverage(days,monthStart,cutoff),monthDays=Number(monthEnd.slice(-2)),elapsed=cutoff>=monthStart?Number(cutoff.slice(-2)):0;
  const inMonth=rows=>rows.filter(r=>r.fecha>=monthStart&&r.fecha<=cutoff),actualShipments=coverage.last?inMonth(shipments).filter(r=>r.fecha<=coverage.last):[];
  const shipped=total(actualShipments,'tonelaje'),target=numeric(plan?.tonPlantaPlan),metaLinear=numeric(plan?.metrosLinealesPlan),metaTumble=numeric(plan?.tonTumbePlan);
@@ -22,7 +22,7 @@ export function executiveMine({mine,period,plan,stock,days=[],shipments=[],produ
  const hours=total(equipment,'horasOperadas'),moved=total(movements,'tonelajeEstimado'),productivity=hours>0&&moved>0?moved/hours:null;
  const availability=equipment.length?equipment.filter(r=>String(r.estadoTecnico||r.estado).trim().toUpperCase()==='DISPONIBLE').length/equipment.length*100:null;
  const stockValue=numeric(stock?.stockPatioTon),stockAge=stock?.fecha&&stock.fecha<=cutoff?distance(stock.fecha,cutoff):null;
- return {key:mine.key,name:mine.name,period,coverage,shipped,target,planned,forecast,linear,tumble,linearPlan:metaLinear===null?null:metaLinear*elapsed/monthDays,tumblePlan:metaTumble===null?null:metaTumble*elapsed/monthDays,productionState:state,measured,official,provisional,pending,availability,hours,moved,productivity,stock:stockValue,stockDate:stock?.fecha||null,stockAge,oldStock:!!stock?.fecha&&stock.fecha<monthStart,stale:false};
+ return {key:mine.key,name:mine.name,period,coverage,shipped,target,planned,forecast,linear,tumble,linearPlan:gantt?(gantt.available?gantt.linear:null):metaLinear===null?null:metaLinear*elapsed/monthDays,tumblePlan:gantt?(gantt.available?gantt.tumble:null):metaTumble===null?null:metaTumble*elapsed/monthDays,gantt,productionState:state,measured,official,provisional,pending,availability,hours,moved,productivity,stock:stockValue,stockDate:stock?.fecha||null,stockAge,oldStock:!!stock?.fecha&&stock.fecha<monthStart,stale:false};
 }
 export function combineMines(models){
  const list=[...models],valid=list.length===2&&list.every(m=>m&&!m.stale),sameCut=valid&&list.every(m=>m.coverage.last&&m.coverage.last===list[0].coverage.last),sum=key=>valid&&list.every(m=>m[key]!==null)?list.reduce((n,m)=>n+m[key],0):null;
@@ -33,6 +33,7 @@ export function mineAlerts(m){if(!m||m.stale)return [{kind:'data',text:(m?.name|
  if(!m.measured)out.push({kind:'data',text:`${m.name}: producción ${m.productionState.toLowerCase()}${m.pending?' · '+m.pending+' periodos pendientes':''}.`});
  if(m.oldStock)out.push({kind:'data',text:`${m.name}: stock anterior al mes · medición ${m.stockDate}.`});
  if(m.target===null)out.push({kind:'data',text:`${m.name}: sin meta mensual publicada.`});
+ if(m.gantt&&!m.gantt.available)out.push({kind:'data',text:`${m.name}: ${m.gantt.reason}`});
  if(m.measured&&m.coverage.complete&&m.linear!==null&&m.linearPlan>m.linear)out.push({kind:'performance',text:`${m.name}: faltan ${(m.linearPlan-m.linear).toLocaleString('es-MX',{maximumFractionDigits:1})} m frente a la meta lineal.`});
  return out;
 }

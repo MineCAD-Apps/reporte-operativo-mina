@@ -1,6 +1,7 @@
 import {executiveLines} from './gerencia-chart.mjs?v=78';
-import {ExecutiveDashboard} from './gerencia-view.mjs?v=78';
-import {executiveMine,reportCoverage} from './gerencia-model.mjs?v=78';
+import {ExecutiveDashboard} from './gerencia-view.mjs?v=79';
+import {executiveMine,reportCoverage} from './gerencia-model.mjs?v=79';
+import {loadLinkedPlans,planAtCut} from './gerencia-plans.mjs?v=79';
 import {renderSafety as renderSafetyPanel} from './seguridad-view.mjs';
 import {monthPeriod} from './insumos-kpi.mjs?v=58';
 import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=78';
@@ -109,9 +110,10 @@ async function load() {
   const period=dashboardPeriod(from,to,iso(new Date())),queries=dashboardQueries(period);
   const stale=(root,message)=>{root.classList.add('is-stale');root.querySelector('[data-field="mineStatus"]').textContent=message;};
   try{
-    const response=await dashboardClient.call('loadOperationalQueries',queries);
+    const [response,linked]=await Promise.all([dashboardClient.call('loadOperationalQueries',queries),loadLinkedPlans().then(data=>({data})).catch(error=>({error:error.message}))]);
     document.getElementById('snapshotInfo').textContent='Base publicada: '+new Date(dashboardClient.snapshot.generatedAt).toLocaleString('es-MX',{timeZone:'America/Mexico_City'})+' · Últimos partes: '+Object.entries(dashboardClient.snapshot.dataThrough).map(([mine,date])=>mine+': '+(date||'sin fecha')).join(' · ');
     const {results,errors}=dashboardResults(queries,response),messages=[],executiveModels=new Map(DASHBOARD_MINES.map(m=>[m.key,{...m,stale:true}]));
+    if(linked.error)messages.push('Metas Gantt: '+linked.error);
     const archiveResult=await loadWeeklyArchive();
     for(const [id,render] of [['safety',renderSafety],['people',renderPersonal]]){
       if(errors.has(id))messages.push((id==='safety'?'Seguridad':'Personal')+': '+errors.get(id));
@@ -126,17 +128,18 @@ async function load() {
         const raw=key=>results.get(mine.key+':'+key),data=key=>raw(key)?.datos??[];
         renderProduction(data('production'),raw('production'));renderFleet(data('equipment'),data('movements'),data('mp'));renderMp(data('mp'));renderPlant(data('shipments'));renderStope(data('stope'));renderExploration(data('exploration'));
         const hasMonth=period.cutoff>=period.monthStart;
-        renderExecutiveMonth({...period,mine:mine.value,plan:raw('plan')?.datos??null,stock:raw('stock')?.datos??null,days:data('days'),shipments:data('monthShipments'),drilling:data('monthProduction'),drillingMeta:raw('monthProduction')||{},catalogs:results.get('catalogs')?.datos||[],daysOk:hasMonth,shipmentsOk:hasMonth,drillingOk:hasMonth,catalogsOk:true});
+        const gantt=planAtCut(linked.data,mine.key,period);
+        renderExecutiveMonth({...period,gantt,mine:mine.value,plan:raw('plan')?.datos??null,stock:raw('stock')?.datos??null,days:data('days'),shipments:data('monthShipments'),drilling:data('monthProduction'),drillingMeta:raw('monthProduction')||{},catalogs:results.get('catalogs')?.datos||[],daysOk:hasMonth,shipmentsOk:hasMonth,drillingOk:hasMonth,catalogsOk:true});
         renderReportedWorks(data('reported'));
         inputsPanels.get(mine.key).update({mine:mine.value,period:monthPeriod(period.month,to,iso(new Date()),from),inputs:data('inputs'),shipments:data('monthShipments'),drilling:data('monthDrilling'),inputsOk:!errors.has(mine.key+':inputs'),shipmentsOk:hasMonth,drillingOk:!errors.has(mine.key+':monthDrilling'),archiveResult});
-        if(executiveView)executiveModels.set(mine.key,executiveMine({mine,period,plan:raw('plan')?.datos??null,stock:raw('stock')?.datos??null,days:data('days'),shipments:data('monthShipments'),production:data('monthProduction'),productionMeta:raw('monthProduction')||{},equipment:data('equipment'),movements:data('movements'),catalogs:results.get('catalogs')?.datos||[],today:iso(new Date())}));
+        if(executiveView)executiveModels.set(mine.key,executiveMine({mine,period,gantt,plan:raw('plan')?.datos??null,stock:raw('stock')?.datos??null,days:data('days'),shipments:data('monthShipments'),production:data('monthProduction'),productionMeta:raw('monthProduction')||{},equipment:data('equipment'),movements:data('movements'),catalogs:results.get('catalogs')?.datos||[],today:iso(new Date())}));
         operationSnapshots.set(mine.key,{period,stope:data('stope'),stock:raw('stock')?.datos??null,equipment:data('equipment'),movements:data('movements'),catalogs:results.get('catalogs')?.datos||[],chart:structuredClone(charts[$('shipmentChart').id]?.data||chartSpecs.get($('shipmentChart').id).data),values:Object.fromEntries(['monthPlantActual','monthPlantPlanned','kpiAvailability','kpiProductivity'].map(id=>[id,$(id).textContent]).concat([['linearPlanned',$('linearPlanChart').cells[1].textContent],['linearReal',$('linearPlanChart').cells[2].textContent],['tumblePlanned',$('tumblePlanChart').cells[1].textContent],['tumbleReal',$('tumblePlanChart').cells[2].textContent]]))});
         $('rangeSourceNote').textContent='Insumos de '+mine.name+': rango Desde/Hasta dentro del mes seleccionado.';
         $('mineStatus').textContent=from+' a '+to;root.classList.remove('is-stale');updated++;
       }finally{renderRoot=null;}
     }
     $('statusText').textContent=updated===2?(executiveView?'Ambas minas consultadas · revisar cobertura':'Ambas minas actualizadas'):updated+'/2 minas consultadas';$('statusText').dataset.loadState=updated===2?'ready':'partial';
-    executiveView?.update({period,generatedAt:dashboardClient.snapshot.generatedAt,dataThrough:dashboardClient.snapshot.dataThrough,revision:dashboardClient.revision?.slice(0,8)||'corte publicado',safety:results.get('safety')?.datos,people:results.get('people')?.datos},executiveModels);
+    executiveView?.update({period,linkedPlans:linked.data,planError:linked.error,generatedAt:dashboardClient.snapshot.generatedAt,dataThrough:dashboardClient.snapshot.dataThrough,revision:dashboardClient.revision?.slice(0,8)||'corte publicado',safety:results.get('safety')?.datos,people:results.get('people')?.datos},executiveModels);
     if(executiveView){const specs=[...chartSpecs].filter(([key])=>key.endsWith('-shipmentChart')),highest=Math.max(1,...specs.flatMap(([,s])=>s.data.datasets.flatMap(d=>d.data.filter(n=>n!==null))));for(const [key,spec]of specs){spec.options.scales.y.max=Math.ceil(highest/100)*100;if(charts[key]){charts[key].options.scales.y.max=spec.options.scales.y.max;charts[key].update('none');}}}
     if(messages.length){showError(messages.join(' · '));$('dashboardConnection').hidden=false;}
   }catch(error){renderRoot=null;showError(error.message);$('statusText').textContent='Tablero sin actualizar';$('statusText').dataset.loadState='error';executiveView?.invalidate();$('dashboardConnection').hidden=false;for(const root of mineRoots.values())stale(root,'Datos sin actualizar · revisa la conexión');}
@@ -225,7 +228,7 @@ function renderStope(rows) { $('kpiStopeMate').textContent=`${sum(rows,"metrosDi
 function renderExploration(rows) { $('kpiExploration').textContent=`${sum(rows,"metrosBarrenados").toFixed(2)} m`; const map={};rows.forEach(x=>map[x.objetivo||"Sin objetivo"]=(map[x.objetivo||"Sin objetivo"]||0)+n(x.metrosBarrenados));renderSummary("explorationSummary",map," m"); }
 
 
-function renderExecutiveMonth({mine,month,monthStart,monthEnd,cutoff,plan,stock,days,shipments,drilling,drillingMeta,catalogs,daysOk,shipmentsOk,drillingOk,catalogsOk}) {
+function renderExecutiveMonth({mine,month,monthStart,monthEnd,cutoff,plan,stock,days,shipments,drilling,drillingMeta,catalogs,daysOk,shipmentsOk,drillingOk,catalogsOk,gantt}) {
   $('shipmentMonth').textContent=monthLabel(month);
   const totalDays=daysOfMonth(month), actualDays=Array.isArray(days)?days.filter(d=>d>=monthStart&&d<=cutoff).sort():[];
   const last=actualDays.at(-1), lastDay=last?Number(last.slice(-2)):0;
@@ -270,11 +273,13 @@ function renderExecutiveMonth({mine,month,monthStart,monthEnd,cutoff,plan,stock,
   const densityRow=materialRows.find(x=>normalized(x.mina)===normalized(mine))||materialRows.find(x=>normalized(x.mina)==="TODAS");
   const density=densityRow?n(densityRow.valor):null;
   const tumble=drillingOk&&density!==null?(drilling||[]).filter(x=>x.fecha>=monthStart&&x.fecha<=cutoff&&normalized(x.tipoTrabajo)==="TUMBE"&&normalized(x.material)==="MINERAL").reduce((sum,row)=>sum+n(row.m3)*density,0):null;
-  renderPlanRow("linearPlanChart","Metros lineales",plan?Number(plan.metrosLinealesPlan)*planFraction:null,linear,"m");
-  renderPlanRow("tumblePlanChart","Tumbe mineral",plan?Number(plan.tonTumbePlan)*planFraction:null,tumble,"t");
+  const linearTarget=gantt?.available?gantt.linear:null,tumbleTarget=gantt?.available?gantt.tumble:null;
+  renderPlanRow("linearPlanChart","Metros lineales",linearTarget,linear,"m");
+  renderPlanRow("tumblePlanChart","Tumbe mineral",tumbleTarget,tumble,"t");
   const sourceStatus=drillingOk?topographyStatus(drillingMeta):"No se pudo consultar la medición topográfica.";
-  $('linearPlanNote').textContent=`${plan?"Plan al día: "+formatted(plan.metrosLinealesPlan*planFraction)+" m.":"Sin plan mensual."} ${linear!==null?"Real acumulado: "+formatted(linear)+" m.":"Sin datos de avance."} ${sourceStatus}`;
-  $('tumblePlanNote').textContent=`${plan?"Plan al día: "+formatted(plan.tonTumbePlan*planFraction)+" t.":"Sin plan mensual."} ${tumble!==null?"Estimado: "+formatted(tumble)+" t (solo TUMBE en MINERAL; "+density+" t/m³).":density===null?"No hay densidad activa de MINERAL en CATALOGOS.":"Sin datos de avance."} ${sourceStatus}`;
+  const reference=gantt?.available?`Gantt · ${gantt.plan.name} · revisión ${gantt.plan.revision}.`:(gantt?.reason||'Plan vinculado sin cargar.');
+  $('linearPlanNote').textContent=`${reference} ${linearTarget!==null?'Plan al corte: '+formatted(linearTarget)+' m.':''} ${linear!==null?'Real acumulado: '+formatted(linear)+' m.':'Sin datos de avance.'} ${sourceStatus}`;
+  $('tumblePlanNote').textContent=`${reference} ${tumbleTarget!==null?'Plan al corte: '+formatted(tumbleTarget)+' t.':''} ${tumble!==null?'Estimado: '+formatted(tumble)+' t (solo TUMBE en MINERAL; '+density+' t/m³).':density===null?'No hay densidad activa de MINERAL en CATALOGOS.':'Sin datos de avance.'} ${sourceStatus}`;
   $('kpiStockPatio').textContent=stock?`${formatted(stock.stockPatioTon)} t`:"—";
   $('stockDate').textContent=stock?`Medición de Geología · ${stock.fecha}`:"Sin medición de Geología";
 }
