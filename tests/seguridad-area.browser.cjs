@@ -42,6 +42,6 @@ const days=page=>page.locator('.safety-days strong').allTextContents();
    assert(await page.locator('.security-area').isVisible());
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS: Gerencia con calendario/días, Seguridad con tres índices, fuente compartida, mismos eventos y conteos con advertencia de cobertura en Gerencia, conservación ante fallos y móvil.');
+  console.log('PASS: Gerencia con calendario/días, Seguridad con tres índices, fuente compartida, mismos eventos y conteos con convención de días sin reporte como sin accidentes, conservación ante fallos y móvil.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(error=>{console.error(error);server.close();process.exitCode=1;});

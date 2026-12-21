@@ -1,6 +1,6 @@
-import {executiveLines} from './gerencia-chart.mjs?v=78';
-import {ExecutiveDashboard} from './gerencia-view.mjs?v=80';
-import {executiveMine,reportCoverage} from './gerencia-model.mjs?v=79';
+import {executiveLines} from './gerencia-chart.mjs?v=81';
+import {ExecutiveDashboard} from './gerencia-view.mjs?v=81';
+import {executiveMine,shipmentTrend,numeric} from './gerencia-model.mjs?v=81';
 import {loadLinkedPlans,planAtCut} from './gerencia-plans.mjs?v=79';
 import {renderSafety as renderSafetyPanel} from './seguridad-view.mjs';
 import {monthPeriod} from './insumos-kpi.mjs?v=58';
@@ -138,7 +138,7 @@ async function load() {
         $('mineStatus').textContent=from+' a '+to;root.classList.remove('is-stale');updated++;
       }finally{renderRoot=null;}
     }
-    $('statusText').textContent=updated===2?(executiveView?'Ambas minas consultadas · revisar cobertura':'Ambas minas actualizadas'):updated+'/2 minas consultadas';$('statusText').dataset.loadState=updated===2?'ready':'partial';
+    $('statusText').textContent=updated===2?(executiveView?'Ambas minas consultadas':'Ambas minas actualizadas'):updated+'/2 minas consultadas';$('statusText').dataset.loadState=updated===2?'ready':'partial';
     executiveView?.update({period,linkedPlans:linked.data,planError:linked.error,generatedAt:dashboardClient.snapshot.generatedAt,dataThrough:dashboardClient.snapshot.dataThrough,revision:dashboardClient.revision?.slice(0,8)||'corte publicado',safety:results.get('safety')?.datos,people:results.get('people')?.datos},executiveModels);
     if(executiveView){const specs=[...chartSpecs].filter(([key])=>key.endsWith('-shipmentChart')),highest=Math.max(1,...specs.flatMap(([,s])=>s.data.datasets.flatMap(d=>d.data.filter(n=>n!==null))));for(const [key,spec]of specs){spec.options.scales.y.max=Math.ceil(highest/100)*100;if(charts[key]){charts[key].options.scales.y.max=spec.options.scales.y.max;charts[key].update('none');}}}
     if(messages.length){showError(messages.join(' · '));$('dashboardConnection').hidden=false;}
@@ -244,11 +244,10 @@ function renderExecutiveMonth({mine,month,monthStart,monthEnd,cutoff,plan,stock,
     return daysOk&&shipmentsOk&&i<lastDay&&(!executiveView||shipments.length>0)?running:null;
   });
   const accumulated=lastDay?actual[lastDay-1]:0;
-  const currentMonth=month===iso(new Date()).slice(0,7);
-  const projected=daysOk&&shipmentsOk&&currentMonth&&lastDay>0&&lastDay<totalDays?accumulated/lastDay*totalDays:null;
-  const reliable=reportCoverage(days,monthStart,cutoff).complete;
-  const executiveProjected=executiveView&&(!reliable||!shipments.length)?null:projected;
-  const forecast=labels.map((_,i)=>executiveProjected!==null&&i>=lastDay-1?(i===lastDay-1?accumulated:accumulated/lastDay*(i+1)):null);
+  const validShipments=(shipments||[]).filter(r=>r.fecha>=monthStart&&r.fecha<=last);
+  const trend=shipmentTrend(daysOk&&shipmentsOk&&validShipments.length&&validShipments.every(r=>numeric(r.tonelaje)!==null)?accumulated:null,last,month,monthEnd);
+  const projected=trend.forecast;
+  const forecast=labels.map((_,i)=>projected!==null&&i>=lastDay-1?(i===lastDay-1?accumulated:trend.dailyRate*(i+1)):null);
   $('monthPlantActual').textContent=daysOk&&shipmentsOk&&lastDay?`${formatted(accumulated)} t`:"—";
   $('monthPlantPlanned').textContent=plan?`${formatted(target*planFraction)} t`:"Sin plan";
   $('monthPlantProjected').textContent=projected!==null?`${formatted(projected)} t`:"—";
@@ -266,8 +265,8 @@ function renderExecutiveMonth({mine,month,monthStart,monthEnd,cutoff,plan,stock,
   chart("shipmentChart","line",labels,[
     {label:executiveView?'Meta lineal':'Plan acumulado',data:plan?labels.map((_,i)=>target*(i+1)/totalDays):[],borderColor:colors.blue,backgroundColor:colors.blue,pointRadius:0,borderWidth:2.5,tension:0},
     {label:executiveView?'Real':'Real acumulado',data:actual,borderColor:executiveView?'#327e81':colors.gold,backgroundColor:executiveView?'#327e81':colors.gold,pointRadius:0,pointHoverRadius:5,borderWidth:3,tension:0,spanGaps:false},
-    {label:executiveView?'Estimación':'Proyección',data:forecast,borderColor:"#788899",backgroundColor:"#788899",borderDash:[7,5],pointRadius:0,borderWidth:2,tension:0,spanGaps:false}
-  ],false,{interaction:{intersect:false,mode:"index"},layout:executiveView?{padding:{right:76,top:8,bottom:0}}:{},plugins:{legend:{display:!executiveView},executiveLines:{enabled:!!executiveView,lastDay,cutoff:elapsed},tooltip:{callbacks:{label:context=>`${context.dataset.label}: ${formatted(context.parsed.y)} t`}}},scales:{x:{ticks:{maxTicksLimit:8,maxRotation:0,font:{size:8}},title:{display:!executiveView,text:"Día del mes"}},y:{beginAtZero:true,title:{display:true,text:"Toneladas acumuladas"}}}});
+    {label:'Proyección',data:forecast,borderColor:'#b17935',backgroundColor:'#b17935',borderDash:[5,4],pointRadius:0,borderWidth:2,tension:0,spanGaps:false}
+  ],false,{interaction:{intersect:false,mode:"index"},layout:executiveView?{padding:{right:90,top:8,bottom:0}}:{},plugins:{legend:{display:!executiveView},executiveLines:{enabled:!!executiveView,lastDay,cutoff:elapsed},tooltip:{callbacks:{label:context=>`${context.dataset.label}: ${formatted(context.parsed.y)} t`}}},scales:{x:{ticks:{maxTicksLimit:8,maxRotation:0,font:{size:8}},title:{display:!executiveView,text:"Día del mes"}},y:{beginAtZero:true,title:{display:true,text:"Toneladas acumuladas"}}}});
   const linear=drillingOk?sum((drilling||[]).filter(x=>x.fecha>=monthStart&&x.fecha<=cutoff),"metrosLineales"):null;
   const materialRows=catalogsOk?(catalogs||[]).filter(x=>normalized(x.tipoCatalogo)==="MATERIAL"&&normalized(x.nombre)==="MINERAL"&&n(x.valor)>0):[];
   const densityRow=materialRows.find(x=>normalized(x.mina)===normalized(mine))||materialRows.find(x=>normalized(x.mina)==="TODAS");
