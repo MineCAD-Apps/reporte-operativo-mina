@@ -5,7 +5,7 @@ if(area){
   document.title=area.name+' · MineCAD';document.getElementById('moduleTitle').textContent=area.name;
   const frame=document.createElement('iframe');frame.className='minecad-module-frame';frame.title=area.name;
   const source=new URL(area.url),zone=new URLSearchParams(location.search).get('zone');
-  if(area.id==='planeacion')source.searchParams.set('minecad','76');
+  if(area.id==='planeacion')source.searchParams.set('minecad','77');
   if(area.id==='visualizador'&&['Santa-María','Unificacion'].includes(zone))source.searchParams.set('zone',zone);
   frame.src=source.href;frame.allowFullscreen=true;
   frame.addEventListener('load',()=>{

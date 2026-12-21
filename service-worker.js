@@ -1,10 +1,10 @@
-const CACHE_NAME = "minecad-control-shell-v76-planeacion-publica";
+const CACHE_NAME = "minecad-control-shell-v77-gantt-anual";
 
 const APP_SHELL = [
   "./navegacion.mjs?v=75",
   "./navegacion.mjs?v=74",
   "./navegacion.css?v=74",
-  "./modulo.mjs?v=76",
+  "./modulo.mjs?v=77",
   "./areas-compactas.css?v=74",
   "./dashboard.js?v=navegacion-73",
   "./operation-dashboard.mjs?v=navegacion-73",
