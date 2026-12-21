@@ -61,6 +61,6 @@ function mountNavigation(){
   // Keep the optional circular view within the same navigation, including the two tools.
   for(const area of navigationAreas.filter(a=>a.url))document.querySelectorAll(`.module-node[href="${area.url}"]`).forEach(link=>{link.href=area.href;});
   void animateHomeIcons('.minecad-nav-link');
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js?v=79').catch(error=>console.warn('Actualización de MineCAD:',error));
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js?v=80').catch(error=>console.warn('Actualización de MineCAD:',error));
 }
 mountNavigation();

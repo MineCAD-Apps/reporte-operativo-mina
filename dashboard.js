@@ -1,5 +1,5 @@
 import {executiveLines} from './gerencia-chart.mjs?v=78';
-import {ExecutiveDashboard} from './gerencia-view.mjs?v=79';
+import {ExecutiveDashboard} from './gerencia-view.mjs?v=80';
 import {executiveMine,reportCoverage} from './gerencia-model.mjs?v=79';
 import {loadLinkedPlans,planAtCut} from './gerencia-plans.mjs?v=79';
 import {renderSafety as renderSafetyPanel} from './seguridad-view.mjs';

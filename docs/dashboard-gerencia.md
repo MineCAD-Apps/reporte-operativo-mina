@@ -31,7 +31,7 @@ La carga se realiza en paralelo con los datos operativos, se reutiliza durante l
 
 **Stock.** Se conserva el valor y la fecha de la última medición. Si es anterior al mes consultado se destaca y se muestra su antigüedad. No se presenta como una medición actual ni se suma entre minas con fechas incompatibles.
 
-**Seguridad.** El archivo no contiene confirmación diaria de ausencia de eventos. Los días sin evento registrado se distinguen como sin validación diaria. Los contadores son días desde el último evento conocido y muestran fecha de cálculo y publicación. La clasificación y los eventos originales no se alteran. El calendario admite consulta por toque y teclado. Los tipos se remiten al catálogo del área; no se inventan definiciones.
+**Seguridad.** La convención de captura indicada por el usuario es que un día sin reporte significa que no hubo accidentes. Los días transcurridos sin accidente se muestran en verde, sin exigir confirmación adicional; las fechas futuras conservan su estado futuro. Los contadores son días desde el último evento conocido y muestran fecha de cálculo y publicación. La clasificación y los eventos originales no se alteran. El calendario admite consulta por toque y teclado. Los tipos se remiten al catálogo del área; no se inventan definiciones.
 
 **Personal.** Plantilla y faltante se muestran juntos. Ausentismo y rotación usan dos decimales y se advierte que el periodo de personal no está informado en la fuente; estos datos globales no se transforman en un histórico al cambiar Desde/Hasta.
 

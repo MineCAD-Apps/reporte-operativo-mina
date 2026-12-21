@@ -1,16 +1,16 @@
-const CACHE_NAME = "minecad-control-shell-v79-gerencia-gantt";
+const CACHE_NAME = "minecad-control-shell-v80-calendario-seguridad";
 
 const APP_SHELL = [
   "./gerencia-plans.mjs?v=79",
   "./data/gerencia-planes-r5.json",
-  "./dashboard.js?v=gerencia-79",
-  "./gerencia.css?v=79",
-  "./gerencia-view.mjs?v=79",
+  "./dashboard.js?v=gerencia-80",
+  "./gerencia.css?v=80",
+  "./gerencia-view.mjs?v=80",
   "./gerencia-model.mjs?v=79",
   "./gerencia-chart.mjs?v=78",
   "./insumos-panel.mjs?v=78",
   "./vendor/chart.umd.min.js?v=4.6.3",
-  "./navegacion.mjs?v=79",
+  "./navegacion.mjs?v=80",
   "./navegacion.mjs?v=75",
   "./navegacion.mjs?v=74",
   "./navegacion.css?v=74",

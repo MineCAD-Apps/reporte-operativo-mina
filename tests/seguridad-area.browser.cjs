@@ -27,7 +27,7 @@ const days=page=>page.locator('.safety-days strong').allTextContents();
   assert.equal(await page.getByRole('heading',{name:'Seguridad y medio ambiente',exact:true}).count(),1);
   assert.equal(await page.locator('.security-area .safety-indices strong').count(),3);
   const indices=await page.locator('.safety-indices strong').allTextContents();assert(indices.every(value=>/^\d+\.\d{3}$/.test(value)));
-  const events=rows=>rows.map(r=>({...r,state:r.state.replace('unverified','safe'),title:r.title.split(' · Sin evento en el archivo')[0]}));assert.deepEqual(events(await calendar(page)),events(executiveCalendar));assert.deepEqual(await days(page),executiveDays);
+  assert.deepEqual(await calendar(page),executiveCalendar);assert.deepEqual(await days(page),executiveDays);
   assert.equal(await page.locator('#areaMetrics').isVisible(),false);
   assert.equal(await page.locator('iframe').count(),0,'Seguridad reads the published JSON without a Google iframe');
   const areaCalendar=await calendar(page);
