@@ -22,7 +22,7 @@ const server=http.createServer((req,res)=>{
  try{
   const page=await browser.newPage({serviceWorkers:'block',viewport:{width:1440,height:1050}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.addInitScript(()=>{const OriginalDate=Date;globalThis.Date=class extends OriginalDate{constructor(...args){super(...(args.length?args:['2026-12-18T18:00:00Z']));}static now(){return OriginalDate.parse('2026-12-18T18:00:00Z');}};});
+  await page.addInitScript(()=>{const OriginalDate=Date;globalThis.Date=class extends OriginalDate{constructor(...args){super(...(args.length?args:['2026-12-21T18:00:00Z']));}static now(){return OriginalDate.parse('2026-12-21T18:00:00Z');}};});
   if(process.env.MINECAD_CHART_JS)await page.route('https://cdn.jsdelivr.net/npm/chart.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(process.env.MINECAD_CHART_JS)}));
   await page.route('https://api.github.com/**',r=>r.fulfill({json:[]}));
   await page.route('https://script.google.com/**',r=>r.abort());
@@ -56,6 +56,7 @@ const server=http.createServer((req,res)=>{
   const resourceBox=await page.locator('.op-resources').boundingBox(),layoutBox=await page.locator('.op-layout').boundingBox();
   assert(resourceBox.y+resourceBox.height<=layoutBox.y+layoutBox.height+2,'Los recuadros caben dentro del área visible');
   if(process.env.MINECAD_TEST_OUTPUT){fs.mkdirSync(process.env.MINECAD_TEST_OUTPUT,{recursive:true});await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'operacion-recursos-escritorio.png'),fullPage:true});}
+  await page.locator('#filterTo').fill('2026-12-16');await page.locator('#applyFilters').click();await page.waitForFunction(()=>document.getElementById('statusText').dataset.loadState==='ready');
   await page.getByRole('button',{name:'Unificación / Hallazgo',exact:true}).click();
   assert.match(await page.locator('iframe').getAttribute('src'),/zone=Unificacion/);
   assert.equal(await page.getByRole('heading',{name:'Stope-mate',exact:true}).isVisible(),false);
@@ -76,6 +77,10 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.getByRole('cell',{name:'210',exact:true}).count(),1);
   if(process.env.MINECAD_TEST_OUTPUT)await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'inventario-unificacion-detalle.png'),fullPage:true});
   await page.getByRole('button',{name:'Cerrar inventario',exact:true}).click();
+  await page.locator('#filterTo').fill('2026-12-20');await page.locator('#applyFilters').click();await page.waitForFunction(()=>document.getElementById('statusText').dataset.loadState==='ready');
+  assert.match(await page.locator('.op-inventory-summary').textContent(),/12 cajas cerradas · 137 piezas sueltas/);assert.match(await page.locator('.op-inventory-summary').textContent(),/10 cajas cerradas · 33 piezas sueltas/);assert.match(await page.locator('.op-inventory-summary').textContent(),/16 cajas cerradas · 50 piezas sueltas/);assert.match(await page.locator('.op-inventory-summary').textContent(),/50 sacos · 1,250 kg/);
+  await page.getByRole('button',{name:'Ver detalle del inventario',exact:true}).click();assert.match(await page.locator('.op-inventory-dialog').innerText(),/Cierre reportado: 2026-12-20.*Reportado: 2026-12-21/);assert.equal(await page.getByRole('cell',{name:'2-236 · Unidad por confirmar',exact:true}).count(),1);
+  const open=page.locator('.op-inventory-dialog table').nth(2);assert.deepEqual(await open.locator('tbody tr').nth(1).locator('td').allTextContents(),['Emulex 1 (1 × 39)','5386352','No reportada']);await page.getByRole('button',{name:'Cerrar inventario',exact:true}).click();
   assert.match(await page.locator('[data-resource="stock"]').textContent(),/392/);
   assert.match(await page.locator('[data-resource="stock-note"]').textContent(),/2026-10-14/);
   assert.equal(await page.locator('[data-resource="stope-metres"]').textContent(),'—','No conserva los metros de Santa María al cambiar de mina');
