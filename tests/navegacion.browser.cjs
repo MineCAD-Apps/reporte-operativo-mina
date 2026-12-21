@@ -17,7 +17,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   // GitHub project pages share an origin in production; mirror that with local fixtures.
   await page.route('**/modulo.mjs?*',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(root,'modulo.mjs'),'utf8').replace('new URL(area.url)',"new URL(area.url.replace('https://minecad-apps.github.io/',location.origin+'/'))")}));
   const base=`http://127.0.0.1:${server.address().port}`;await page.goto(base+'/index.html');await page.waitForURL('**/dashboard.html');
-  await page.locator('.minecad-sidebar').waitFor();await page.waitForFunction(()=>document.getElementById('statusText').textContent==='Ambas minas actualizadas');
+  await page.locator('.minecad-sidebar').waitFor();await page.waitForFunction(()=>document.getElementById('statusText').dataset.loadState==='ready');
   const nav=page.getByRole('navigation',{name:'Áreas de MineCAD',exact:true});assert.equal(await nav.getByRole('link').count(),10);assert.equal(await nav.locator('[aria-current=page]').getAttribute('aria-label'),'Dashboard Gerencia');
   assert.equal(await page.locator('iframe').count(),0,'landing dashboard is native, not nested in a frame');assert.equal(await page.locator('a.back-link').count(),0);
   if(process.env.MINECAD_TEST_OUTPUT){fs.mkdirSync(process.env.MINECAD_TEST_OUTPUT,{recursive:true});await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'dashboard-barra-lateral.png'),fullPage:true});}

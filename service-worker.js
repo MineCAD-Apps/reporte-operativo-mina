@@ -1,6 +1,14 @@
-const CACHE_NAME = "minecad-control-shell-v77-gantt-anual";
+const CACHE_NAME = "minecad-control-shell-v78-gerencia-compacta";
 
 const APP_SHELL = [
+  "./dashboard.js?v=gerencia-78",
+  "./gerencia.css?v=78",
+  "./gerencia-view.mjs?v=78",
+  "./gerencia-model.mjs?v=78",
+  "./gerencia-chart.mjs?v=78",
+  "./insumos-panel.mjs?v=78",
+  "./vendor/chart.umd.min.js?v=4.6.3",
+  "./navegacion.mjs?v=78",
   "./navegacion.mjs?v=75",
   "./navegacion.mjs?v=74",
   "./navegacion.css?v=74",

@@ -35,7 +35,7 @@ function invalidateInputs(message) {
   ['kpiDieselRate','kpiExplosiveRate','kpiBrocaRate','kpiBarraRate','kpiBrocas','kpiBarras',
    'kpiDieselTotal','kpiExplosiveTotal','kpiShipmentForInputs','kpiDrilledMeters','kpiDrilledHoles'].forEach(id => $(id).textContent = '—');
   $('inputsCoverage').textContent = '—';
-  $('inputsWeekBody').innerHTML = '';
+  $('inputsWeekBody').innerHTML = '';root.dispatchEvent(new CustomEvent('minecad:inputs-updated'));
 }
 function renderMonthlyInputs() {
   if (!context) return;
@@ -85,7 +85,7 @@ function renderMonthlyInputs() {
   $('inputsCloseConfirm').disabled = !result.canClose;
   $('inputsMonthlyReport').disabled = true;
   $('inputsWeeklyDetail').hidden = result.source !== 'weekly';
-  $('inputsWeekBody').innerHTML = result.detail.map(row => `<tr><td>${shortDate(row.from)} a ${shortDate(row.to)}</td><td>${formatted(row.days)}</td><td>${formatted(row.diesel)}</td><td>${formatted(row.explosive)}</td><td>${formatted(row.brocas)}</td><td>${formatted(row.barras)}</td></tr>`).join('');
+  $('inputsWeekBody').innerHTML = result.detail.map(row => `<tr><td>${shortDate(row.from)} a ${shortDate(row.to)}</td><td>${formatted(row.days)}</td><td>${formatted(row.diesel)}</td><td>${formatted(row.explosive)}</td><td>${formatted(row.brocas)}</td><td>${formatted(row.barras)}</td></tr>`).join('');root.dispatchEvent(new CustomEvent('minecad:inputs-updated'));
 }
 function exportMonthlyInputs() {
   if (!current?.canClose || !$('inputsCloseConfirm').checked) return;
@@ -103,5 +103,5 @@ function exportMonthlyInputs() {
   $('inputsSource').addEventListener('change',renderMonthlyInputs);
   $('inputsCloseConfirm').addEventListener('change',()=>{$('inputsMonthlyReport').disabled=!current?.canClose||!$('inputsCloseConfirm').checked;});
   $('inputsMonthlyReport').addEventListener('click',exportMonthlyInputs);
-  return {invalidate:invalidateInputs,update(value){context=value;renderMonthlyInputs();}};
+  return {getSnapshot(){return current?structuredClone(current):null;},invalidate:invalidateInputs,update(value){context=value;renderMonthlyInputs();}};
 }

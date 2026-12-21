@@ -15,7 +15,7 @@ const server=http.createServer((req,res)=>{
   await page.route('https://script.google.com/**',r=>r.abort());
   if(process.env.MINECAD_CHART_JS)await page.route('https://cdn.jsdelivr.net/npm/chart.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(process.env.MINECAD_CHART_JS)}));
   const started=Date.now();await page.goto('http://127.0.0.1:'+server.address().port+'/dashboard.html');
-  await page.waitForFunction(()=>document.getElementById('statusText').textContent==='Ambas minas actualizadas',{},{timeout:15000}).catch(async e=>{console.log(JSON.stringify({errors,data,status:await page.locator('#statusText').textContent(),body:(await page.locator('body').innerText()).slice(0,4000)}));throw e});
+  await page.waitForFunction(()=>document.getElementById('statusText').dataset.loadState==='ready',{},{timeout:15000}).catch(async e=>{console.log(JSON.stringify({errors,data,status:await page.locator('#statusText').textContent(),body:(await page.locator('body').innerText()).slice(0,4000)}));throw e});
   const initialMs=Date.now()-started;
   assert.equal(await page.locator('iframe').count(),0);assert.equal(google.length,0);assert.equal(data.filter(u=>u.includes('snapshot-')).length,1);
   assert.match(await page.locator('#snapshotInfo').textContent(),/Base publicada/);

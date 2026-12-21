@@ -37,7 +37,7 @@ const server=http.createServer((req,res)=>{
   await page.setViewportSize({width:1440,height:1050});
   await page.getByRole('link',{name:'Operación mina Visor y cumplimiento del plan',exact:true}).click();
   await page.getByRole('heading',{name:'Operación mina',exact:true}).waitFor();
-  await page.waitForFunction(()=>document.getElementById('statusText').textContent==='Ambas minas actualizadas');
+  await page.waitForFunction(()=>document.getElementById('statusText').dataset.loadState==='ready');
   await page.locator('#operationWorkspace').waitFor({state:'visible',timeout:10000}).catch(async error=>{console.log({errors,errorBox:await page.locator('#errorBox').textContent()});throw error;});
   assert.equal(await page.title(),'Operación mina · MineCAD');
   assert.equal(await page.locator('.dashboard-grid').isVisible(),false);
@@ -97,9 +97,9 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   if(process.env.MINECAD_TEST_OUTPUT)await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'operacion-recursos-movil.png'),fullPage:true});
   await page.goto(base+'dashboard.html');
-  await page.waitForFunction(()=>document.getElementById('statusText').textContent==='Ambas minas actualizadas');
+  await page.waitForFunction(()=>document.getElementById('statusText').dataset.loadState==='ready');
   assert.equal(await page.getByRole('heading',{name:'Dashboard Gerencia',exact:true}).count(),1);
-  assert(await page.locator('.dashboard-grid').isVisible());assert.equal(await page.locator('iframe').count(),0);
+  assert(await page.locator('#executiveSummary').isVisible());assert.equal(await page.locator('iframe').count(),0);
   assert.deepEqual(errors,[]);
   console.log('PASS: sin Stope-mate ni hueco en Unificación, inventario fechado y detalle de artificios/cajas abiertas, Stope-mate de Santa María, visor/tabla y móvil.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}

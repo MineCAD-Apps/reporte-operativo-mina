@@ -40,7 +40,7 @@ function installFixtures(){
   await page.route('**/dashboard-snapshot-client.mjs',r=>r.fulfill({contentType:'text/javascript',body:"export class DashboardSnapshotClient{snapshot={generatedAt:'2026-12-16T18:00:00Z',dataThrough:{'Santa Maria':'2026-12-15','Unificación/Hallazgo':'2026-12-15'}};async call(method,queries){return window.__fakeReply(queries)}dispose(){}authorizationUrl(){return 'about:blank'}}"}));
   if(process.env.MINECAD_CHART_JS)await page.route('https://cdn.jsdelivr.net/npm/chart.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(process.env.MINECAD_CHART_JS)}));
   const base='http://127.0.0.1:'+server.address().port;
-  await page.goto(base+'/dashboard.html');await page.waitForFunction(()=>document.getElementById('statusText').textContent==='Ambas minas actualizadas');
+  await page.goto(base+'/dashboard.html');await page.waitForFunction(()=>document.getElementById('statusText').dataset.loadState==='ready');
   const mine=key=>page.locator('[data-mine="'+key+'"]'),field=(key,id)=>mine(key).locator('[data-field="'+id+'"]');
   assert.equal(await page.locator('#filterMine').count(),0);assert.equal(await page.locator('.mine-panel').count(),2);
   assert.equal(await field('santa-maria','monthPlantActual').textContent(),'300.0 t');assert.equal(await field('unificacion','monthPlantActual').textContent(),'600.0 t');
@@ -52,7 +52,7 @@ function installFixtures(){
   for(const size of [{width:1440,height:900},{width:1366,height:768},{width:1920,height:1080},{width:390,height:844}]){
    await page.setViewportSize(size);await page.waitForTimeout(350);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal page overflow '+size.width);
-   if(size.width>=1366){const first=await mine('santa-maria').boundingBox(),second=await mine('unificacion').boundingBox();assert(Math.abs(first.y-second.y)<1,'Mines must remain side by side');const bottom=await field('santa-maria','kpiExploration').boundingBox();assert(bottom.y+bottom.height<size.height,'Primary metrics must fit on first screen '+size.width);}
+   if(size.width>=1366){const first=await mine('santa-maria').boundingBox(),second=await mine('unificacion').boundingBox();assert(Math.abs(first.y-second.y)<1,'Mines must remain side by side');const bottom=await field('santa-maria','linearPlanChart').boundingBox();assert(bottom.y+bottom.height<size.height,'Primary metrics must fit on first screen '+size.width);}
    if(process.env.MINECAD_TEST_OUTPUT){fs.mkdirSync(process.env.MINECAD_TEST_OUTPUT,{recursive:true});await page.screenshot({path:path.join(process.env.MINECAD_TEST_OUTPUT,'dashboard-'+size.width+'.png'),fullPage:true});}
   }
   await page.setViewportSize({width:1440,height:900});
@@ -61,7 +61,7 @@ function installFixtures(){
   assert.equal(await field('santa-maria','productionBody').locator('tr').count(),2);assert.equal(await field('unificacion','productionBody').locator('tr').count(),2);
   await page.evaluate(()=>window.__failMine=true);await page.click('#applyFilters');await page.waitForFunction(()=>!document.getElementById('applyFilters').disabled);
   assert(await mine('unificacion').evaluate(el=>el.classList.contains('is-stale')));assert(!await mine('santa-maria').evaluate(el=>el.classList.contains('is-stale')));assert.match(await page.locator('#errorBox').textContent(),/Unificación/);
-  await page.evaluate(()=>window.__failMine=false);await page.fill('#filterFrom','2027-01-01');await page.fill('#filterTo','2027-01-31');await page.click('#applyFilters');await page.waitForFunction(()=>document.getElementById('statusText').textContent==='Ambas minas actualizadas');
+  await page.evaluate(()=>window.__failMine=false);await page.fill('#filterFrom','2027-01-01');await page.fill('#filterTo','2027-01-31');await page.click('#applyFilters');await page.waitForFunction(()=>document.getElementById('statusText').dataset.loadState==='ready');
   assert.equal((await page.evaluate(()=>window.__requests.at(-1))).length,23,'Future months must not query an inverted date range');
   assert.deepEqual(errors,[]);console.log('PASS: two mines, scoped densities/metas, global data queried once, 33-query batch, dates, partial failure, responsive layout and details.');
  }finally{await browser.close();await new Promise(r=>server.close(r))}
