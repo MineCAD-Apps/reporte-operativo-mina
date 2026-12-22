@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "mina": "Unificación/Hallazgo",
   "fuente": "registro consumos por semana unificación 21-12-26.xlsx",
   "criterio": "Prorrateo por días calendario; 1.70 m por barreno dado; consumo mensual de piezas sin ajuste por vida remanente.",
@@ -68,7 +68,7 @@
       "piezas1x8": 725,
       "piezas1x39": 125,
       "agenteCantidad": 33,
-      "agenteUnidad": null,
+      "agenteUnidad": "saco",
       "source": {
         "sheet": "14-20 DIC",
         "cells": {
@@ -92,9 +92,11 @@
         "cordonMetros": 275
       },
       "notas": [
-        "La unidad del agente explosivo no aparece en B16; pendiente de confirmar.",
+        "Unidad confirmada por el usuario: sacos de 25 kg. La anotación original de B16 se conserva como respaldo.",
         "No se duplican los vales individuales con el resumen semanal."
-      ]
+      ],
+      "agenteKgPorSaco": 25,
+      "confirmacionUnidad": "Confirmado por el usuario el 21 de diciembre de 2026: 33 sacos de 25 kg, equivalentes a 825 kg."
     }
   ],
   "fechaCorte": "2026-12-20",

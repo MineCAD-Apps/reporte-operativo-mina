@@ -1,4 +1,4 @@
-const CACHE_NAME = "minecad-control-shell-v84-consumos-disponibilidad";
+const CACHE_NAME = "minecad-control-shell-v85-agente-confirmado";
 
 const APP_SHELL = [
   "./data/mantenimiento-reporte-2026-12-20.json",
@@ -10,21 +10,21 @@ const APP_SHELL = [
   "./datos-area.mjs?v=84",
   "./fuentes-config.mjs?v=84",
   "./insumos-kpi.mjs?v=84",
-  "./consumos-unificacion.json?v=84",
+  "./consumos-unificacion.json?v=85",
   "./data/inventario-unificacion-2026-12-20.json",
   "./operation-inventory.mjs?v=83",
   "./operation-resources.mjs?v=83",
   "./operation-dashboard.mjs?v=83",
   "./gerencia-plans.mjs?v=79",
   "./data/gerencia-planes-r5.json",
-  "./dashboard.js?v=gerencia-84",
+  "./dashboard.js?v=gerencia-85",
   "./gerencia.css?v=82",
   "./gerencia-view.mjs?v=82",
   "./gerencia-model.mjs?v=81",
   "./gerencia-chart.mjs?v=81",
-  "./insumos-panel.mjs?v=84",
+  "./insumos-panel.mjs?v=85",
   "./vendor/chart.umd.min.js?v=4.6.3",
-  "./navegacion.mjs?v=84",
+  "./navegacion.mjs?v=85",
   "./navegacion.mjs?v=75",
   "./navegacion.mjs?v=74",
   "./navegacion.css?v=74",

@@ -4,7 +4,7 @@
 
 Origen: `registro consumos por semana unificación 21-12-26.xlsx`. Se conservaron las cinco semanas anteriores y se incorporó la hoja `14-20 DIC`, sin duplicar sus vales individuales. El JSON conserva celdas de origen, ambas presentaciones 1×39 por separado en el respaldo y su suma para el cálculo existente.
 
-La nueva semana reporta 4,450 L de diésel (B2), 2 barras de 6 ft (B9), 5 brocas (B10), 725 piezas 1×8 (C13), 67 piezas Emulex 1 1×39 (C14) y 58 piezas Emulex C 1×39 (C15). Agente explosivo: 33 en B16, sin unidad. Hasta su confirmación, la semana conserva esa cantidad sin convertirla a kg y el total de explosivo del periodo queda pendiente; los otros consumos sí se calculan. Los rangos parciales continúan prorrateados por días calendario. Los kg y rendimientos no se completan con ceros ficticios.
+La nueva semana reporta 4,450 L de diésel (B2), 2 barras de 6 ft (B9), 5 brocas (B10), 725 piezas 1×8 (C13), 67 piezas Emulex 1 1×39 (C14) y 58 piezas Emulex C 1×39 (C15). Agente explosivo: 33 en B16, inicialmente sin unidad. El usuario confirmó que son 33 sacos; con la presentación de 25 kg por saco, equivalen a 825 kg. La semana suma 956.75 kg de explosivo al incorporar también las presentaciones Emulex. Se conserva la anotación original y la confirmación por separado. Los rangos parciales continúan prorrateados por días calendario. Los kg y rendimientos no se completan con ceros ficticios.
 
 ## Disponibilidad de Mantenimiento
 

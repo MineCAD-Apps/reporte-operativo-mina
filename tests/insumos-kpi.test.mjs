@@ -68,4 +68,4 @@ test('mes abierto, corte parcial y cobertura incompleta impiden reporte cerrado'
   assert.throws(()=>monthlyReportHtml({...result,canClose:false,validatedAt:'now'}),/completo/);
 });
 
-test('actualización al 20 conserva consumos previos, agrega una semana y mantiene la unidad pendiente sin inventar kg',()=>{const result=allocateWeeks(updatedArchive,mine,monthPeriod('2026-12','2026-12-20','2026-12-21'));near(result.totals.DIESEL,12044.571428571428);near(result.totals.BROCA,17);near(result.totals.BARRA,5.714285714285714);assert.equal(result.coveredDays,20);assert.equal(result.totals.EXPLOSIVO,null);assert.equal(result.detail.at(-1).explosive,null);});
+test('actualización al 20 conserva consumos previos, agrega una semana y convierte los 33 sacos confirmados a kg',()=>{const result=allocateWeeks(updatedArchive,mine,monthPeriod('2026-12','2026-12-20','2026-12-21'));near(result.totals.DIESEL,12044.571428571428);near(result.totals.BROCA,17);near(result.totals.BARRA,5.714285714285714);assert.equal(result.coveredDays,20);near(result.totals.EXPLOSIVO,1924.8517142857143);near(result.detail.at(-1).explosive,956.75);});

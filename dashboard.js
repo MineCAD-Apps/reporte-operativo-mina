@@ -4,7 +4,7 @@ import {executiveMine,shipmentTrend,numeric} from './gerencia-model.mjs?v=81';
 import {loadLinkedPlans,planAtCut} from './gerencia-plans.mjs?v=79';
 import {renderSafety as renderSafetyPanel} from './seguridad-view.mjs';
 import {monthPeriod} from './insumos-kpi.mjs?v=84';
-import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=84';
+import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=85';
 import {DashboardSnapshotClient as PlanningClient} from './dashboard-snapshot-client.mjs';
 import {DASHBOARD_MINES,dashboardPeriod,dashboardQueries,dashboardResults} from './dashboard-data.mjs?v=51';
 "use strict";

@@ -1,5 +1,5 @@
 import {calculateMonthly, monthlyReportHtml} from './insumos-kpi.mjs?v=84';
-const archivePromise = fetch('./consumos-unificacion.json?v=84').then(response => {
+const archivePromise = fetch('./consumos-unificacion.json?v=85').then(response => {
   if (!response.ok) throw Error('No se pudo leer el archivo semanal.');
   return response.json();
 }).then(data => ({data}), error => ({error: error.message}));
