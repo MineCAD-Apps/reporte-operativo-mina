@@ -104,8 +104,14 @@ for row in original['records']:
         catalog[key] = dict(equipoId=key, codigo=code, nombre=name, familia=family, mina=mine, activo=active)
         records[key] = dict(equipoId=key, historial=[], servicios=[], notasSinFecha=[])
 
+for key in ('EQ-SM-STOPEMATE', 'EQ-SM-TERMITA'):
+    if key not in catalog:
+        raise ValueError('Falta identidad confirmada: ' + key)
+    catalog[key]['ubicacionActual'] = 'Santa María'
+    catalog[key]['ubicacionFuente'] = 'Confirmación directa del usuario'
+
 daily = Counter(c['codigo'] for r in availability for c in r['days'])
-payload = dict(schemaVersion=1, source='mantenimiento', version='import-mtto-2026-12-20-r2-ubicaciones',
+payload = dict(schemaVersion=1, source='mantenimiento', version='import-mtto-2026-12-20-r3-ubicaciones-orden',
                generatedAt=datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z'), dataThrough='2026-12-20T23:59:59-06:00',
                readOnlyImport=True, filename=source.name, sheet=sheet.title, catalog=list(catalog.values()),
                records=list(records.values()), availability=availability, reconciliation=issues,

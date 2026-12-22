@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "mantenimiento",
-  "version": "import-mtto-2026-12-20-r2-ubicaciones",
-  "generatedAt": "2026-12-22T14:08:02.135Z",
+  "version": "import-mtto-2026-12-20-r3-ubicaciones-orden",
+  "generatedAt": "2026-12-22T15:50:25.617Z",
   "dataThrough": "2026-12-20T23:59:59-06:00",
   "readOnlyImport": true,
   "filename": "disponibilidad mes de diciembre mtto mina.xlsx",
@@ -462,7 +462,9 @@
       "nombre": "StopeMate",
       "familia": "STOPE_MATE",
       "mina": "Santa Maria",
-      "activo": true
+      "activo": true,
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Confirmación directa del usuario"
     },
     {
       "equipoId": "EQ-SM-TERMITA",
@@ -470,7 +472,9 @@
       "nombre": "Termita",
       "familia": "TERMITA",
       "mina": "Santa Maria",
-      "activo": true
+      "activo": true,
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Confirmación directa del usuario"
     }
   ],
   "records": [

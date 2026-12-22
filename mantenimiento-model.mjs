@@ -26,6 +26,22 @@ export function equipmentIcon(value) {
   return 'equipo-general';
 }
 
+export function equipmentCategoryPriority(equipment) {
+  const family=normalize(equipment.familia || equipment.tipo || equipment.nombre || equipment.codigo);
+  if (/GENERADOR|GENERADORA|GENSET/.test(family)) return 0;
+  if (/COMPRESOR/.test(family)) return 1;
+  if (/SCOOP|LHD|^ST\s*\d/.test(family)) return 2;
+  if (/CAMION|DUMPER|^CBP\s*\d/.test(family)) return 3;
+  return 4;
+}
+
+const equipmentNames=new Intl.Collator('es',{numeric:true,sensitivity:'base'});
+export function compareEquipment(a,b) {
+  return equipmentCategoryPriority(a)-equipmentCategoryPriority(b) ||
+    equipmentNames.compare(a.nombre || a.codigo || '',b.nombre || b.codigo || '') ||
+    String(a.equipoId || '').localeCompare(String(b.equipoId || ''));
+}
+
 export function validateMaintenance(records) {
   const ids = new Set();
   const numeric = value => value == null || (typeof value === 'number' && Number.isFinite(value) && value >= 0);
@@ -59,7 +75,7 @@ export function buildFleet(equipment, maintenance) {
       mina: master.mina, location: locationKey(explicitLocation || master.mina), locationConfirmed: !!explicitLocation,
       state: equipmentState(detail.estadoTecnico || detail.estado), motivo: detail.motivoNoOperacion || detail.motivo || '',
       historial: detail.historial || [], servicios: detail.servicios || []};
-  });
+  }).sort(compareEquipment);
 }
 
 export function dailyHistory(history, month) {

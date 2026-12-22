@@ -1,4 +1,4 @@
-import {normalize, locationKey, isDay} from './mantenimiento-model.mjs';
+import {normalize, locationKey, isDay, equipmentCategoryPriority, compareEquipment} from './mantenimiento-model.mjs';
 
 export const timeCategories = [
   ['HORAS_OPERADAS', 'Horas trabajadas', 'worked'],
@@ -49,6 +49,6 @@ export function monthlyEquipmentTimes(fleet, snapshot, month, today) {
     row.percentages=row.hours.map(n=>n===null||!row.base||row.conflict?null:n/row.base*100);
     row.unclassified=row.conflict?null:Math.max(0,row.base-row.total);
   }
-  rows.sort((a,b)=>(b.hours[0]??-1)-(a.hours[0]??-1)||a.nombre.localeCompare(b.nombre,'es')||String(a.equipoId).localeCompare(String(b.equipoId)));
+  rows.sort((a,b)=>equipmentCategoryPriority(a)-equipmentCategoryPriority(b)||(b.hours[0]??-1)-(a.hours[0]??-1)||compareEquipment(a,b));
   return {rows,unmatched};
 }

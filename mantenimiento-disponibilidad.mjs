@@ -1,4 +1,4 @@
-import {locationKey,isDay} from './mantenimiento-model.mjs';
+import {locationKey,isDay,equipmentCategoryPriority,compareEquipment} from './mantenimiento-model.mjs';
 export const availabilityCategories=[['D','Disponible','available'],['FS','Fuera de servicio','down'],['R','Rehabilitación','rehab'],['B','Baja','retired']];
 export function mechanicalAvailability(fleet,report,month,today){
  const cutoff=[report?.dataThrough?.slice(0,10)||'',today].sort()[0],byId=new Map((report?.availability||[]).map(r=>[r.equipoId,r]));
@@ -7,7 +7,7 @@ export function mechanicalAvailability(fleet,report,month,today){
   const counts={D:0,FS:0,R:0,B:0};for(const day of days){const key=day.codigo==='BA'?'B':day.codigo;if(Object.hasOwn(counts,key))counts[key]++;}
   const base=counts.D+counts.FS,percent=base?counts.D/base*100:null;
   return {...equipment,counts,days:days.length,percent,cutoff:days.at(-1)?.fecha||null,discrepancy:!!source?.discrepancy,mineKey:locationKey(equipment.mina)};
- }).sort((a,b)=>b.counts.D-a.counts.D||a.nombre.localeCompare(b.nombre,'es'));
+ }).sort((a,b)=>equipmentCategoryPriority(a)-equipmentCategoryPriority(b)||b.counts.D-a.counts.D||compareEquipment(a,b));
 }
 export function renderMechanicalAvailability(chart,note,legend,fleet,report,month,today){
  const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e;};

@@ -6,13 +6,20 @@ const root=path.resolve(__dirname,'..'),server=http.createServer((req,res)=>{con
  await page.addInitScript(()=>{const ActualDate=Date;window.Date=class extends ActualDate{constructor(...a){super(...(a.length?a:['2026-12-21T18:00:00Z']));}static now(){return ActualDate.parse('2026-12-21T18:00:00Z');}};});
  await page.goto('http://127.0.0.1:'+server.address().port+'/area.html?area=mantenimiento');await page.waitForFunction(()=>document.querySelectorAll('.equipment-card').length===34);
  assert.equal(await page.locator('#sourceState').innerText(),'Fuente consultada');assert.equal(await page.locator('[aria-label="Tipo de gráfica de equipos"]').inputValue(),'mechanical');
- assert.equal(await page.locator('.equipment-card small').filter({hasText:'Ubicación física sin confirmar'}).count(),3);
+ assert.equal(await page.locator('.equipment-card small').filter({hasText:'Ubicación física sin confirmar'}).count(),1);
+ for(const id of ['EQ-SM-STOPEMATE','EQ-SM-TERMITA'])assert.equal(await page.locator('.fleet-column').filter({has:page.getByRole('heading',{name:'Mina Santa María',exact:true})}).locator('.equipment-card[data-equipment-id="'+id+'"]').getByText('Ubicación física sin confirmar').count(),0);
+ const {equipmentCategoryPriority}=await import('../mantenimiento-model.mjs');
+ const source=JSON.parse(fs.readFileSync(path.join(root,'data/mantenimiento-reporte-2026-12-20.json'),'utf8'));
+ const priorities=new Map(source.catalog.map(r=>[r.equipoId,equipmentCategoryPriority(r)]));
+ async function assertOrder(selector,rows){for(const ids of await page.locator(selector).evaluateAll((groups,rows)=>groups.map(g=>[...g.querySelectorAll(rows)].map(e=>e.dataset.equipmentId)),rows)){const ranks=ids.map(id=>priorities.get(id));assert.deepEqual(ranks,ranks.slice().sort((a,b)=>a-b));}}
+ await assertOrder('.fleet-column','.equipment-card');await assertOrder('.equipment-time-group','.equipment-time-row');
  assert.equal(await page.locator('.equipment-card[data-equipment-id="EQ-SM-ST-12-HALF"]').getByText('Ubicación física sin confirmar').count(),0);
  assert.equal(await page.locator('.equipment-card[data-equipment-id="EQ-UH-ST-05"]').getByText('Ubicación física sin confirmar').count(),0);
  const row=id=>page.locator('.mechanical-row[data-equipment-id="'+id+'"]');assert.equal(await row('EQ-SM-ST-12-HALF').locator('.mechanical-percent').innerText(),'90%');assert.equal(await row('EQ-SM-ST-12').locator('.mechanical-percent').innerText(),'0%');assert.equal(await row('EQ-UH-COMPRESOR-C600').locator('.mechanical-percent').innerText(),'100%');
  assert.match(await row('EQ-UH-ST-04').locator('[role="img"]').getAttribute('aria-label'),/Rehabilitación: 20 días/);
  await page.locator('.equipment-card[data-equipment-id="EQ-SM-ST-12-HALF"]').click();assert.equal(await page.locator('.calendar-day.available').count(),18);assert.equal(await page.locator('.calendar-day.unavailable').count(),2);await page.getByRole('button',{name:'Cerrar ficha del equipo',exact:true}).click();
  await page.getByLabel('Tipo de gráfica de equipos').selectOption('hours');await page.waitForFunction(()=>document.querySelector('.equipment-time-bar>.worked'));assert.match(await page.locator('#equipmentTimesTitle').innerText(),/Distribución del tiempo/);
+ await assertOrder('.equipment-time-group','.equipment-time-row');
  await page.getByLabel('Tipo de gráfica de equipos').selectOption('mechanical');for(const width of [1440,900,390,320]){await page.setViewportSize({width,height:1000});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'No overflow '+width);}
  await page.getByLabel('Mes del acumulado de equipos').fill('2027-01');await page.getByLabel('Mes del acumulado de equipos').dispatchEvent('change');assert.equal(await page.locator('.equipment-time-bar>.available').count(),0);assert.match(await page.locator('.equipment-times [role="status"]').innerText(),/no contiene estados diarios/);
  assert.deepEqual(errors,[]);assert.deepEqual(google,[]);console.log('PASS: public report without Google, 34 equipment cards, daily histories, corrected availability, separate hours, responsive layout and empty future month.');

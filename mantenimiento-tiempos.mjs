@@ -27,12 +27,12 @@ export function mountEquipmentTimes(board){
   const view=el('label','Indicador','equipment-times-month'),select=el('select');select.setAttribute('aria-label','Tipo de gráfica de equipos');
   for(const [value,label]of [['mechanical','Disponibilidad mecánica'],['hours','Utilización horaria']]){const option=el('option',label);option.value=value;select.append(option);}select.value='hours';view.append(select);
   const chart=el('div','','equipment-times-chart');
-  panel.append(el('p','MANTENIMIENTO · EQUIPOS','eyebrow'),title,controls,view,el('p','Mayor a menor por horas trabajadas','equipment-times-order'),legend,note,chart);
+  panel.append(el('p','MANTENIMIENTO · EQUIPOS','eyebrow'),title,controls,view,el('p','Por tipo de equipo; dentro de cada tipo, mayor a menor por horas trabajadas','equipment-times-order'),legend,note,chart);
   workspace.append(board,separator,panel);document.querySelector('.source-status').before(workspace);
   const client=new DashboardSnapshotClient();let fleet=[],snapshot=null,generation=0,reported=null,selected=false;
   function render(){
-    if(select.value==='mechanical'&&reported){title.textContent='Disponibilidad mecánica';panel.querySelector('.equipment-times-order').textContent='Mayor a menor por días disponibles';renderMechanicalAvailability(chart,note,legend,fleet,reported,input.value,todayLocal());return;}
-    title.textContent='Distribución del tiempo';panel.querySelector('.equipment-times-order').textContent='Mayor a menor por horas trabajadas';
+    if(select.value==='mechanical'&&reported){title.textContent='Disponibilidad mecánica';panel.querySelector('.equipment-times-order').textContent='Por tipo de equipo; dentro de cada tipo, mayor a menor por días disponibles';renderMechanicalAvailability(chart,note,legend,fleet,reported,input.value,todayLocal());return;}
+    title.textContent='Distribución del tiempo';panel.querySelector('.equipment-times-order').textContent='Por tipo de equipo; dentro de cada tipo, mayor a menor por horas trabajadas';
     legend.replaceChildren();for(const [,label,key]of [...timeCategories,['','Sin clasificar','unclassified']]){const item=el('span',label);item.prepend(el('i','',key));legend.append(item);}
     chart.replaceChildren();if(!snapshot)return;
     if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(input.value)){note.textContent='Selecciona un mes válido.';return;}
