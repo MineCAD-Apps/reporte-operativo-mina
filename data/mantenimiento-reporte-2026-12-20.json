@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "mantenimiento",
-  "version": "import-mtto-2026-12-20-r1",
-  "generatedAt": "2026-12-22T01:34:12.895Z",
+  "version": "import-mtto-2026-12-20-r2-ubicaciones",
+  "generatedAt": "2026-12-22T14:08:02.135Z",
   "dataThrough": "2026-12-20T23:59:59-06:00",
   "readOnlyImport": true,
   "filename": "disponibilidad mes de diciembre mtto mina.xlsx",
@@ -17,7 +17,10 @@
       "marca": "wagner",
       "tipoReportado": "SCOOP TRAM 0.5 YD",
       "economicoReportado": "12",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-UH-ST-04",
@@ -28,7 +31,10 @@
       "marca": "wagner",
       "tipoReportado": "SCOOP TRAM 2 YD",
       "economicoReportado": "4",
-      "activo": true
+      "activo": true,
+      "minaReportada": "U.H",
+      "ubicacionActual": "Unificación/Hallazgo",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-UH-ST-05",
@@ -39,7 +45,10 @@
       "marca": "wagner",
       "tipoReportado": "SCOOP TRAM 2YD",
       "economicoReportado": "5",
-      "activo": true
+      "activo": true,
+      "minaReportada": "U.H",
+      "ubicacionActual": "Unificación/Hallazgo",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-UH-ST-07",
@@ -50,7 +59,10 @@
       "marca": "eimco",
       "tipoReportado": "SCOOP TRAM 3.5 YD",
       "economicoReportado": "7",
-      "activo": true
+      "activo": true,
+      "minaReportada": "U.H",
+      "ubicacionActual": "Unificación/Hallazgo",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-ST-11",
@@ -61,7 +73,10 @@
       "marca": "wagner",
       "tipoReportado": "SCOOP TRAM 2YD",
       "economicoReportado": "11",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-ST-12",
@@ -72,7 +87,10 @@
       "marca": "eimco",
       "tipoReportado": "SCOOP TRAM 5 YD",
       "economicoReportado": "12",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-ST-21",
@@ -83,7 +101,10 @@
       "marca": "wagner",
       "tipoReportado": "SCOOP TRAM 2 YD",
       "economicoReportado": "21",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-UH-CAMION-07",
@@ -94,7 +115,10 @@
       "marca": "wagner",
       "tipoReportado": "CAMION BAJO PERFIL  7 TON",
       "economicoReportado": "7",
-      "activo": true
+      "activo": true,
+      "minaReportada": "U.H",
+      "ubicacionActual": "Unificación/Hallazgo",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-UH-CAMION-11",
@@ -105,7 +129,10 @@
       "marca": "getman",
       "tipoReportado": "CAMION BAJO PERFIL 7 TON",
       "economicoReportado": "11",
-      "activo": true
+      "activo": true,
+      "minaReportada": "U.H",
+      "ubicacionActual": "Unificación/Hallazgo",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-UH-CAMION-12",
@@ -116,7 +143,10 @@
       "marca": "elmac",
       "tipoReportado": "CAMION BAJO PERFIL 7 TON",
       "economicoReportado": "12",
-      "activo": true
+      "activo": true,
+      "minaReportada": "U.H",
+      "ubicacionActual": "Unificación/Hallazgo",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-CAMION-22",
@@ -127,7 +157,10 @@
       "marca": "wagner",
       "tipoReportado": "CAMION BAJO PERFIL 5 TON",
       "economicoReportado": "22",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-CAMION-24",
@@ -138,7 +171,10 @@
       "marca": "jci",
       "tipoReportado": "CAMION BAJO PERFIL 10 TON",
       "economicoReportado": "24",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-UH-CAMION-25",
@@ -149,7 +185,10 @@
       "marca": "elmac",
       "tipoReportado": "CAMION BAJO PERFIL 10 TON",
       "economicoReportado": "25",
-      "activo": true
+      "activo": true,
+      "minaReportada": "U.H",
+      "ubicacionActual": "Unificación/Hallazgo",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-CAMION-26",
@@ -160,7 +199,10 @@
       "marca": "navistar",
       "tipoReportado": "CAMION BAJO PERFIL 16TON",
       "economicoReportado": "26",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-UH-COMPRESOR-C600",
@@ -171,7 +213,10 @@
       "marca": "INGERSOLL RAND",
       "tipoReportado": "COMPRESOR C600",
       "economicoReportado": "C600",
-      "activo": true
+      "activo": true,
+      "minaReportada": "U.H",
+      "ubicacionActual": "Unificación/Hallazgo",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-COMPRESOR-HP915",
@@ -182,7 +227,10 @@
       "marca": "INGERSOLL RAND",
       "tipoReportado": "COMPRESOR HP915",
       "economicoReportado": "HP915",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-COMPRESOR-HP1",
@@ -193,7 +241,10 @@
       "marca": "INGERSOLL RAND",
       "tipoReportado": "COMPRESOR 750HP1",
       "economicoReportado": "HP1",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-COMPRESOR-HP2",
@@ -204,7 +255,10 @@
       "marca": "INGERSOLL RAND",
       "tipoReportado": "COMPRESOR 750HP2",
       "economicoReportado": "HP2",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-COMPRESOR-09",
@@ -215,7 +269,10 @@
       "marca": "SULLAIR",
       "tipoReportado": "COMPRESOR 09",
       "economicoReportado": "9",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-COMPRESOR-375",
@@ -226,7 +283,10 @@
       "marca": "SULLAIR",
       "tipoReportado": "COMPRESOR 375",
       "economicoReportado": "375",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-GENERADOR-G1",
@@ -237,7 +297,10 @@
       "marca": "CPG",
       "tipoReportado": "GENERADOR 1 120KVA",
       "economicoReportado": "G1",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-GENERADOR-G2",
@@ -248,7 +311,10 @@
       "marca": "BLACK",
       "tipoReportado": "GENERADOR 150KVA",
       "economicoReportado": "G2",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-GENERADOR-G3",
@@ -259,7 +325,10 @@
       "marca": "WAKER",
       "tipoReportado": "GENERADOR 50KVA",
       "economicoReportado": "G3",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-GENERADOR-G4",
@@ -270,7 +339,10 @@
       "marca": "CENTRAL POWER SISTEM",
       "tipoReportado": "GENERADOR 4",
       "economicoReportado": "G4",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-ST-20",
@@ -281,7 +353,10 @@
       "marca": "eimco",
       "tipoReportado": "SCOOP TRAM 2 YD",
       "economicoReportado": "20",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-UH-ST-03",
@@ -292,7 +367,10 @@
       "marca": "wagner",
       "tipoReportado": "SCOOP TRAM 2 YD",
       "economicoReportado": "3",
-      "activo": true
+      "activo": true,
+      "minaReportada": "U.H",
+      "ubicacionActual": "Unificación/Hallazgo",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-UH-CAMION-08",
@@ -303,7 +381,10 @@
       "marca": "ford",
       "tipoReportado": "CAMION BAJO PERFIL 5 TON",
       "economicoReportado": "8",
-      "activo": true
+      "activo": true,
+      "minaReportada": "U.H",
+      "ubicacionActual": "Unificación/Hallazgo",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-CAMION-23",
@@ -314,7 +395,10 @@
       "marca": "wagner",
       "tipoReportado": "CAMION BAJO PERFIL 3 TON",
       "economicoReportado": "23",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SIN-MINA-ST-EJC-210",
@@ -325,7 +409,10 @@
       "marca": "tamrock",
       "tipoReportado": "SCOOP TRAM 6  YD",
       "economicoReportado": "EJC-210",
-      "activo": true
+      "activo": true,
+      "minaReportada": "",
+      "ubicacionActual": null,
+      "ubicacionFuente": null
     },
     {
       "equipoId": "EQ-SM-ST-06",
@@ -336,7 +423,10 @@
       "marca": "eimco",
       "tipoReportado": "SCOOP TRAM 5 YD",
       "economicoReportado": "6",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-ST-09",
@@ -347,7 +437,10 @@
       "marca": "eimco",
       "tipoReportado": "SCOOP TRAM 3.5 YD",
       "economicoReportado": "9",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-COMPRESOR-12",
@@ -358,7 +451,10 @@
       "marca": "SULLAIR",
       "tipoReportado": "COMPRESOR 12",
       "economicoReportado": "12",
-      "activo": true
+      "activo": true,
+      "minaReportada": "STA.",
+      "ubicacionActual": "Santa María",
+      "ubicacionFuente": "Columna MINA del reporte de Mantenimiento"
     },
     {
       "equipoId": "EQ-SM-STOPEMATE",

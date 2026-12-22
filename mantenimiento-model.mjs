@@ -11,8 +11,8 @@ export function equipmentState(value) {
 
 export function locationKey(value) {
   const key = normalize(value);
-  if (['SANTA MARIA', 'MINA SANTA MARIA'].includes(key)) return 'santa-maria';
-  if (['UNIFICACION', 'MINA UNIFICACION', 'UNIFICACION HALLAZGO'].includes(key)) return 'unificacion';
+  if (['STA', 'SANTA MARIA', 'MINA SANTA MARIA'].includes(key)) return 'santa-maria';
+  if (['U H', 'UH', 'UNIFICACION', 'MINA UNIFICACION', 'UNIFICACION HALLAZGO'].includes(key)) return 'unificacion';
   if (['TALLER CENTRAL', 'TALLERCENTRAL'].includes(key)) return 'taller-central';
   return null;
 }

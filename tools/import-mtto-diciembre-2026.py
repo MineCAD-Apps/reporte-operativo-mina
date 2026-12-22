@@ -3,9 +3,14 @@ from pathlib import Path
 from collections import Counter
 from datetime import datetime, timezone
 import json
+import re
+import argparse
 from openpyxl import load_workbook
 
 repo = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--catalog-source', type=Path, default=repo / '../../mantenimiento-google/equipos-origen.json')
+args = parser.parse_args()
 source = Path.home() / 'Downloads' / 'disponibilidad mes de diciembre mtto mina.xlsx'
 values = load_workbook(source, data_only=True)
 formulas = load_workbook(source, data_only=False)
@@ -18,7 +23,11 @@ def equipment(row):
     if not kind or economic is None:
         return None
     kind, economic = str(kind).strip(), str(economic).strip()
-    mina = {'STA.': 'Santa Maria', 'U.H': 'Unificación/Hallazgo'}.get(mine, '')
+    mine_reported = str(mine or '').strip()
+    mine_key = re.sub(r'[^A-Z0-9]', '', mine_reported.upper())
+    mina = {'STA': 'Santa Maria', 'UH': 'Unificación/Hallazgo'}.get(mine_key, '')
+    # Confirmado por el usuario: MINA indica ubicación, no sólo adscripción.
+    location = {'STA': 'Santa María', 'UH': 'Unificación/Hallazgo'}.get(mine_key)
     code = 'ST' if kind.startswith('SCOOP') else 'CAMION' if kind.startswith('CAMION') else 'COMPRESOR' if kind.startswith('COMPRESOR') else 'GENERADOR'
     suffix = economic.zfill(2) if economic.isdigit() else economic
     if row == 6:
@@ -27,12 +36,13 @@ def equipment(row):
     family = {'ST': 'SCOOPTRAM', 'CAMION': 'CAMION_BAJO_PERFIL', 'COMPRESOR': 'COMPRESOR', 'GENERADOR': 'GENERADOR'}[code]
     name = f"{'ST' if code == 'ST' else 'Camión' if code == 'CAMION' else 'Compresor' if code == 'COMPRESOR' else 'Generador'} {economic.zfill(2) if economic.isdigit() else economic}"
     if code == 'ST':
-        import re
         cap = re.search(r'TRAM\s*([\d.]+)\s*YD', kind)
         if cap:
             name += ' · ' + cap.group(1) + ' yd³'
     return dict(equipoId=key, codigo='ST 12½' if row == 6 else name, nombre=name, familia=family, mina=mina,
-                marca=str(brand or '').strip(), tipoReportado=kind, economicoReportado=economic, activo=True)
+                marca=str(brand or '').strip(), tipoReportado=kind, economicoReportado=economic, activo=True,
+                minaReportada=mine_reported, ubicacionActual=location,
+                ubicacionFuente='Columna MINA del reporte de Mantenimiento' if location else None)
 
 for row in range(6, 30):
     master = equipment(row)
@@ -87,7 +97,7 @@ for row in range(37, 50):
     records[key]['notasSinFecha'].append(dict(texto=note, celda=f'G{row}'))
 
 # Preserve shared identities for existing equipment absent from this report.
-original = json.loads((repo / '../../mantenimiento-google/equipos-origen.json').read_text(encoding='utf-8'))
+original = json.loads(args.catalog_source.read_text(encoding='utf-8'))
 for row in original['records']:
     key, code, name, family, mine, capacity, active = row
     if key not in catalog:
@@ -95,7 +105,7 @@ for row in original['records']:
         records[key] = dict(equipoId=key, historial=[], servicios=[], notasSinFecha=[])
 
 daily = Counter(c['codigo'] for r in availability for c in r['days'])
-payload = dict(schemaVersion=1, source='mantenimiento', version='import-mtto-2026-12-20-r1',
+payload = dict(schemaVersion=1, source='mantenimiento', version='import-mtto-2026-12-20-r2-ubicaciones',
                generatedAt=datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z'), dataThrough='2026-12-20T23:59:59-06:00',
                readOnlyImport=True, filename=source.name, sheet=sheet.title, catalog=list(catalog.values()),
                records=list(records.values()), availability=availability, reconciliation=issues,

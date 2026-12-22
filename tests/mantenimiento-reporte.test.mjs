@@ -16,6 +16,12 @@ assert.equal(report.reconciliation.length,3);assert.equal(find('EQ-UH-CAMION-25'
 assert.equal(fleet.find(r=>r.equipoId==='EQ-SM-ST-21').location,'taller-central');
 assert.equal(fleet.find(r=>r.equipoId==='EQ-UH-ST-07').state,'available','Undated spare-parts note does not override the last dated D');
 assert.equal(fleet.find(r=>r.equipoId==='EQ-SM-ST-06').state,'unknown');
+assert.equal(fleet.filter(r=>r.locationConfirmed).length,31);
+assert.equal(fleet.find(r=>r.equipoId==='EQ-SM-ST-12-HALF').location,'santa-maria');
+assert.equal(fleet.find(r=>r.equipoId==='EQ-UH-ST-05').location,'unificacion');
+assert.equal(fleet.find(r=>r.equipoId==='EQ-SIN-MINA-ST-EJC-210').locationConfirmed,false);
+assert.equal(fleet.find(r=>r.equipoId==='EQ-SM-STOPEMATE').locationConfirmed,false);
+assert.equal(fleet.find(r=>r.equipoId==='EQ-SM-TERMITA').locationConfirmed,false);
 assert.ok(report.records.every(r=>r.horometro==null&&r.servicios.length===0));
 assert.ok(mechanicalAvailability(fleet,report,'2027-01','2027-01-15').every(r=>!r.days&&r.percent===null));
 console.log('PASS: 24 calendars/480 states, distinct Scoop 12s, rehabilitation without false zero availability, three reconciliations, workshop location, undated notes and no invented hours/services.');

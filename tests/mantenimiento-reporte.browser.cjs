@@ -6,6 +6,9 @@ const root=path.resolve(__dirname,'..'),server=http.createServer((req,res)=>{con
  await page.addInitScript(()=>{const ActualDate=Date;window.Date=class extends ActualDate{constructor(...a){super(...(a.length?a:['2026-12-21T18:00:00Z']));}static now(){return ActualDate.parse('2026-12-21T18:00:00Z');}};});
  await page.goto('http://127.0.0.1:'+server.address().port+'/area.html?area=mantenimiento');await page.waitForFunction(()=>document.querySelectorAll('.equipment-card').length===34);
  assert.equal(await page.locator('#sourceState').innerText(),'Fuente consultada');assert.equal(await page.locator('[aria-label="Tipo de gráfica de equipos"]').inputValue(),'mechanical');
+ assert.equal(await page.locator('.equipment-card small').filter({hasText:'Ubicación física sin confirmar'}).count(),3);
+ assert.equal(await page.locator('.equipment-card[data-equipment-id="EQ-SM-ST-12-HALF"]').getByText('Ubicación física sin confirmar').count(),0);
+ assert.equal(await page.locator('.equipment-card[data-equipment-id="EQ-UH-ST-05"]').getByText('Ubicación física sin confirmar').count(),0);
  const row=id=>page.locator('.mechanical-row[data-equipment-id="'+id+'"]');assert.equal(await row('EQ-SM-ST-12-HALF').locator('.mechanical-percent').innerText(),'90%');assert.equal(await row('EQ-SM-ST-12').locator('.mechanical-percent').innerText(),'0%');assert.equal(await row('EQ-UH-COMPRESOR-C600').locator('.mechanical-percent').innerText(),'100%');
  assert.match(await row('EQ-UH-ST-04').locator('[role="img"]').getAttribute('aria-label'),/Rehabilitación: 20 días/);
  await page.locator('.equipment-card[data-equipment-id="EQ-SM-ST-12-HALF"]').click();assert.equal(await page.locator('.calendar-day.available').count(),18);assert.equal(await page.locator('.calendar-day.unavailable').count(),2);await page.getByRole('button',{name:'Cerrar ficha del equipo',exact:true}).click();

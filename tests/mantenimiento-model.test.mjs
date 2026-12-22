@@ -2,6 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildFleet, localEquipment, locationKey, equipmentIcon, dailyHistory, serviceStatus, validateMaintenance} from '../mantenimiento-model.mjs';
 
+test('abreviaturas de MINA confirmadas; ubicación explícita y taller conservan precedencia',()=>{
+  for(const value of ['STA.','STA','sta.'])assert.equal(locationKey(value),'santa-maria');
+  for(const value of ['U.H','U.H.','UH','u.h'])assert.equal(locationKey(value),'unificacion');
+  assert.equal(locationKey('Sin código conocido'),null);
+  const fleet=buildFleet([{equipoId:'A',nombre:'A',mina:'Santa Maria',ubicacionActual:'STA.'},{equipoId:'B',nombre:'B',mina:'Unificación/Hallazgo',ubicacionActual:'U.H'}],[{equipoId:'A',ubicacionActual:'Taller Central'}]);
+  assert.equal(fleet[0].location,'taller-central');assert.equal(fleet[0].locationConfirmed,true);
+  assert.equal(fleet[1].location,'unificacion');assert.equal(fleet[1].locationConfirmed,true);
+});
+
 test('traslado al taller conserva identidad y mina de origen; un paro no implica traslado', () => {
   const equipment=[{equipoId:'E1',codigo:'ST1',nombre:'Scoop',mina:'Santa Maria',familia:'Scooptram'}, {equipoId:'E2',codigo:'ST2',nombre:'Scoop 2',mina:'Unificación/Hallazgo'}];
   const fleet=buildFleet(equipment,[{equipoId:'E1',ubicacionActual:'Taller Central',estadoTecnico:'FUERA DE SERVICIO',motivoNoOperacion:'Transmisión'}, {equipoId:'E2',estadoTecnico:'EN MANTENIMIENTO'}]);

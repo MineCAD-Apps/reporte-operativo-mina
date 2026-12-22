@@ -21,6 +21,8 @@ Se enlazan `equipos.records` y `mantenimiento.records` por `equipoId`. La identi
 
 Ubicaciones reconocidas: `Santa María`, `Unificación` (o `Unificación/Hallazgo`) y `Taller Central`. Un equipo fuera de servicio no se envía automáticamente a Taller Central: los servicios menores pueden permanecer en su mina. Una ubicación explícita no reconocida se muestra en «Pendientes de ubicación», sin asignarla arbitrariamente.
 
+En el reporte mensual importado, el usuario confirmó que la columna `MINA` identifica la ubicación: `STA.` significa Santa María y `U.H` significa Unificación/Hallazgo. Se conserva el código original como `minaReportada` y se publica `ubicacionActual` en cada equipo que tiene un código reconocido. Por ello esos equipos no muestran «Ubicación física sin confirmar». Una indicación expresa de Taller Central en la ficha conserva prioridad. No se extiende la confirmación a equipos ausentes del reporte o a códigos desconocidos, ni se asignan fechas históricas de traslado a partir de esa columna.
+
 Si la fuente compartida de equipos está sin configurar, se muestra el catálogo local existente como referencia. Sus identificadores provisionales empiezan por `referencia:`; no son identificadores definitivos para migración ni se intenta enlazar automáticamente por nombre. En este modo la agrupación indica asignación del catálogo y se muestra «Ubicación física sin confirmar». El archivo no aporta estados, historial ni preventivos.
 
 Si la fuente compartida ya está configurada pero falla, no se sustituye silenciosamente por el archivo local. Se informa la falta de datos o se conserva su última consulta válida de la sesión. Las fichas de mantenimiento sin coincidencia en el maestro se notifican para conciliación.

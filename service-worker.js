@@ -1,4 +1,4 @@
-const CACHE_NAME = "minecad-control-shell-v85-agente-confirmado";
+const CACHE_NAME = "minecad-control-shell-v86-ubicaciones-mantenimiento";
 
 const APP_SHELL = [
   "./data/mantenimiento-reporte-2026-12-20.json",
