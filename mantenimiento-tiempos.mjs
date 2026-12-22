@@ -1,6 +1,7 @@
 import {DashboardSnapshotClient} from './dashboard-snapshot-client.mjs';
 import {todayLocal,locationKey} from './mantenimiento-model.mjs';
 import {monthlyEquipmentTimes,timeCategories} from './mantenimiento-tiempos-model.mjs';
+import {renderMechanicalAvailability} from './mantenimiento-disponibilidad.mjs?v=84';
 const el=(tag,text='',className='')=>{const n=document.createElement(tag);n.textContent=text;n.className=className;return n;};
 const fmt=n=>n.toLocaleString('es-MX',{maximumFractionDigits:1});
 
@@ -23,11 +24,16 @@ export function mountEquipmentTimes(board){
   const controls=el('label','Acumulado mensual','equipment-times-month'),input=el('input');input.type='month';input.value=todayLocal().slice(0,7);input.setAttribute('aria-label','Mes del acumulado de equipos');controls.append(input);
   const legend=el('div','','equipment-times-legend');for(const [,label,key] of [...timeCategories,['','Sin clasificar','unclassified']]){const item=el('span',label);item.prepend(el('i','',key));legend.append(item);}
   const note=el('p','Consultando horas registradas…','fleet-source-note');note.setAttribute('role','status');
+  const view=el('label','Indicador','equipment-times-month'),select=el('select');select.setAttribute('aria-label','Tipo de gráfica de equipos');
+  for(const [value,label]of [['mechanical','Disponibilidad mecánica'],['hours','Utilización horaria']]){const option=el('option',label);option.value=value;select.append(option);}select.value='hours';view.append(select);
   const chart=el('div','','equipment-times-chart');
-  panel.append(el('p','MANTENIMIENTO · EQUIPOS','eyebrow'),title,controls,el('p','Mayor a menor por horas trabajadas','equipment-times-order'),legend,note,chart);
+  panel.append(el('p','MANTENIMIENTO · EQUIPOS','eyebrow'),title,controls,view,el('p','Mayor a menor por horas trabajadas','equipment-times-order'),legend,note,chart);
   workspace.append(board,separator,panel);document.querySelector('.source-status').before(workspace);
-  const client=new DashboardSnapshotClient();let fleet=[],snapshot=null,generation=0;
+  const client=new DashboardSnapshotClient();let fleet=[],snapshot=null,generation=0,reported=null,selected=false;
   function render(){
+    if(select.value==='mechanical'&&reported){title.textContent='Disponibilidad mecánica';panel.querySelector('.equipment-times-order').textContent='Mayor a menor por días disponibles';renderMechanicalAvailability(chart,note,legend,fleet,reported,input.value,todayLocal());return;}
+    title.textContent='Distribución del tiempo';panel.querySelector('.equipment-times-order').textContent='Mayor a menor por horas trabajadas';
+    legend.replaceChildren();for(const [,label,key]of [...timeCategories,['','Sin clasificar','unclassified']]){const item=el('span',label);item.prepend(el('i','',key));legend.append(item);}
     chart.replaceChildren();if(!snapshot)return;
     if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(input.value)){note.textContent='Selecciona un mes válido.';return;}
     const result=monthlyEquipmentTimes(fleet,snapshot,input.value,todayLocal());
@@ -56,5 +62,6 @@ export function mountEquipmentTimes(board){
     for(const group of groups.values())if(!group.children.length)group.append(el('p','No hay equipos en el catálogo para esta mina.','fleet-source-note'));
   }
   input.addEventListener('change',render);
-  return {async refresh(nextFleet){fleet=nextFleet;const current=++generation;try{await client.load();if(current!==generation)return;snapshot=client.snapshot;render();}catch{if(current!==generation)return;snapshot=null;chart.replaceChildren();note.textContent='No se pudieron actualizar las horas. Vuelve a pulsar Actualizar para consultar el acumulado mensual.';}}};
+  select.addEventListener('change',()=>{selected=true;render();});
+  return {async refresh(nextFleet,report){fleet=nextFleet;reported=report?.availability?report:null;select.querySelector('[value="mechanical"]').disabled=!reported;if(reported&&!selected)select.value='mechanical';if(reported)render();const current=++generation;try{await client.load();if(current!==generation)return;snapshot=client.snapshot;render();}catch{if(current!==generation)return;snapshot=null;if(select.value==='mechanical'&&reported){render();return;}chart.replaceChildren();note.textContent='No se pudieron actualizar las horas. Vuelve a pulsar Actualizar para consultar el acumulado mensual.';}}};
 }

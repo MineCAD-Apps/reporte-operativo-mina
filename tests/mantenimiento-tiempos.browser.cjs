@@ -13,6 +13,7 @@ const server=http.createServer((req,res)=>{
   const page=await browser.newPage({serviceWorkers:'block',viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{const RealDate=Date;globalThis.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['2026-12-18T18:00:00Z']))}static now(){return RealDate.parse('2026-12-18T18:00:00Z')}};});
   await page.route('**/mantenimiento-conexion.mjs',r=>r.fulfill({contentType:'text/javascript',body:'export const maintenanceConnection={apiUrl:null};'}));
+  await page.route('**/fuentes-config.mjs*',r=>r.fulfill({contentType:'text/javascript',body:'export const fuentes=Object.fromEntries(["equipos","mantenimiento","costos"].map(id=>[id,{id,url:null}]));'}));
   const base=`http://127.0.0.1:${server.address().port}`;
   await page.goto(base+'/area.html?area=mantenimiento');await page.waitForFunction(()=>document.querySelectorAll('.equipment-time-row').length===16);
   const work=page.locator('.maintenance-workspace'),divider=page.getByRole('separator');

@@ -20,13 +20,14 @@ function validNumber(value) {
   return Number.isFinite(number) && number >= 0 ? number : null;
 }
 export function explosiveKg(week) {
+  if(week.agenteUnidad==null)return null;
   const agentFactor = week.agenteUnidad === 'kg' ? 1 : week.agenteUnidad === 'saco' ? 25 : null;
   if (agentFactor === null) throw Error('Unidad de agente explosivo desconocida.');
   return week.agenteCantidad * agentFactor + week.piezas1x8 * .11 + week.piezas1x39 * .416;
 }
 export function allocateWeeks(archive, mine, period) {
   const totals = {DIESEL: null, EXPLOSIVO: null, BROCA: null, BARRA: null};
-  const covered = new Set(), detail = [];
+  const covered = new Set(), detail = [],unknown = new Set();
   if (archive?.mina !== mine) return {totals, detail, coveredDays: 0};
   for (const week of archive.semanas) {
     const from = [period.start, week.desde].sort().at(-1);
@@ -35,16 +36,17 @@ export function allocateWeeks(archive, mine, period) {
     if (!days) continue;
     const fraction = days / daysBetween(week.desde, week.hasta);
     const values = {DIESEL: week.diesel, EXPLOSIVO: explosiveKg(week), BROCA: week.brocas, BARRA: week.barras};
-    for (const [key, value] of Object.entries(values)) totals[key] = (totals[key] ?? 0) + value * fraction;
+    for (const [key, value] of Object.entries(values)){if(value===null)unknown.add(key);else totals[key] = (totals[key] ?? 0) + value * fraction;}
     for (let day = timestamp(from); day <= timestamp(to); day += DAY) {
       const key = dateText(day);
       if (covered.has(key)) throw Error('El archivo tiene semanas superpuestas.');
       covered.add(key);
     }
-    detail.push({from, to, days, fraction, diesel: values.DIESEL * fraction, explosive: values.EXPLOSIVO * fraction,
+    detail.push({from, to, days, fraction, diesel: values.DIESEL * fraction, explosive: values.EXPLOSIVO===null?null:values.EXPLOSIVO * fraction,
       brocas: values.BROCA * fraction, barras: values.BARRA * fraction});
   }
-  return {totals, detail, coveredDays: covered.size};
+  for(const key of unknown)totals[key]=null;
+  return {totals, detail, coveredDays: covered.size,unknown:[...unknown]};
 }
 function periodRows(rows, mine, period) {
   return (rows || []).filter(row => (!row.mina || row.mina === mine) && row.fecha >= period.start && row.fecha <= period.cutoff);
@@ -55,6 +57,7 @@ export function calculateMonthly({mine, period, inputs = [], shipments = [], dri
   const useWeekly = source === 'weekly' || (source === 'auto' && inputsOk && !live.length && weekly.coveredDays > 0);
   const totals = {DIESEL: null, EXPLOSIVO: null, BROCA: null, BARRA: null};
   const problems = [];
+  if(useWeekly&&weekly.unknown?.includes('EXPLOSIVO'))problems.push('Confirmar unidad del agente explosivo en el archivo semanal antes de calcular kg.');
   const vouchers=source==='auto'?selectExplosiveVouchers(explosiveLedger,mine,period):null;
   const supplemental=source==='auto'?selectSantaInputs(consumptionLedger,mine,period):null;
   let invalidOutsideInputs=new Set();

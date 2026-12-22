@@ -71,3 +71,12 @@
 .availability-calendar { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin-bottom:20px; }.weekday { text-align:center; padding:8px 0; color:var(--muted); font-size:12px; }.calendar-day { text-align:center; padding:14px 4px; border-radius:8px; font-size:13px; background:#e4eaf0; color:#617387; border:1px solid #d3dde6; }.calendar-day.available { background:#dff2e5; color:#1a7043; border-color:#9bcbae; }.calendar-day.unavailable { background:#fbe1e3; color:#a32c35; border-color:#e7a5ac; }.calendar-day.mixed { background:#fff0cf; color:#805817; border-color:#dfbd76; }
 .maintenance-table { overflow:auto; border:1px solid var(--line); border-radius:10px; background:white; }.maintenance-table td { white-space:normal; min-width:115px; font-size:12px; line-height:1.5; }.maintenance-table th { font-size:12px; }.service-status { font-weight:700; }.service-status.overdue { color:#a32c35; }.service-status.done { color:#1a7043; }.service-status.due { color:#805817; }
 @media(max-width:760px){.fleet-columns{grid-template-columns:1fr}.equipment-dialog-content{padding:16px}.equipment-dialog-header{padding:16px}.equipment-dialog-header h2{font-size:19px}.history-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-controls{gap:6px}.calendar-controls button{max-width:105px}.equipment-overview{align-items:flex-start}.equipment-dialog{max-height:calc(100dvh - 16px);width:calc(100% - 16px)}.equipment-card-action{margin-left:auto}}
+.equipment-time-row.mechanical-row{grid-template-columns:minmax(0,38%) minmax(0,1fr) 30px;gap:6px}
+.mechanical-percent{font-size:9px;text-align:right;font-variant-numeric:tabular-nums;color:#345a75}
+.equipment-time-bar>.available,.equipment-times-legend i.available{background:#2d9570}
+.equipment-time-bar>.rehab,.equipment-times-legend i.rehab{background:#c19342}
+.equipment-time-bar>.retired,.equipment-times-legend i.retired{background:#58616b}
+.availability-reconciliation{font-size:9px;color:#72592e;line-height:1.5;margin-top:10px}
+.availability-reconciliation summary{cursor:pointer}.availability-reconciliation p{margin:5px 0}
+.equipment-times-month select{font-size:10px;max-width:100%;min-height:25px}
+.maintenance-source-link{font-size:10px;color:#245e92;white-space:normal;padding:5px}

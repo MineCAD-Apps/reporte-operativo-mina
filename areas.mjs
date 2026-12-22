@@ -1,5 +1,5 @@
 import {areas} from './areas-config.mjs';
-import {loadSnapshot} from './datos-area.mjs';
+import {loadSnapshot} from './datos-area.mjs?v=84';
 import {renderSourceState} from './fuentes-ui.mjs';
 const $ = id => document.getElementById(id);
 const key = new URLSearchParams(location.search).get('area');
@@ -17,7 +17,9 @@ if (!area) {
   $('areaDescription').textContent = area.description;
   $('areaIcon').src = 'iconos/' + key + '.svg';
   document.title = area.name + ' · MineCAD';
-  const maintenance = key === 'mantenimiento' ? (await import('./mantenimiento.mjs?v=70')).mountMaintenance({onUpdate:refresh}) : null;
+  const maintenance = key === 'mantenimiento' ? (await import('./mantenimiento.mjs?v=84')).mountMaintenance({onUpdate:refresh}) : null;
+  const sharedMaintenance=!!maintenance&&new URLSearchParams(location.search).get('fuente')==='compartida';
+  if(maintenance){const link=element('a',sharedMaintenance?'Ver reporte recibido':'Abrir captura compartida','maintenance-source-link');link.href='area.html?area=mantenimiento'+(sharedMaintenance?'':'&fuente=compartida');$('refreshData').before(link);}
   const safety = key === 'seguridad-medio-ambiente' ? (await import('./seguridad-area.mjs')).mountSafetyArea() : null;
   for (const item of area.metrics) {
     const card = element('article', '', 'metric-card');
@@ -38,7 +40,7 @@ if (!area) {
     $('refreshData').disabled = true;
     $('sourceState').textContent = 'Consultando fuente…';
     try {
-      const result = safety ? await safety.refresh() : await loadSnapshot(key);
+      const result = safety ? await safety.refresh() : await loadSnapshot(key,sharedMaintenance?{config:{mantenimiento:{url:null}}}:{});
       renderSourceState(result);
       if (maintenance) await maintenance.refresh(result);
       $('metricsNote').textContent = result.data ? 'Según el corte publicado de la fuente' : 'Se mostrarán al conectar la fuente';

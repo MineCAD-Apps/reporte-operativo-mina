@@ -1,4 +1,4 @@
-import {fuentes} from './fuentes-config.mjs';
+import {fuentes} from './fuentes-config.mjs?v=84';
 import {validateMaintenance} from './mantenimiento-model.mjs';
 import {maintenanceConnection} from './mantenimiento-conexion.mjs';
 import {maintenanceClient} from './mantenimiento-client.mjs';

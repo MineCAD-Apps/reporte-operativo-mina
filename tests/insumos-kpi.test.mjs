@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {allocateWeeks, explosiveKg, calculateMonthly, monthPeriod, monthlyReportHtml} from '../insumos-kpi.mjs';
-const archive = JSON.parse(await readFile(new URL('../consumos-unificacion.json', import.meta.url)));
+const updatedArchive = JSON.parse(await readFile(new URL('../consumos-unificacion.json', import.meta.url)));
+const archive={...updatedArchive,semanas:updatedArchive.semanas.filter(w=>w.hasta<='2026-12-13')};
 const mine = archive.mina;
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} != ${expected}`);
 const december = monthPeriod('2026-12', '2026-12-31', '2026-12-16');
@@ -66,3 +67,5 @@ test('mes abierto, corte parcial y cobertura incompleta impiden reporte cerrado'
   assert.match(html,/42.5/); assert.match(html,/valores fijos/); assert.doesNotMatch(html,/<script/);
   assert.throws(()=>monthlyReportHtml({...result,canClose:false,validatedAt:'now'}),/completo/);
 });
+
+test('actualización al 20 conserva consumos previos, agrega una semana y mantiene la unidad pendiente sin inventar kg',()=>{const result=allocateWeeks(updatedArchive,mine,monthPeriod('2026-12','2026-12-20','2026-12-21'));near(result.totals.DIESEL,12044.571428571428);near(result.totals.BROCA,17);near(result.totals.BARRA,5.714285714285714);assert.equal(result.coveredDays,20);assert.equal(result.totals.EXPLOSIVO,null);assert.equal(result.detail.at(-1).explosive,null);});

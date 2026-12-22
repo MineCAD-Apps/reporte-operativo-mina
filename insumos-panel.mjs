@@ -1,5 +1,5 @@
-import {calculateMonthly, monthlyReportHtml} from './insumos-kpi.mjs?v=58';
-const archivePromise = fetch('./consumos-unificacion.json?v=51').then(response => {
+import {calculateMonthly, monthlyReportHtml} from './insumos-kpi.mjs?v=84';
+const archivePromise = fetch('./consumos-unificacion.json?v=84').then(response => {
   if (!response.ok) throw Error('No se pudo leer el archivo semanal.');
   return response.json();
 }).then(data => ({data}), error => ({error: error.message}));
@@ -8,7 +8,7 @@ const consumptionPromise=fetch('./consumos-santa-maria-diciembre-2026.json?v=57'
 export const loadWeeklyArchive = async () => {const [archive,vouchers,consumption]=await Promise.all([archivePromise,vouchersPromise,consumptionPromise]);return {...archive,explosiveLedger:vouchers.data,vouchersError:vouchers.error,consumptionLedger:consumption.data,consumptionError:consumption.error};};
 export function createInputsPanel(root) {
   const $ = id => root.querySelector('[data-field="' + id + '"]');
-  const formatted = value => Number(value).toLocaleString('es-MX',{maximumFractionDigits:1,minimumFractionDigits:1});
+  const formatted = value => value==null?'—':Number(value).toLocaleString('es-MX',{maximumFractionDigits:1,minimumFractionDigits:1});
   const monthLabel = month => new Date(month+'-02T12:00:00').toLocaleDateString('es-MX',{month:'long',year:'numeric'});
   const shortDate = date => new Date(date+'T12:00:00').toLocaleDateString('es-MX',{day:'2-digit',month:'short'});
   let context = null, current = null;

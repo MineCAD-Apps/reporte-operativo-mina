@@ -7,6 +7,7 @@ export const timeCategories = [
   ['HORAS_MANTENIMIENTO_PREVENTIVO', 'Horas mantenimiento preventivo', 'preventive']
 ];
 function equipmentKey(value) {
+  const raw=String(value||'');if(/^(ST|SCOOPTRAM)\b/i.test(raw)&&(/½|0[.,]5\s*YD|1\s*\/\s*2/i.test(raw)||/^ST\s*\.5$/i.test(raw)))return 'ST 12 HALF';
   const name=normalize(value), match=name.match(/^(ST|SCOOPTRAM|CAMION|CBP)\s*0*(\d+)(?:\s|$)/);
   return match ? `${['ST','SCOOPTRAM'].includes(match[1])?'ST':'CAMION'} ${Number(match[2])}` : name;
 }

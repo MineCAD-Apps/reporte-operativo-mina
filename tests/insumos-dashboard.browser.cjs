@@ -54,9 +54,9 @@ const server = http.createServer((req,res) => {
     assert.match(await santa('inputsCoverage').textContent(),/27 vales.*15-dic/);
     assert.match(await santa('inputsNote').textContent(),/faltan consumos posteriores/);
     assert.equal(await page.locator('[data-mine="santa-maria"] .inline-detail').filter({has:page.locator('summary',{hasText:'Ver vales de explosivo de Santa María'})}).locator('tbody tr').count(),27);
-    assert.match(await page.locator(sel('#inputsCoverage')).textContent(),/13 de 16/);
+    assert.match(await page.locator(sel('#inputsCoverage')).textContent(),/16 de 16/);
     assert.match(await page.locator('[data-mine="santa-maria"] [data-field="kpiDieselRate"]').textContent(),/239\.3 L\/t/);
-    assert.match(await page.locator(sel('#kpiExplosiveTotal')).textContent(),/968\.1 kg/);
+    assert.equal(await page.locator(sel('#kpiExplosiveTotal')).textContent(),'—');
     assert.match(await page.locator(sel('#kpiDrilledMeters')).textContent(),/170\.0 m/);
     assert.equal(await page.locator(sel('#inputsMonthlyReport')).isDisabled(),true);
     const queries=await page.evaluate(()=>window.__queries.at(-1));

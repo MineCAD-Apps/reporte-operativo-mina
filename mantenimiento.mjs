@@ -1,7 +1,7 @@
-import {loadSnapshot} from './datos-area.mjs';
+import {loadSnapshot} from './datos-area.mjs?v=84';
 import {buildFleet, localEquipment, equipmentIcon, equipmentState, dailyHistory, serviceStatus, todayLocal} from './mantenimiento-model.mjs';
 import {maintenanceActions} from './mantenimiento-form.mjs';
-import {mountEquipmentTimes} from './mantenimiento-tiempos.mjs?v=70';
+import {mountEquipmentTimes} from './mantenimiento-tiempos.mjs?v=84';
 
 const names = {available:'Disponible', unavailable:'Fuera de servicio', unknown:'Sin estado registrado', mixed:'Día con ambos estados'};
 const places = [['santa-maria','Mina Santa María'], ['unificacion','Mina Unificación'], ['taller-central','Taller Central']];
@@ -52,7 +52,12 @@ export function mountMaintenance({onUpdate} = {}) {
     intro.append(image,info); content.append(intro,el('p',sourceText,'fleet-source-note'));
     if(saveNotice.textContent)content.append(el('p',saveNotice.textContent,'maintenance-save-notice'));
     const reading = el('div', '', 'hourmeter'); reading.append(el('span','Último horómetro registrado'),el('strong',number(equipment.horometro)),el('small',equipment.fechaHorometro ? `Lectura del ${dateLabel(equipment.fechaHorometro)}` : 'Fecha de lectura sin registrar'));
-    content.append(reading,maintenanceActions({equipment,revision:maintenanceSnapshot?.data?.version,onSaved:async response=>{
+    content.append(reading);
+    if(maintenanceSnapshot?.data?.readOnlyImport){
+      if(equipment.observacionReporte)content.append(el('p','Observación general: '+equipment.observacionReporte,'fleet-source-note'));
+      for(const note of equipment.notasSinFecha||[])content.append(el('p','Nota sin fecha: '+note.texto,'fleet-source-note'));
+      content.append(el('p','Consulta del reporte de Mantenimiento. Este corte no contiene horómetros ni un programa preventivo confirmado.','fleet-source-note'));
+    }else content.append(maintenanceActions({equipment,revision:maintenanceSnapshot?.data?.version,onSaved:async response=>{
       if(response?.ok)saveNotice.textContent=response.published===false?'Registro guardado. Publicación pendiente; no es necesario volver a guardarlo.':'Último registro guardado y publicación actualizada.';
       await onUpdate?.();
     }}));
@@ -113,15 +118,15 @@ export function mountMaintenance({onUpdate} = {}) {
 
   async function refresh(maintenance){
     maintenanceSnapshot=maintenance;
-    const catalog=await loadSnapshot('equipos');let equipment=catalog.data?.records||[],isLocal=false;
+    const catalog=maintenance.data?.catalog?{state:'ready',data:{records:maintenance.data.catalog,version:maintenance.data.version}}:await loadSnapshot('equipos');let equipment=catalog.data?.records||[],isLocal=false;
     if(catalog.state==='unconfigured'){
       localCatalogPromise ||= fetch('catalogos.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Sin catálogo de referencia');return response.json();}).then(localEquipment).catch(()=>[]);
       equipment=await localCatalogPromise;isLocal=true;
     }
     fleet=buildFleet(equipment,maintenance.data?.records||[]);
-    void times.refresh(fleet);
+    void times.refresh(fleet,maintenance.data);
     const unmatched=(maintenance.data?.records||[]).filter(row=>!equipment.some(e=>e.equipoId===row.equipoId)).length;
-    sourceText=[isLocal?'Equipos del catálogo local de referencia. La columna indica la asignación de mina; falta confirmar la ubicación física.':catalog.data?`Catálogo de equipos: versión ${catalog.data.version}.`:'El catálogo compartido de equipos no está disponible.',
+    sourceText=[maintenance.data?.readOnlyImport?`Reporte de Mantenimiento: ${maintenance.data.filename}. Estados diarios hasta ${maintenance.data.dataThrough.slice(0,10)}. Disponible no equivale a horas trabajadas. Las notas sin fecha se conservan como observaciones.`:isLocal?'Equipos del catálogo local de referencia. La columna indica la asignación de mina; falta confirmar la ubicación física.':catalog.data?`Catálogo de equipos: versión ${catalog.data.version}.`:'El catálogo compartido de equipos no está disponible.',
       catalog.state==='stale'?'El catálogo no pudo actualizarse. Se conserva la última consulta válida.':'',maintenance.data?`Mantenimiento: versión ${maintenance.data.version}.`:'Disponibilidad, historial y servicios pendientes de conexión.',maintenance.state==='stale'?'Los datos de mantenimiento no pudieron actualizarse.':'',unmatched?`${unmatched} ficha(s) sin correspondencia en el catálogo de equipos.`:''].filter(Boolean).join(' ');
     note.textContent=sourceText;columns.replaceChildren();unresolved.replaceChildren();
     for(const [key,name] of places){
