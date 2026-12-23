@@ -42,6 +42,6 @@ export function mountInventory(card){
     content.append(table('Cajas abiertas',['Producto','Lote','Piezas anotadas'],cut.openBoxes.map(row=>[row.name,row.lot,row.pieces==null?'No reportada':String(row.pieces)])));
     for(const text of cut.notes)content.append(element('p',text));button.hidden=false;
   }
-  fetch(new URL('./data/inventario-unificacion-2026-12-20.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
+  fetch(new URL('./data/inventario-unificacion-2026-12-21.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
   return {update};
 }

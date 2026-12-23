@@ -39,7 +39,7 @@ async function openOperation(){
   document.querySelector('.dashboard-grid').hidden=true;document.querySelector('.global-column').hidden=true;
   document.querySelector('.filter-heading h2').textContent='Consulta operativa · una mina';
   try{
-    const {createOperationDashboard}=await import('./operation-dashboard.mjs?v=83');
+    const {createOperationDashboard}=await import('./operation-dashboard.mjs?v=88');
     operation=createOperationDashboard({root:document.getElementById('operationWorkspace'),getData:key=>operationSnapshots.get(key),query:specs=>dashboardClient.call('loadOperationalQueries',specs)});
     operation.show();
   }catch(error){showError('No se pudo abrir Operación mina: '+error.message);}
