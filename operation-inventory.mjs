@@ -32,7 +32,7 @@ export function mountInventory(card){
     if(dialog.open)dialog.close();
     const cutoff=snapshot?.period?.cutoff||'',cut=selectInventory(cuts,mine.key,cutoff);
     if(!cut){note.textContent=mine.key==='unificacion'?(failed?'No se pudo consultar el corte de inventario.':!cutoff?'Esperando la fecha de corte.':cuts.length?'Sin inventario registrado anterior al corte seleccionado.':'Consultando corte de inventario…'):'Inventario pendiente de conexión.';return;}
-    note.textContent=(cut.sourceType==='report'?'Cierre reportado: ':'Corte fotografiado: ')+cut.asOf+' · '+cut.shift+'.er turno'+(cut.reportedOn?' · Reportado: '+cut.reportedOn:'');
+    note.textContent=(cut.dateBasis==='user-confirmed-close'?'Cierre confirmado: ':cut.sourceType==='report'?'Cierre reportado: ':'Corte fotografiado: ')+cut.asOf+' · '+cut.shift+'.er turno'+(cut.reportedOn?' · Reportado: '+cut.reportedOn:'');
     for(const item of cut.items.filter(row=>row.group==='Explosivos')){const group=element('div');group.append(element('dt',item.name),element('dd',inventoryQuantityLabel(item)));summary.append(group);}
     summary.append(element('small','Mexamón: 25 kg por saco. Unidades de artificios por confirmar.'));
     content.append(element('p',note.textContent),element('p',cut.status));
@@ -42,6 +42,6 @@ export function mountInventory(card){
     content.append(table('Cajas abiertas',['Producto','Lote','Piezas anotadas'],cut.openBoxes.map(row=>[row.name,row.lot,row.pieces==null?'No reportada':String(row.pieces)])));
     for(const text of cut.notes)content.append(element('p',text));button.hidden=false;
   }
-  fetch(new URL('./data/inventario-unificacion-2026-12-21.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
+  fetch(new URL('./data/inventario-unificacion-2026-12-22.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
   return {update};
 }

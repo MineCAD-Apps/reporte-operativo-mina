@@ -1,4 +1,4 @@
-import {mountOperationResources} from './operation-resources.mjs?v=88';
+import {mountOperationResources} from './operation-resources.mjs?v=89';
 import {dailyOperationActivity,planOperationLabels} from './operation-daily-activity.mjs?v=50';
 import {createWeeklyWidget} from './operation-weekly-widget.mjs?v=54';
 import {DASHBOARD_MINES} from './dashboard-data.mjs?v=41';

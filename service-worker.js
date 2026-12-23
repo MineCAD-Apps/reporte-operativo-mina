@@ -1,4 +1,4 @@
-const CACHE_NAME = "minecad-control-shell-v88-inventario-unificacion-21";
+const CACHE_NAME = "minecad-control-shell-v89-inventario-cierre-22";
 
 const APP_SHELL = [
   "./data/mantenimiento-reporte-2026-12-20.json",
@@ -11,13 +11,13 @@ const APP_SHELL = [
   "./fuentes-config.mjs?v=84",
   "./insumos-kpi.mjs?v=84",
   "./consumos-unificacion.json?v=85",
-  "./data/inventario-unificacion-2026-12-21.json",
-  "./operation-inventory.mjs?v=88",
-  "./operation-resources.mjs?v=88",
-  "./operation-dashboard.mjs?v=88",
+  "./data/inventario-unificacion-2026-12-22.json",
+  "./operation-inventory.mjs?v=89",
+  "./operation-resources.mjs?v=89",
+  "./operation-dashboard.mjs?v=89",
   "./gerencia-plans.mjs?v=79",
   "./data/gerencia-planes-r5.json",
-  "./dashboard.js?v=inventario-88",
+  "./dashboard.js?v=inventario-89",
   "./gerencia.css?v=82",
   "./gerencia-view.mjs?v=82",
   "./gerencia-model.mjs?v=81",
