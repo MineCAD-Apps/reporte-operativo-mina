@@ -12,10 +12,17 @@ export function inventorySacks(item){
   return Number.isFinite(kilograms)?{sacks:item.sacks,kgPerSack:item.kgPerSack,kilograms}:null;
 }
 export function inventoryQuantityLabel(item){
+  if(item.unit==='Piezas')return item.notation+' piezas';
+  const cord=inventoryCord(item);
+  if(cord)return cord.rolls+' rollos de 500 m · '+cord.looseMeters+' m sueltos';
   const bags=inventorySacks(item);
   if(bags)return bags.sacks.toLocaleString('es-MX')+' sacos · '+bags.kilograms.toLocaleString('es-MX',{maximumFractionDigits:2})+' kg';
   const quantity=inventoryQuantities(item);
   return quantity.closedBoxes!==null&&quantity.loosePieces!==null?quantity.closedBoxes+' cajas cerradas · '+quantity.loosePieces+' piezas sueltas':item.notation;
+}
+export function inventoryCord(item){
+  if(item.unit!=='Rollos de 500 m y metros sueltos'||!Number.isSafeInteger(item.rolls)||item.rolls<0||!Number.isSafeInteger(item.looseMeters)||item.looseMeters<0||item.metersPerRoll!==500)return null;
+  return {rolls:item.rolls,looseMeters:item.looseMeters,metersPerRoll:500};
 }
 export function mountInventory(card){
   card.querySelector('.op-resource-value').remove();card.querySelector('small').remove();
@@ -34,14 +41,17 @@ export function mountInventory(card){
     if(!cut){note.textContent=mine.key==='unificacion'?(failed?'No se pudo consultar el corte de inventario.':!cutoff?'Esperando la fecha de corte.':cuts.length?'Sin inventario registrado anterior al corte seleccionado.':'Consultando corte de inventario…'):'Inventario pendiente de conexión.';return;}
     note.textContent=(cut.dateBasis==='user-confirmed-close'?'Cierre confirmado: ':cut.sourceType==='report'?'Cierre reportado: ':'Corte fotografiado: ')+cut.asOf+' · '+cut.shift+'.er turno'+(cut.reportedOn?' · Reportado: '+cut.reportedOn:'');
     for(const item of cut.items.filter(row=>row.group==='Explosivos')){const group=element('div');group.append(element('dt',item.name),element('dd',inventoryQuantityLabel(item)));summary.append(group);}
-    summary.append(element('small','Mexamón: 25 kg por saco. Unidades de artificios por confirmar.'));
+    summary.append(element('small','Mexamón: 25 kg por saco. Noneles LP, MS y cañuelas: piezas. Cordón: rollos de 500 m y metros sueltos.'));
     content.append(element('p',note.textContent),element('p',cut.status));
-    content.append(table('Explosivos y artificios',['Producto','Cajas cerradas','Piezas sueltas','Registro original'],cut.items.filter(row=>!inventorySacks(row)).map(row=>{const q=inventoryQuantities(row);return [row.name,q.closedBoxes===null?'—':String(q.closedBoxes),q.loosePieces===null?'—':String(q.loosePieces),row.notation+(row.unit?'':' · Unidad por confirmar')];})));
+    content.append(table('Explosivos en cajas',['Producto','Cajas cerradas','Piezas sueltas','Registro original'],cut.items.filter(row=>row.group==='Explosivos'&&!inventorySacks(row)).map(row=>{const q=inventoryQuantities(row);return [row.name,q.closedBoxes===null?'—':String(q.closedBoxes),q.loosePieces===null?'—':String(q.loosePieces),row.notation+(row.unit?'':' · Unidad por confirmar')];})));
+    content.append(table('Artificios',['Producto','Existencias','Registro original'],cut.items.filter(row=>row.group==='Artificios'&&!inventoryCord(row)).map(row=>[row.name,inventoryQuantityLabel(row)+(row.unit?'':' · Unidad por confirmar'),row.notation])));
+    const cords=cut.items.filter(row=>inventoryCord(row));
+    if(cords.length)content.append(table('Cordón detonante',['Producto','Rollos de 500 m','Metros sueltos','Registro original'],cords.map(row=>{const q=inventoryCord(row);return [row.name,String(q.rolls),String(q.looseMeters),row.notation];})));
     const sacks=cut.items.filter(row=>inventorySacks(row));
     if(sacks.length)content.append(table('Existencias en sacos',['Producto','# de sacos','Kg por saco','Kg'],sacks.map(row=>{const q=inventorySacks(row);return [row.name,q.sacks.toLocaleString('es-MX'),q.kgPerSack.toLocaleString('es-MX'),q.kilograms.toLocaleString('es-MX',{maximumFractionDigits:2})];})));
     content.append(table('Cajas abiertas',['Producto','Lote','Piezas anotadas'],cut.openBoxes.map(row=>[row.name,row.lot,row.pieces==null?'No reportada':String(row.pieces)])));
     for(const text of cut.notes)content.append(element('p',text));button.hidden=false;
   }
-  fetch(new URL('./data/inventario-unificacion-2026-12-22.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
+  fetch(new URL('./data/inventario-unificacion-2026-12-22-v2.json',import.meta.url),{cache:'force-cache'}).then(async response=>{if(!response.ok)throw Error('Inventario no disponible');const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.cuts)||data.cuts.some(cut=>!Array.isArray(cut.items)||!Array.isArray(cut.openBoxes)||!Array.isArray(cut.notes)))throw Error('Inventario inválido');cuts=data.cuts;}).catch(()=>{failed=true;}).finally(()=>{if(context)update(context.snapshot,context.mine);});
   return {update};
 }

@@ -1,8 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {selectInventory,inventoryQuantities,inventoryQuantityLabel,inventorySacks} from '../operation-inventory.mjs';
+import {selectInventory,inventoryQuantities,inventoryQuantityLabel,inventorySacks,inventoryCord} from '../operation-inventory.mjs';
 const data=JSON.parse(fs.readFileSync(new URL('../data/inventario-unificacion-2026-12-16-v3.json',import.meta.url)));
+test('las unidades confirmadas se muestran en el cierre vigente y sus históricos',()=>{
+ const latest=JSON.parse(fs.readFileSync(new URL('../data/inventario-unificacion-2026-12-22-v2.json',import.meta.url)));
+ assert.equal(selectInventory(latest.cuts,'unificacion','2026-12-21').asOf,'2026-12-20');
+ for(const cut of latest.cuts){
+  for(const row of cut.items.filter(item=>/^(LP|MS) #/.test(item.name)||item.name==='Cañuela'))assert.equal(inventoryQuantityLabel(row),row.notation+' piezas');
+  const cord=cut.items.find(item=>item.name==='Cordón'),[rolls,looseMeters]=cord.notation.split('-').map(Number);
+  assert.deepEqual(inventoryCord(cord),{rolls,looseMeters,metersPerRoll:500});
+ }
+ assert.equal(inventoryQuantityLabel(latest.cuts[0].items.find(item=>item.name==='Cordón')),'2 rollos de 500 m · 141 m sueltos');
+ assert.equal(inventoryQuantityLabel({unit:'Piezas',notation:'0'}),'0 piezas');
+ assert.equal(inventoryCord({unit:'Rollos de 500 m y metros sueltos',rolls:2,looseMeters:null,metersPerRoll:500}),null);
+ assert.equal(latest.cuts[0].items.find(item=>item.name==='Termolita').unit,null);
+});
 test('el corte fotografiado solo se usa en Unificación desde su fecha',()=>{
  assert.equal(selectInventory(data.cuts,'santa-maria','2026-12-18'),null);
  assert.equal(selectInventory(data.cuts,'unificacion','2026-12-15'),null);

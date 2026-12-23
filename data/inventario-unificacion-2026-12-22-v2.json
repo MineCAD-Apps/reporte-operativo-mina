@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 1,
+  "cuts": [
+    {
+      "mine": "unificacion",
+      "asOf": "2026-12-22",
+      "shift": 3,
+      "source": "Dos fotografías de los pizarrones de polvorín N.° 5 y artificios, fechados 21 de diciembre de 2026, proporcionadas por el usuario",
+      "status": "Existencias al cierre del 22 de diciembre de 2026, fecha confirmada por el usuario. Los pizarrones muestran 21 de diciembre; se transcriben las cantidades de la columna Turno 3. Noneles LP, MS y cañuelas en piezas; cordón en rollos de 500 m y metros sueltos. Unidad de Termolita pendiente de confirmar.",
+      "items": [
+        {
+          "name": "Emulex 1 (1 × 8)",
+          "group": "Explosivos",
+          "notation": "11-64",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 11,
+          "loosePieces": 64,
+          "quantitySource": "Fotografía del 21 de diciembre de 2026, columna Turno 3; desglose de cajas cerradas y piezas sueltas confirmado previamente por el usuario"
+        },
+        {
+          "name": "Emulex 1 (1 × 39) Alto",
+          "group": "Explosivos",
+          "notation": "9-1",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 9,
+          "loosePieces": 1,
+          "quantitySource": "Fotografía del 21 de diciembre de 2026, columna Turno 3; desglose de cajas cerradas y piezas sueltas confirmado previamente por el usuario"
+        },
+        {
+          "name": "Emulex C (1 × 39)",
+          "group": "Explosivos",
+          "notation": "16-26",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 16,
+          "loosePieces": 26,
+          "quantitySource": "Fotografía del 21 de diciembre de 2026, columna Turno 3; desglose de cajas cerradas y piezas sueltas confirmado previamente por el usuario"
+        },
+        {
+          "name": "Mexamón",
+          "group": "Explosivos",
+          "notation": "35",
+          "unit": "Sacos de 25 kg",
+          "sacks": 35,
+          "kgPerSack": 25,
+          "quantitySource": "35 sacos en Turno 3 del pizarrón del 21 de diciembre; presentación de 25 kg confirmada previamente por el usuario"
+        },
+        {
+          "name": "LP #01",
+          "group": "Artificios",
+          "notation": "403",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #02",
+          "group": "Artificios",
+          "notation": "415",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #03",
+          "group": "Artificios",
+          "notation": "480",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #04",
+          "group": "Artificios",
+          "notation": "294",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #05",
+          "group": "Artificios",
+          "notation": "347",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #06",
+          "group": "Artificios",
+          "notation": "514",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #07",
+          "group": "Artificios",
+          "notation": "21",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #08",
+          "group": "Artificios",
+          "notation": "254",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #09",
+          "group": "Artificios",
+          "notation": "370",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #10",
+          "group": "Artificios",
+          "notation": "643",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #11",
+          "group": "Artificios",
+          "notation": "766",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #12",
+          "group": "Artificios",
+          "notation": "567",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #13",
+          "group": "Artificios",
+          "notation": "680",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #14",
+          "group": "Artificios",
+          "notation": "648",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #15",
+          "group": "Artificios",
+          "notation": "644",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #01",
+          "group": "Artificios",
+          "notation": "115",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #02",
+          "group": "Artificios",
+          "notation": "116",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #03",
+          "group": "Artificios",
+          "notation": "118",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #04",
+          "group": "Artificios",
+          "notation": "121",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #05",
+          "group": "Artificios",
+          "notation": "150",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "Cañuela",
+          "group": "Artificios",
+          "notation": "312",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "Cordón",
+          "group": "Artificios",
+          "notation": "2-141",
+          "unit": "Rollos de 500 m y metros sueltos",
+          "rolls": 2,
+          "looseMeters": 141,
+          "metersPerRoll": 500,
+          "quantitySource": "Desglose confirmado por el usuario: rollos de 500 m y metros sueltos."
+        },
+        {
+          "name": "Termolita",
+          "group": "Artificios",
+          "notation": "16",
+          "unit": null
+        }
+      ],
+      "openBoxes": [
+        {
+          "name": "Emulex 1 (1 × 8)",
+          "lot": "005469288",
+          "pieces": 210
+        },
+        {
+          "name": "Emulex 1 (1 × 39)",
+          "lot": "005386352",
+          "pieces": null
+        },
+        {
+          "name": "Emulex C (1 × 39)",
+          "lot": "005336202",
+          "pieces": 56
+        }
+      ],
+      "notes": [
+        "El usuario confirmó que estas existencias corresponden al cierre del 22 de diciembre de 2026. La fecha escrita en los pizarrones es 21 de diciembre y se conserva sólo como referencia de la fuente; no constituye un corte separado del día 21.",
+        "Ambos pizarrones indican: no se utiliza explosivo en el tercer turno. Se conservan las existencias escritas sin deducir consumos ni movimientos entre turnos.",
+        "Emulex 1 (1 × 8): se transcribe 11-64 de Turno 3, aunque Turno 2 muestra 12-64. No se corrige ni se interpreta esa diferencia como consumo.",
+        "Mexamón: 35 sacos de 25 kg, equivalentes a 875 kg.",
+        "Las cantidades indicadas junto a las cajas abiertas se muestran por separado y no se suman a las existencias generales. Para Emulex 1 (1 × 39), lote 005386352, no se anotó cantidad.",
+        "Los lotes se transcriben conservando sus ceros iniciales. La fotografía no sustituye una conciliación física del almacén.",
+        "Unidades confirmadas por el usuario: noneles LP y MS y cañuelas en piezas; cordón detonante XX-XX representa rollos de 500 m y metros sueltos. Se conserva la notación original. La unidad de Termolita sigue pendiente."
+      ],
+      "sourceType": "photograph",
+      "sourceBoardDate": "2026-12-21",
+      "dateBasis": "user-confirmed-close"
+    },
+    {
+      "mine": "unificacion",
+      "asOf": "2026-12-20",
+      "shift": 1,
+      "source": "Tabla de existencias proporcionada por el usuario el 21 de diciembre de 2026, con cierre al 20 de diciembre",
+      "status": "Existencias con cierre del 20 de diciembre de 2026, reportadas el 21. Datos en la columna Turno 1; Turnos 2 y 3 sin datos.",
+      "items": [
+        {
+          "name": "Emulex 1 (1 × 8)",
+          "group": "Explosivos",
+          "notation": "12-137",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 12,
+          "loosePieces": 137,
+          "quantitySource": "Reporte del usuario: 12 cajas cerradas y 137 piezas sueltas"
+        },
+        {
+          "name": "Emulex 1 (1 × 39) Alto",
+          "group": "Explosivos",
+          "notation": "10-33",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 10,
+          "loosePieces": 33,
+          "quantitySource": "Reporte del usuario: 10 cajas cerradas y 33 piezas sueltas"
+        },
+        {
+          "name": "Emulex C (1 × 39)",
+          "group": "Explosivos",
+          "notation": "16-50",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 16,
+          "loosePieces": 50,
+          "quantitySource": "Reporte del usuario: 16 cajas cerradas y 50 piezas sueltas"
+        },
+        {
+          "name": "Mexamón",
+          "group": "Explosivos",
+          "notation": "50",
+          "unit": "Sacos de 25 kg",
+          "sacks": 50,
+          "kgPerSack": 25,
+          "quantitySource": "50 sacos reportados; presentación de 25 kg por saco confirmada previamente por el usuario"
+        },
+        {
+          "name": "LP #01",
+          "group": "Artificios",
+          "notation": "412",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #02",
+          "group": "Artificios",
+          "notation": "424",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #03",
+          "group": "Artificios",
+          "notation": "489",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #04",
+          "group": "Artificios",
+          "notation": "314",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #05",
+          "group": "Artificios",
+          "notation": "369",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #06",
+          "group": "Artificios",
+          "notation": "546",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #07",
+          "group": "Artificios",
+          "notation": "57",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #08",
+          "group": "Artificios",
+          "notation": "290",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #09",
+          "group": "Artificios",
+          "notation": "405",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #10",
+          "group": "Artificios",
+          "notation": "673",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #11",
+          "group": "Artificios",
+          "notation": "793",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #12",
+          "group": "Artificios",
+          "notation": "590",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #13",
+          "group": "Artificios",
+          "notation": "697",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #14",
+          "group": "Artificios",
+          "notation": "658",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #15",
+          "group": "Artificios",
+          "notation": "656",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #01",
+          "group": "Artificios",
+          "notation": "115",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #02",
+          "group": "Artificios",
+          "notation": "116",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #03",
+          "group": "Artificios",
+          "notation": "118",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #04",
+          "group": "Artificios",
+          "notation": "121",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #05",
+          "group": "Artificios",
+          "notation": "150",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "Cañuela",
+          "group": "Artificios",
+          "notation": "321",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "Cordón",
+          "group": "Artificios",
+          "notation": "2-236",
+          "unit": "Rollos de 500 m y metros sueltos",
+          "rolls": 2,
+          "looseMeters": 236,
+          "metersPerRoll": 500,
+          "quantitySource": "Desglose confirmado por el usuario: rollos de 500 m y metros sueltos."
+        },
+        {
+          "name": "Termolita",
+          "group": "Artificios",
+          "notation": "17",
+          "unit": null
+        }
+      ],
+      "openBoxes": [
+        {
+          "name": "Emulex 1 (1 × 8)",
+          "lot": "5405107",
+          "pieces": 210
+        },
+        {
+          "name": "Emulex 1 (1 × 39)",
+          "lot": "5386352",
+          "pieces": null
+        },
+        {
+          "name": "Emulex C (1 × 39)",
+          "lot": "5336202",
+          "pieces": 56
+        }
+      ],
+      "notes": [
+        "Las existencias corresponden al cierre del 20 de diciembre de 2026. La tabla fue reportada el 21 de diciembre y solo contiene datos en Turno 1.",
+        "Cajas cerradas y piezas sueltas se muestran por separado. No se calcula un total de piezas por caja.",
+        "Mexamón: 50 sacos de 25 kg, equivalentes a 1,250 kg.",
+        "Las cantidades de cajas abiertas son las anotadas en el reporte, no se suman a las existencias generales. La cantidad de la caja Emulex 1 (1 × 39), código 5386352, no fue reportada.",
+        "Los Turnos 2 y 3 y la cantidad faltante de la caja abierta no se interpretan como cero.",
+        "Corte capturado del reporte del usuario; no es una conexión automática al almacén.",
+        "Unidades confirmadas por el usuario: noneles LP y MS y cañuelas en piezas; cordón detonante XX-XX representa rollos de 500 m y metros sueltos. Se conserva la notación original. La unidad de Termolita sigue pendiente."
+      ],
+      "reportedOn": "2026-12-21",
+      "sourceType": "report"
+    },
+    {
+      "mine": "unificacion",
+      "asOf": "2026-12-16",
+      "shift": 3,
+      "source": "Fotografías de los pizarrones proporcionadas por el usuario",
+      "status": "Transcripción del tercer turno; desgloses de Emulex y sacos de Mexamón confirmados por el usuario. Noneles LP, MS y cañuelas en piezas; cordón en rollos de 500 m y metros sueltos. Unidad de Termolita pendiente de confirmar.",
+      "items": [
+        {
+          "name": "Emulex 1 (1 × 8)",
+          "group": "Explosivos",
+          "notation": "14-58",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 14,
+          "loosePieces": 58,
+          "quantitySource": "Desglose confirmado por el usuario: 14-58 significa 14 cajas cerradas y 58 piezas sueltas"
+        },
+        {
+          "name": "Emulex 1 (1 × 39) Alto",
+          "group": "Explosivos",
+          "notation": "10-35",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 10,
+          "loosePieces": 35,
+          "quantitySource": "Desglose confirmado por el usuario: 10 cajas cerradas y 35 piezas sueltas"
+        },
+        {
+          "name": "Emulex C (1 × 39)",
+          "group": "Explosivos",
+          "notation": "17-23",
+          "unit": "Cajas cerradas y piezas sueltas",
+          "closedBoxes": 17,
+          "loosePieces": 23,
+          "quantitySource": "Desglose confirmado por el usuario: 17 cajas cerradas y 23 piezas sueltas"
+        },
+        {
+          "name": "Mexamón",
+          "group": "Explosivos",
+          "notation": "68",
+          "unit": "Sacos de 25 kg",
+          "sacks": 68,
+          "kgPerSack": 25,
+          "quantitySource": "Confirmado por el usuario: 68 sacos de 25 kg cada uno"
+        },
+        {
+          "name": "LP #01",
+          "group": "Artificios",
+          "notation": "425",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #02",
+          "group": "Artificios",
+          "notation": "437",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #03",
+          "group": "Artificios",
+          "notation": "502",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #04",
+          "group": "Artificios",
+          "notation": "348",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #05",
+          "group": "Artificios",
+          "notation": "405",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #06",
+          "group": "Artificios",
+          "notation": "594",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #07",
+          "group": "Artificios",
+          "notation": "105",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #08",
+          "group": "Artificios",
+          "notation": "330",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #09",
+          "group": "Artificios",
+          "notation": "437",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #10",
+          "group": "Artificios",
+          "notation": "703",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #11",
+          "group": "Artificios",
+          "notation": "825",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #12",
+          "group": "Artificios",
+          "notation": "623",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #13",
+          "group": "Artificios",
+          "notation": "716",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #14",
+          "group": "Artificios",
+          "notation": "663",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "LP #15",
+          "group": "Artificios",
+          "notation": "661",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #01",
+          "group": "Artificios",
+          "notation": "115",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #02",
+          "group": "Artificios",
+          "notation": "116",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #03",
+          "group": "Artificios",
+          "notation": "118",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #04",
+          "group": "Artificios",
+          "notation": "121",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "MS #05",
+          "group": "Artificios",
+          "notation": "150",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "Cañuela",
+          "group": "Artificios",
+          "notation": "335",
+          "unit": "Piezas",
+          "quantitySource": "Unidad confirmada por el usuario: noneles LP, MS y cañuelas se contabilizan en piezas."
+        },
+        {
+          "name": "Cordón",
+          "group": "Artificios",
+          "notation": "2-367",
+          "unit": "Rollos de 500 m y metros sueltos",
+          "rolls": 2,
+          "looseMeters": 367,
+          "metersPerRoll": 500,
+          "quantitySource": "Desglose confirmado por el usuario: rollos de 500 m y metros sueltos."
+        },
+        {
+          "name": "Termolita",
+          "group": "Artificios",
+          "notation": "19",
+          "unit": null
+        }
+      ],
+      "openBoxes": [
+        {
+          "name": "Emulex 1 (1 × 8)",
+          "lot": "005169418",
+          "pieces": 210
+        },
+        {
+          "name": "Emulex 1 (1 × 39)",
+          "lot": "005386396",
+          "pieces": 25
+        },
+        {
+          "name": "Emulex C (1 × 39)",
+          "lot": "005336205",
+          "pieces": 56
+        }
+      ],
+      "notes": [
+        "Los desgloses confirmados se muestran en columnas separadas de cajas cerradas y piezas sueltas. Las demás anotaciones se conservan sin convertir hasta confirmar sus unidades.",
+        "Las piezas de cajas abiertas se muestran por separado; no se suman a las otras anotaciones.",
+        "Es un corte histórico fotografiado, no un inventario actualizado automáticamente.",
+        "Mexamón se presenta en número de sacos y kilogramos: sacos multiplicados por 25 kg por saco. No se combina con otros tipos de explosivo.",
+        "Unidades confirmadas por el usuario: noneles LP y MS y cañuelas en piezas; cordón detonante XX-XX representa rollos de 500 m y metros sueltos. Se conserva la notación original. La unidad de Termolita sigue pendiente."
+      ]
+    }
+  ],
+  "revision": 7
+}
