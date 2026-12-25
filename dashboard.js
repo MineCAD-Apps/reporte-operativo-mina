@@ -6,6 +6,7 @@ import {renderSafety as renderSafetyPanel} from './seguridad-view.mjs';
 import {monthPeriod} from './insumos-kpi.mjs?v=84';
 import {createInputsPanel,loadWeeklyArchive} from './insumos-panel.mjs?v=85';
 import {DashboardSnapshotClient as PlanningClient} from './dashboard-snapshot-client.mjs';
+import {bindMcdCredentials} from './minecad-auth.js';
 import {DASHBOARD_MINES,dashboardPeriod,dashboardQueries,dashboardResults} from './dashboard-data.mjs?v=51';
 "use strict";
 const API_URL = "https://script.google.com/macros/s/AKfycbzstqms0HqJ5wWqt8oECspm9VkqRy5i5cYrMQ3kY3rhYADVnttDVu2He9tZuCu44w7p/exec";
@@ -95,7 +96,10 @@ function showError(message) { $('errorBox').hidden = false; $('errorBox').textCo
 function clearError() { $('errorBox').hidden = true; $('errorBox').textContent = ""; }
 
 function defaults() { const cutoff=new Date();cutoff.setDate(cutoff.getDate()-1);const first=new Date(cutoff.getFullYear(),cutoff.getMonth(),1);$('filterFrom').value=iso(first);$('filterTo').value=iso(cutoff); }
-const connectionConfig = { apiUrl: API_URL, parentOrigin: 'https://minecad-apps.github.io' };
+const connectionConfig = { apiUrl: API_URL, parentOrigin: 'https://minecad-apps.github.io',onProtected(){
+ if(document.getElementById('btn-mcd-credentials'))return;
+ const button=document.createElement('button');button.id='btn-mcd-credentials';button.type='button';document.querySelector('.topbar').append(button);bindMcdCredentials(button);
+} };
 let dashboardClient = new PlanningClient(connectionConfig);
 
 function formatted(value, decimals=1) { return Number(value).toLocaleString("es-MX", {maximumFractionDigits:decimals,minimumFractionDigits:decimals}); }

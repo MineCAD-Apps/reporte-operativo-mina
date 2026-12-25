@@ -1,8 +1,10 @@
 import {createDashboardEngine} from './dashboard-snapshot-engine.mjs';
-import {SNAPSHOT_ACTIONS,validateSnapshot} from './dashboard-snapshot-runtime.mjs';
+import {SNAPSHOT_ACTIONS} from './dashboard-snapshot-runtime.mjs';
+import {readDashboardBytes,validateDashboardManifest} from './dashboard-snapshot-package.mjs';
+import {unlockMcd} from './minecad-auth.js';
 
 export class DashboardSnapshotClient{
- constructor({manifestUrl=new URL('./data/dashboard/latest.json',import.meta.url),fetcher=globalThis.fetch.bind(globalThis),crypto=globalThis.crypto}={}){this.manifestUrl=String(manifestUrl);this.fetcher=fetcher;this.crypto=crypto;this.revision=null;this.engine=null;this.snapshot=null;this.loading=null;this.disposed=false}
+ constructor({manifestUrl=new URL('./data/dashboard/latest.json',import.meta.url),fetcher=globalThis.fetch.bind(globalThis),crypto=globalThis.crypto,unlock=unlockMcd,onProtected=()=>{}}={}){this.manifestUrl=String(manifestUrl);this.fetcher=fetcher;this.crypto=crypto;this.unlock=unlock;this.onProtected=onProtected;this.revision=null;this.engine=null;this.snapshot=null;this.loading=null;this.disposed=false}
  async load(){
   if(this.disposed)throw Error('Consulta cerrada.');
   if(this.loading)return this.loading;
@@ -12,18 +14,14 @@ export class DashboardSnapshotClient{
  async loadVersion(){
   const checkUrl=new URL(this.manifestUrl);checkUrl.searchParams.set('check',String(Date.now()));
   const response=await this.fetcher(checkUrl.href,{cache:'no-store'});if(!response.ok)throw Error('No se pudo comprobar la última versión publicada del dashboard.');
-  const manifest=await response.json();
-  if(manifest.schemaVersion!==1||!/^[a-f0-9]{64}$/.test(manifest.sha256)||!/^snapshot-[a-f0-9]{64}\.json$/.test(manifest.file))throw Error('La versión publicada del dashboard es inválida.');
+  const manifest=validateDashboardManifest(await response.json());
+  if(manifest.schemaVersion===2)this.onProtected();
   if(this.engine&&manifest.sha256===this.revision)return this.engine;
   const data=await this.fetcher(new URL(manifest.file,this.manifestUrl).href,{cache:'force-cache'});if(!data.ok)throw Error('La nueva versión aún no está disponible. Vuelve a actualizar.');
-  const text=await data.text(),bytes=new TextEncoder().encode(text);
-  const digest=Array.from(new Uint8Array(await this.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-  if(digest!==manifest.sha256)throw Error('El archivo recibido no coincide con la versión publicada.');
-  const snapshot=validateSnapshot(JSON.parse(text));
-  if(snapshot.generatedAt!==manifest.generatedAt)throw Error('Fecha de versión inconsistente.');
+  const snapshot=await readDashboardBytes(manifest,await data.arrayBuffer(),{crypto:this.crypto,unlock:this.unlock});
   const engine=createDashboardEngine(snapshot);
   if(this.disposed)throw Error('Consulta cerrada.');
-  this.engine=engine;this.snapshot=snapshot;this.revision=digest;return engine;
+  this.engine=engine;this.snapshot=snapshot;this.revision=manifest.sha256;return engine;
  }
  async call(method,queries){
   if(method!=='loadOperationalQueries'||!Array.isArray(queries)||!queries.length||queries.length>48)throw Error('Consulta del dashboard no admitida.');

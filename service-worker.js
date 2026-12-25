@@ -1,6 +1,15 @@
-const CACHE_NAME = "minecad-control-shell-v90-unidades-inventario";
+const CACHE_NAME = "minecad-control-shell-v91-mcd";
 
 const APP_SHELL = [
+  "./minecad-core.js",
+  "./minecad-auth.js",
+  "./minecad-vault.js",
+  "./minecad-auth.css",
+  "./platform-entry.mjs",
+  "./platform-entry.css",
+  "./dashboard-snapshot-package.mjs",
+  "./dashboard-snapshot-client.mjs",
+  "./dashboard.js?v=mcd-91",
   "./data/mantenimiento-reporte-2026-12-20.json",
   "./mantenimiento-disponibilidad.mjs?v=84",
   "./mantenimiento.mjs?v=84",

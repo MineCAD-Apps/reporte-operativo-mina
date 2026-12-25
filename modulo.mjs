@@ -18,7 +18,7 @@ if(area){
         if(!doc.getElementById('minecadViewerHeading')){const style=doc.createElement('style');style.id='minecadViewerHeading';style.textContent='#topbar .logo{display:none}';doc.head.append(style);}
       }
       for(const link of doc.querySelectorAll('a[href]')){
-      const url=new URL(link.href);if(url.origin===location.origin&&/\/reporte-operativo-mina\/(?:index\.html)?$/.test(url.pathname)){link.href=new URL('dashboard.html',location.href).href;link.target='_top';}
+      const url=new URL(link.href);if(url.origin===location.origin&&/\/reporte-operativo-mina\/(?:index\.html)?$/.test(url.pathname)){link.href=new URL('dashboard.html',location.href).href;link.target='_top';if(window.top.MineCADSession?.version===1)link.addEventListener('click',event=>{event.preventDefault();window.top.MineCADSession.open('dashboard.html');});}
     }}catch{}
   });
   content.append(frame);
