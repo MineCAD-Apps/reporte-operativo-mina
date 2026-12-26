@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./minecad-vault.js",
   "./minecad-auth.css",
   "./platform-entry.mjs",
+  "./platform-google-client.mjs",
   "./platform-entry.css",
   "./dashboard-snapshot-package.mjs",
   "./dashboard-snapshot-client.mjs",

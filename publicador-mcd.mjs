@@ -24,8 +24,7 @@ button.addEventListener('click',async()=>{
   const packed=await sealMcdJson(snapshot),bytes=packed.data,sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
   const manifest={schemaVersion:2,generatedAt:snapshot.generatedAt,dataThrough:snapshot.dataThrough,sha256,file:`snapshot-${sha256}.mcd`,bytes:bytes.length};
   const verified=await readDashboardBytes(manifest,bytes,{unlock:unlockMcd});if(JSON.stringify(verified)!==JSON.stringify(snapshot))throw Error('No se verificó el contenido del dashboard.');
-  const access=await sealMcdJson({format:'MineCAD.Access',version:1});await unlockMcd(access.data);
-  download(manifest.file,bytes);download('latest.json',JSON.stringify(manifest));download('acceso.mcd',access.data);
-  downloads.hidden=false;status.textContent='Archivos verificados.\nFecha de la fuente: '+snapshot.generatedAt+'\nDescarga los tres archivos. Se publicarán juntos después de verificar el acceso.';
+  download(manifest.file,bytes);download('latest.json',JSON.stringify(manifest));
+  downloads.hidden=false;status.textContent='Archivos verificados.\nFecha de la fuente: '+snapshot.generatedAt+'\nDescarga el MCD y latest.json. Se publicarán juntos después de verificar el acceso.';
  }catch(error){status.textContent=error.message;}finally{button.disabled=false;}
 });

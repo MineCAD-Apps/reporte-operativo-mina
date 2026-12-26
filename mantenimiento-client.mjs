@@ -1,3 +1,4 @@
+import {sharedGoogleClient} from './platform-google-client.mjs';
 import {maintenanceConnection} from './mantenimiento-conexion.mjs';
 const CHANNEL='minecad-maintenance-v1';
 const isGoogle = origin => {try {const url=new URL(origin);return url.protocol==='https:'&&(url.hostname==='script.google.com'||url.hostname==='script.googleusercontent.com'||url.hostname.endsWith('-script.googleusercontent.com'));}catch{return false;}};
@@ -16,7 +17,7 @@ const isFrameSource = (source, frame) => {
 };
 
 export class MaintenanceClient {
-  constructor(config=maintenanceConnection,host=window,doc=document){this.config=config;this.host=host;this.doc=doc;this.pending=new Map();this.onMessage=event=>this.receive(event);host.addEventListener('message',this.onMessage);}
+  constructor(config=maintenanceConnection,host=window,doc=document){const shared=sharedGoogleClient('maintenance',config,host);if(shared)return shared;this.config=config;this.host=host;this.doc=doc;this.pending=new Map();this.onMessage=event=>this.receive(event);host.addEventListener('message',this.onMessage);}
   get configured(){return !!this.config.apiUrl;}
   authorizationUrl(){if(!this.configured)throw Error('La conexión de Mantenimiento está pendiente de configuración.');return this.config.apiUrl;}
   connect(){

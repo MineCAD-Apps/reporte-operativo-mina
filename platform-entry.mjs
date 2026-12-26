@@ -1,5 +1,6 @@
 import {unlockMcd,sealMcdJson,bindMcdCredentials} from './minecad-auth.js';
-import {MineCADCore} from './minecad-core.js';
+import {readDashboardBytes,validateDashboardManifest} from './dashboard-snapshot-package.mjs';
+import {rootGoogleClient} from './platform-google-client.mjs';
 const status=document.getElementById('platform-status'),retry=document.getElementById('platform-retry'),frame=document.getElementById('platform-content');
 bindMcdCredentials(document.getElementById('btn-mcd-credentials'));
 const root=new URL('./',import.meta.url);
@@ -11,14 +12,16 @@ function destination(value='dashboard.html'){
 async function start(){
  retry.hidden=true;status.textContent='Desbloquea la información para entrar a MineCAD.';
  try{
-  const response=await fetch(new URL('data/acceso.mcd',root),{cache:'no-store'});
+  const manifestUrl=new URL('data/dashboard/latest.json',root);
+  const response=await fetch(manifestUrl,{cache:'no-store'});
   if(!response.ok)throw Error('No se pudo consultar el acceso protegido. Vuelve a intentar.');
-  const result=await unlockMcd(await response.arrayBuffer());
-  if(result.kind!==MineCADCore.KIND.json)throw Error('El archivo de acceso no es válido.');
-  const access=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(result.data));
-  if(access.format!=='MineCAD.Access'||access.version!==1)throw Error('El archivo de acceso no corresponde a MineCAD.');
+  const manifest=validateDashboardManifest(await response.json());
+  if(manifest.schemaVersion!==2)throw Error('La entrada requiere una publicación MCD del dashboard.');
+  const data=await fetch(new URL(manifest.file,manifestUrl),{cache:'force-cache'});
+  if(!data.ok)throw Error('No se pudo descargar el acceso protegido. Vuelve a intentar.');
+  await readDashboardBytes(manifest,await data.arrayBuffer(),{unlock:unlockMcd});
   const open=value=>{frame.src=destination(value);};
-  Object.defineProperty(window,'MineCADSession',{value:Object.freeze({version:1,unlock:unlockMcd,seal:sealMcdJson,open}),configurable:false,writable:false});
+  Object.defineProperty(window,'MineCADSession',{value:Object.freeze({version:1,unlock:unlockMcd,seal:sealMcdJson,open,googleClient:rootGoogleClient}),configurable:false,writable:false});
   const next=new URLSearchParams(location.search).get('next');
   let target;try{target=destination(next||'dashboard.html');}catch{target=destination();}
   frame.src=target;document.getElementById('platform-start').hidden=true;frame.hidden=false;
